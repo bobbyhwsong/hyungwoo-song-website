@@ -1,7 +1,12 @@
 ---
 import type { Publication } from '../data/publications';
-const { publications, selected = false } = Astro.props as { publications: Publication[]; selected?: boolean };
-const items = selected ? publications.filter((p) => p.sel).slice(0, 5) : publications;
+const { publications, selected = false, limit } = Astro.props as { publications: Publication[]; selected?: boolean; limit?: number };
+// 최신순: 연도, 같은 해에는 학회가 열리는 달 기준 (모르는 학회는 원래 순서 유지)
+const venueMonth: Record<string, number> = { IUI: 3, CHI: 4, HCII: 7, SIGIR: 7, AIED: 7, UIST: 9, ASSETS: 10 };
+const month = (p: Publication) => venueMonth[p.v.split(/[\s’']/)[0]] ?? 0;
+const sorted = [...publications].sort((a, b) => Number(b.y) - Number(a.y) || month(b) - month(a));
+const chosen = selected ? sorted.filter((p) => p.sel) : sorted;
+const items = limit ? chosen.slice(0, limit) : selected ? chosen.slice(0, 5) : chosen;
 const isFirstAuthor = (authors: string) => authors.trim().startsWith('Hyungwoo Song');
 ---
 <div class={`pub-list ${selected ? 'selected-pubs' : 'publication-gallery'}`}>

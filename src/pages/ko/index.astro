@@ -4,9 +4,46 @@ import PublicationList from '../../components/PublicationList.astro';
 import { publications } from '../../data/publications';
 import { profile } from '../../data/profile';
 ---
-<BaseLayout title="Hyungwoo Song — HCI 연구자" lang="ko" description="송형우는 서울대학교에서 인간중심 AI, 접근성, 교육과 헬스케어를 연구합니다.">
-  <section class="hero hero-minimal"><div class="wrap hero-grid"><div><div class="eyebrow">Seoul National University · HCI</div><h1>AI가 사람의 삶에 들어오는 순간을 연구합니다.</h1><p class="lead">저는 서울대학교 지능정보융합학과 박사과정에서 사람들이 AI를 이해하고, 의심하고, 자기 상황에 맞게 고쳐 쓰는 과정을 연구합니다.</p><p class="sublead">요즘 제가 붙잡고 있는 질문은 단순합니다. 기술이 일을 대신할수록, 사람의 판단과 목소리와 관계는 어디에 남아야 할까.</p><div class="hero-tags"><span>accessibility</span><span>healthcare</span><span>learning</span><span>AI agents</span></div><div class="cta-row"><a class="btn" href="/ko/publications/">논문 보기</a><a class="btn secondary" href="/ko/about/">소개</a><a class="btn secondary" href={profile.cv}>CV</a></div></div><aside class="hero-side compact"><figure class="portrait-card"><img src={profile.portrait} alt="송형우 프로필 사진"><figcaption class="portrait-caption">Hyungwoo Song · Ph.D. student</figcaption></figure></aside></div></section>
-  <section class="section tight"><div class="wrap statement-panel quiet"><p>한 문장으로 줄이면</p><h2>더 편리한 AI보다, 사람이 자기 삶을 설명하고 조정할 여지를 남기는 AI에 관심이 있습니다.</h2></div></section>
-  <section class="section tight"><div class="wrap"><div class="section-kicker">On this site</div><div class="hub-grid"><a class="portal-card research" href="/ko/research/"><span>01</span><h2>Research</h2><p>박사과정에서 이어가고 있는 질문과 연구 흐름.</p></a><a class="portal-card publications" href="/ko/publications/"><span>02</span><h2>Publications</h2><p>논문 목록, 수상, 1저자/Full paper 필터.</p></a><a class="portal-card notes" href="/ko/thoughts/"><span>03</span><h2>Thoughts</h2><p>논문이 되기 전의 생각과 읽고 본 것들.</p></a><a class="portal-card life" href="/ko/about/"><span>04</span><h2>About</h2><p>어떤 질문을 들고 연구하는 사람인지.</p></a></div></div></section>
-  <section class="section"><div class="wrap split-section"><div><div class="section-kicker">Selected work</div><h2>대표 연구</h2><p class="section-copy">접근성, 헬스케어, 정보 접근, 인간중심 AI를 잇는 작업들입니다.</p><a class="pill dark" href="/ko/publications/">전체 논문 →</a></div><PublicationList publications={publications} selected={true} /></div></section>
+<BaseLayout title="Hyungwoo Song — HCI 연구자" lang="ko" description="서울대학교 지능정보융합학과 박사과정 송형우의 홈페이지입니다.">
+  <section class="profile-intro">
+    <div class="wrap">
+      <div class="profile-heading">
+        <img class="profile-photo" src={profile.portrait} alt="송형우 프로필 사진" />
+        <div class="profile-name">
+          <h1>송형우</h1>
+          <p>HCI 박사과정생</p>
+        </div>
+        <div class="profile-affiliation">
+          <a href="https://www.snu.ac.kr/" target="_blank" rel="noreferrer">서울대학교</a>
+          <span>지능정보융합학과</span>
+          <span>서울, 대한민국</span>
+          <div class="profile-links"><a href={`mailto:${profile.email}`}>Email</a><a href={profile.scholar} target="_blank" rel="noreferrer">Scholar</a><a href={profile.cv}>CV</a></div>
+        </div>
+      </div>
+      <div class="profile-statement">
+        <p>AI가 일상에 들어온 뒤에도 사람들이 스스로 묻고, 확인하고, 결정할 수 있으려면 무엇이 필요한지 연구합니다. 의료, 교육, 접근성, 온라인 쇼핑 같은 현장에서, 특히 북한이탈주민이나 장애 학생처럼 잘 고려되지 않는 사람들과 함께 연구해 왔습니다.</p>
+        <p>대부분 인터뷰나 현장 연구로 시작해서, 시스템을 직접 만들고 실제 사용자와 평가합니다.</p>
+        <div class="profile-keywords"><span>키워드</span>인간-AI 상호작용 · 인간 주체성 · 정보 탐색 · 접근성 · 의료</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="research-map">
+    <div class="wrap">
+      <p class="section-label">Research</p>
+      <h2>연구 주제</h2>
+      <div class="research-links">
+        <a href="/ko/research/"><span>01</span><strong>AI 앞에서 묻고 확인하기</strong><p>AI와 전문가가 모두 답을 줄 때, 사람들이 어떻게 계속 질문하고 스스로 확인할 수 있는지 의료와 쇼핑 맥락에서 살펴봅니다.</p></a>
+        <a href="/ko/research/"><span>02</span><strong>관계 속의 AI</strong><p>장애 학생과 필기 도우미, 교사와 학생처럼 AI가 들어온 관계에서 역할이 어떻게 바뀌는지 보고, 도움을 받기만 하지 않고 함께 참여할 수 있는 도구를 만듭니다.</p></a>
+        <a href="/ko/research/"><span>03</span><strong>사용자의 필요를 AI의 기준으로</strong><p>특정 사용자가 실제로 필요로 하는 것을 AI가 따를 수 있는 기준으로 옮기는 방법을 연구합니다. 시각장애인을 위한 쇼핑몰 대체 텍스트가 한 예입니다.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-publications">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="section-label">Selected publications</p><h2>대표 논문</h2></div><a href="/ko/publications/">전체 논문 <span aria-hidden="true">→</span></a></div>
+      <div class="reference-publications"><PublicationList publications={publications} selected={true} limit={3} /></div>
+    </div>
+  </section>
 </BaseLayout>
