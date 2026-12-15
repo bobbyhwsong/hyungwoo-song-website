@@ -1,4 +1,40 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="연구 — Hyungwoo Song" lang="ko"><section class="page-hero"><div class="wrap"><div class="eyebrow">Research</div><h1 class="page-title">AI 앞에서 사람들이 망설이는 순간을 연구합니다.</h1><p class="lead">의료, 교육, 접근성, 정보 탐색은 서로 다른 분야지만, 제게는 같은 질문으로 이어집니다. AI의 도움을 받으면서도 사람이 스스로 묻고, 확인하고, 결정할 수 있는가입니다.</p></div></section><section class="section tight"><div class="wrap research-principles natural"><article><span>01</span><h2>묻지 못하는 사람들</h2><p>병원이나 수업처럼 힘의 차이가 있는 곳에서 사람들은 필요한 질문을 자주 삼킵니다. 이런 질문을 더 쉽게 꺼낼 수 있게 돕는 인터페이스를 연구합니다.</p></article><article><span>02</span><h2>제대로 들리는 목소리</h2><p>AI가 말과 글을 다듬어 줄 때, 누구의 표현이 남고 무엇이 지워지는지 살펴봅니다.</p></article><article><span>03</span><h2>도움과 대체 사이</h2><p>좋은 지원은 일을 대신 끝내 주는 데서 그치지 않고, 사람이 상황을 더 잘 이해하도록 돕는다고 생각합니다.</p></article><article><span>04</span><h2>현장 속의 디자인</h2><p>교실, 병원, 일터, 온라인에서 기술이 실제로 어떻게 오해되고 고쳐 쓰이는지 관찰합니다.</p></article></div></section><section class="section"><div class="wrap grid two"><article class="card"><span class="stamp">accessibility</span><h3>접근성</h3><p>EmoBridge, AltAuthor, AltCAT에서 장애 학생과 스크린리더 사용자를 위한 도구를 만들고, 문화적 맥락까지 고려한 접근성을 연구합니다.</p></article><article class="card"><span class="stamp">ai agents</span><h3>AI와 정보 탐색</h3><p>AI 쇼핑 에이전트, 쟁점 검색, 리뷰 읽기에서 AI가 사람들의 해석과 선택을 어떻게 바꾸는지 봅니다.</p></article><article class="card"><span class="stamp">healthcare</span><h3>의료와 사회 적응</h3><p>MediBridge 관련 연구에서는 북한이탈주민이 낯선 의료 제도 안에서 무엇을 묻지 못하고 어떤 도움이 필요한지 살펴봅니다.</p></article><article class="card"><span class="stamp">learning</span><h3>학습과 성찰</h3><p>교실 수업, 논문 읽기, 코드 이해에서 AI가 답을 빨리 주는 데 그치지 않고 생각을 돕는 발판이 될 수 있는지 연구합니다.</p></article></div></section></BaseLayout>
+<BaseLayout title="연구 — Hyungwoo Song" lang="ko" description="두 연구 줄기: 결정에 대비시키는 AI와 접근성.">
+  <section class="page-hero"><div class="wrap">
+    <div class="eyebrow">Research</div>
+    <h1 class="page-title">남이 보고 겪은 것을, 그것이 필요한 한 사람에게 맞게 바꾸는 AI를 만듭니다.</h1>
+    <p class="lead">연구는 두 줄기입니다. 하나는 다른 사람들의 경험으로 사람을 결정에 대비시키는 연구이고, 다른 하나는 볼 수 없는 사람도 이미지를 쓸 수 있게 하는 연구입니다.</p>
+  </div></section>
+
+  <section class="section tight"><div class="wrap">
+    <div class="line-block" id="decisions">
+      <p class="section-label">01 · 박사논문</p>
+      <h2>결정에 대비시키기</h2>
+      <p class="lead">AI는 남의 경험을 대개 정보로 전합니다. 박사논문에서는 AI가 그 이야기를 사용자가 주인공인 경험으로 만들 때 사람이 결정에 더 잘 대비한다는 것을 보입니다. 세 연구는 읽기, 대화하기, 해 보기 순서로 나아갑니다.</p>
+      <div class="steps">
+        <article><span class="label">읽기</span><h3>Self-Referential Review</h3><p>다른 사람의 리뷰를 읽는 사람 자신의 상황에 놓이도록 고쳐 씁니다.</p><p class="papers">SIGIR ’24</p></article>
+        <article><span class="label">대화하기</span><h3>CRePe</h3><p>사용자를 비춘 AI 쇼핑 에이전트와 대화하게 하고, 그 페르소나가 사용자가 따져 보는 것을 어떻게 바꾸는지 봅니다.</p><p class="papers">SIGIR ’26</p></article>
+        <article><span class="label">해 보기</span><h3>MediBridge</h3><p>낯선 의료 체계에 온 사람이 진료를 미리 연습하게 하고, 연습한 것을 그 사람의 것으로 돌려줍니다.</p><p class="papers">CHI ’26</p></article>
+      </div>
+    </div>
+
+    <div class="line-block" id="accessibility">
+      <p class="section-label">02 · 접근성</p>
+      <h2>접근성</h2>
+      <p class="lead">보는 사람은 이미지를 보지만, 시각장애인 독자는 누군가 써 둔 설명만 받습니다. 저자가 독자의 맥락과 문화에 맞는 설명을 쓰도록 돕는 도구와, 교실에서 장애 학생을 돕는 도구를 만듭니다.</p>
+      <div class="steps">
+        <article><span class="label">교실</span><h3>EmoBridge</h3><p>이모지와 실시간 공유로 장애 학생과 필기 도우미를 잇습니다.</p><p class="papers">ASSETS ’24</p></article>
+        <article><span class="label">맥락</span><h3>AltAuthor</h3><p>이미지 분류와 멀티모달 모델로, 이미지가 놓인 맥락에 맞는 대체 텍스트를 쓰도록 돕습니다.</p><p class="papers">IUI ’25 Companion</p></article>
+        <article><span class="label">문화</span><h3>AltCAT</h3><p>대체 텍스트를 만들고, 독자의 문화를 고려해 번역합니다.</p><p class="papers">ASSETS ’25 Demo</p></article>
+      </div>
+    </div>
+
+    <div class="line-block" id="next">
+      <p class="section-label">03 · 다음 연구</p>
+      <h2>AI에게 일을 맡기기 전에</h2>
+      <p class="lead">AI 에이전트와 로봇이 사람 대신 행동하게 됩니다. 일을 맡기기 전에 그 시스템이 할 일을 미리 겪어 보게 하려 합니다. 방법은 같습니다. 결과를 읽을 보고서가 아니라 들어가 볼 수 있는 경험으로 만드는 것입니다.</p>
+    </div>
+  </div></section>
+</BaseLayout>

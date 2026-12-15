@@ -4,7 +4,7 @@ import PublicationList from '../components/PublicationList.astro';
 import { publications } from '../data/publications';
 import { profile } from '../data/profile';
 ---
-<BaseLayout title="Hyungwoo Song — HCI Researcher" lang="en" description="Hyungwoo Song is a Ph.D. student in HCI at Seoul National University.">
+<BaseLayout title="Hyungwoo Song — HCI Researcher" lang="en" description="Hyungwoo Song builds AI that turns what others have seen and lived into something one person can use. Ph.D. student in HCI at Seoul National University.">
   <section class="profile-intro">
     <div class="wrap">
       <div class="profile-heading">
@@ -22,9 +22,10 @@ import { profile } from '../data/profile';
         </div>
       </div>
       <div class="profile-statement">
-        <p>I'm a Ph.D. student in HCI at Seoul National University. I study how people can keep asking questions, checking information, and making their own decisions when AI becomes part of their lives. I've worked on this in healthcare, classrooms, accessibility, and online shopping, often with people who are easy to overlook, such as North Korean defectors and students with disabilities.</p>
-        <p>Most of my projects start with interviews or field studies. I then build a system and test it with the people it is for.</p>
-        <div class="profile-keywords"><span>Keywords</span>Human-AI Interaction · Human Agency · Information Seeking · Accessibility · Healthcare</div>
+        <p class="profile-thesis">I build AI that turns what others have seen and lived into something one person can use.</p>
+        <p>I'm a Ph.D. student in HCI at Seoul National University, advised by Bongwon Suh. My dissertation shows that AI prepares people better for decisions when it turns other people's stories into experiences in which the user is the protagonist, rather than delivering them as information. In accessibility, I build tools that describe images in a way that fits the blind reader's context and culture.</p>
+        <p>I build each system with LLMs and test it with the people it is for.</p>
+        <div class="profile-keywords"><span>Keywords</span>Human-AI Interaction · Personalization · Decision Preparation · Accessibility · LLM Agents</div>
       </div>
     </div>
   </section>
@@ -32,19 +33,19 @@ import { profile } from '../data/profile';
   <section class="research-map">
     <div class="wrap">
       <p class="section-label">Research</p>
-      <h2>What I work on</h2>
-      <div class="research-links">
-        <a href="/research/"><span>01</span><strong>Asking and checking with AI</strong><p>When both AI and experts give answers, how do people keep asking and checking for themselves? I look at this in healthcare and online shopping.</p></a>
-        <a href="/research/"><span>02</span><strong>AI in relationships</strong><p>How AI changes roles between students and note-takers, or teachers and students, and how to design tools where people take part instead of only receiving help.</p></a>
-        <a href="/research/"><span>03</span><strong>From real needs to AI behavior</strong><p>How to turn what specific users actually need into rules an AI can follow, for example alt text for blind users shopping online.</p></a>
+      <h2>Two lines of work</h2>
+      <div class="research-links two">
+        <a href="/research/#decisions"><span>01</span><strong>Preparing people for decisions</strong><p>AI usually passes on other people's experiences as information, such as review summaries and search answers. I build AI that turns those experiences into ones where the user is the protagonist: placing them in the user's situation, letting the user talk with an AI that mirrors them, and letting the user rehearse it first.</p><p class="papers">SIGIR ’24 · SIGIR ’26 · CHI ’26</p></a>
+        <a href="/research/#accessibility"><span>02</span><strong>Accessibility</strong><p>Sighted people see an image; a blind reader gets whatever description someone wrote. I build tools that help authors write image descriptions that fit the reader's context and culture, and tools that connect students with disabilities and their peer note-takers.</p><p class="papers">ASSETS ’24 · IUI ’25 · ASSETS ’25</p></a>
       </div>
+      <p class="research-next"><strong>Next:</strong> letting people experience what an AI agent or robot will do before they hand a task to it.</p>
     </div>
   </section>
 
   <section class="home-publications">
     <div class="wrap">
       <div class="section-heading"><div><p class="section-label">Selected publications</p><h2>Recent work</h2></div><a href="/publications/">All publications <span aria-hidden="true">→</span></a></div>
-      <div class="reference-publications"><PublicationList publications={publications} selected={true} limit={3} /></div>
+      <div class="reference-publications"><PublicationList publications={publications} selected={true} limit={6} /></div>
     </div>
   </section>
 </BaseLayout>
