@@ -1,4 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Research — Hyungwoo Song" lang="en"><section class="page-hero"><div class="wrap"><div class="eyebrow">Research</div><h1 class="page-title">My research follows moments when people hesitate in front of AI.</h1><p class="lead">Accessibility, healthcare, education, and information access may look like separate domains, but for me they return to one question: can people remain interpreters of their own lives even when systems offer help?</p></div></section><section class="section tight"><div class="wrap research-principles natural"><article><span>01</span><h2>People who cannot ask</h2><p>In hospitals, classrooms, and institutions, people often swallow the questions they need to ask. I study interfaces that can reduce that silence.</p></article><article><span>02</span><h2>Voices that count</h2><p>When AI edits speech or writing, I ask whose expression survives and what gets quietly removed.</p></article><article><span>03</span><h2>Support, not substitution</h2><p>Good support does not only finish a task; it can help people understand the situation better.</p></article><article><span>04</span><h2>Design in real settings</h2><p>I look at how technologies are misunderstood, adapted, and negotiated in classrooms, clinics, workplaces, and online information environments.</p></article></div></section><section class="section"><div class="wrap grid two"><article class="card"><span class="stamp">accessibility</span><h3>Accessibility and inclusive interaction</h3><p>Projects such as EmoBridge, AltAuthor, and AltCAT study accessibility across classrooms, screen readers, and cultural contexts.</p></article><article class="card"><span class="stamp">ai agents</span><h3>Human-centered AI and information access</h3><p>AI shopping agents, argument search, and review experiences reveal how AI shapes interpretation and choice.</p></article><article class="card"><span class="stamp">healthcare</span><h3>Healthcare and social adaptation</h3><p>MediBridge-related work asks what people cannot ask, and what support is needed in unfamiliar institutional and healthcare journeys.</p></article><article class="card"><span class="stamp">learning</span><h3>Learning and reflection</h3><p>In classrooms, academic reading, and code comprehension, I study whether AI can scaffold thought rather than only accelerate answers.</p></article></div></section></BaseLayout>
+<BaseLayout title="Research — Hyungwoo Song" lang="en" description="Two lines of work: AI that prepares people for decisions, and accessibility.">
+  <section class="page-hero"><div class="wrap">
+    <div class="eyebrow">Research</div>
+    <h1 class="page-title">I build AI that turns what others have seen and lived into something one person can use.</h1>
+    <p class="lead">My work has two lines. One prepares people for decisions with other people's experiences. The other makes images usable for people who cannot see them.</p>
+  </div></section>
+
+  <section class="section tight"><div class="wrap">
+    <div class="line-block" id="decisions">
+      <p class="section-label">01 · Dissertation</p>
+      <h2>Preparing people for decisions</h2>
+      <p class="lead">AI usually passes on other people's experiences as information. My dissertation shows that people are better prepared for decisions when AI turns those stories into experiences in which the user is the protagonist. The three studies move from reading, to talking, to doing.</p>
+      <div class="steps">
+        <article><span class="label">Read</span><h3>Self-Referential Review</h3><p>Rewrites other people's reviews so that they are set in the reader's own situation.</p><p class="papers">SIGIR ’24</p></article>
+        <article><span class="label">Talk</span><h3>CRePe</h3><p>Lets the user talk with an AI shopping agent that mirrors them, and shows how that persona changes what the user thinks through.</p><p class="papers">SIGIR ’26</p></article>
+        <article><span class="label">Do</span><h3>MediBridge</h3><p>Lets newcomers to a health system rehearse a doctor's visit first, then gives what they practiced back to them as their own.</p><p class="papers">CHI ’26</p></article>
+      </div>
+    </div>
+
+    <div class="line-block" id="accessibility">
+      <p class="section-label">02 · Accessibility</p>
+      <h2>Accessibility</h2>
+      <p class="lead">A sighted person sees the image; a blind reader gets only the description someone wrote. I build tools that help authors write descriptions that fit the reader's context and culture, and tools that support students with disabilities in the classroom.</p>
+      <div class="steps four">
+        <article><span class="label">Classroom</span><h3>EmoBridge</h3><p>Connects students with disabilities and their peer note-takers through emoji and real-time sharing.</p><p class="papers">ASSETS ’24</p></article>
+        <article><span class="label">Context</span><h3>AltAuthor</h3><p>Helps authors write alt text that fits where an image appears, using image classification and a multimodal model.</p><p class="papers">IUI ’25 Companion</p></article>
+        <article><span class="label">Culture</span><h3>AltCAT</h3><p>Generates alt text and translates it with attention to the reader's culture.</p><p class="papers">ASSETS ’25 Demo</p></article>
+        <article><span class="label">Criteria</span><h3>Alt text criteria for shopping</h3><p>Turns blind and low-vision shoppers’ feedback into criteria for judging AI-generated alt text in e-commerce.</p><p class="papers">ASSETS ’26</p></article>
+      </div>
+    </div>
+
+    <div class="line-block" id="next">
+      <p class="section-label">03 · Next</p>
+      <h2>Before handing a task to AI</h2>
+      <p class="lead">AI agents and robots will act on people's behalf. I want to let people experience what such a system will do before they hand it a task, using the same approach: make the outcome an experience the person can step into, not a report to read.</p>
+    </div>
+  </div></section>
+</BaseLayout>
