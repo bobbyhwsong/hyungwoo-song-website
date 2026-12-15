@@ -82,3 +82,4 @@ body{font-weight:450;letter-spacing:-.006em}.hero h1,.page-title,.section h2,.po
 .steps .label{font-family:var(--mono);font-size:.74rem;font-weight:800;color:#8d121e}
 @media(max-width:760px){.research-links.two,.steps{grid-template-columns:1fr}}
 a:focus-visible,button:focus-visible{outline:3px solid #315bff;outline-offset:2px}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.steps.four{grid-template-columns:1fr}}
