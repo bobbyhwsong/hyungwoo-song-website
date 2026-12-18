@@ -83,3 +83,19 @@ body{font-weight:450;letter-spacing:-.006em}.hero h1,.page-title,.section h2,.po
 @media(max-width:760px){.research-links.two,.steps{grid-template-columns:1fr}}
 a:focus-visible,button:focus-visible{outline:3px solid #315bff;outline-offset:2px}
 .steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.steps.four{grid-template-columns:1fr}}
+
+/* Bio inline links (jhbale11 style) */
+.profile-statement p+p{margin-top:.6rem}
+.profile-statement>p:nth-of-type(-n+2){color:#2b2b2b}
+.profile-education{margin:1.1rem 0 0}
+.profile-education .edu-label{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#8d121e;margin:0 0 .35rem}
+html:lang(ko) .profile-education .edu-label{letter-spacing:.04em}
+.profile-education ul{margin:0;padding-left:1.15rem;color:#4a4a4a;font-size:.98rem;line-height:1.75}
+.profile-education li::marker{color:#9a958c}
+.profile-statement a{color:#141414;font-weight:500;text-decoration:none;transition:color .2s}
+.profile-statement a:hover{font-weight:650}
+.profile-statement .aff{width:.95em;height:.95em;margin:0 .22em .08em .12em;display:inline-block;vertical-align:text-bottom;object-fit:contain;border-radius:3px;filter:grayscale(1) brightness(0) contrast(.35);transition:filter .3s}
+.profile-statement a:hover .aff{filter:none}
+.profile-statement .aff-box{filter:grayscale(1) contrast(1.1);opacity:.85}
+.profile-statement a:hover .aff-box{opacity:1}
+.profile-statement b{font-weight:600;color:#141414}
