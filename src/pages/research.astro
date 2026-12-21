@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StudyList from '../components/StudyList.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { studies } from '../data/research';
+import { publications } from '../data/publications';
+const featured = studies.map((s) => s.url).filter(Boolean);
 ---
 <BaseLayout title="Research — Hyungwoo Song" lang="en" description="Two lines of work: AI that prepares people for decisions, and accessibility.">
   <section class="pg-head"><div class="hm-wrap">
@@ -12,7 +16,9 @@ import StudyList from '../components/StudyList.astro';
 
   <section class="pg-section band" id="accessibility"><div class="hm-wrap"><div class="line-head"><h2>Accessibility</h2><p class="pg-intro">A sighted person sees the image; a blind reader gets only the description someone wrote. I build tools that help authors write descriptions that fit the reader's context and culture, and tools that support students with disabilities in the classroom.</p></div><StudyList line="accessibility" lang="en" /></div></section>
 
-  <section class="pg-section" id="next"><div class="hm-wrap hm-split">
+  <section class="pg-section" id="more"><div class="hm-wrap"><div class="line-head"><h2>Other studies</h2><p class="pg-intro">Papers I led or worked on with colleagues outside the two lines above, newest first.</p></div><PublicationList publications={publications} exclude={featured} lang="en" /></div></section>
+
+  <section class="pg-section band" id="next"><div class="hm-wrap hm-split">
     <h2>Before handing a task to AI</h2>
     <p class="pg-intro">AI agents and robots are starting to act on people's behalf. Next, I want to let people try out what such a system will do before they hand it a task. The approach is the same: turn the outcome into an experience the person can step into, instead of a report to read.</p>
   </div></section>

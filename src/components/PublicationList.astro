@@ -1,19 +1,31 @@
 ---
 import type { Publication } from '../data/publications';
-const { publications, selected = false, limit, line } = Astro.props as { publications: Publication[]; selected?: boolean; limit?: number; line?: 'decision' | 'access' | 'other' };
+const { publications, selected = false, limit, line, exclude = [], lang = 'en' } = Astro.props as {
+  publications: Publication[];
+  selected?: boolean;
+  limit?: number;
+  line?: 'decision' | 'access' | 'other';
+  exclude?: string[];
+  lang?: 'en' | 'ko';
+};
 const inLine = (p: Publication) => !line || (line === 'other' ? !p.line : p.line === line);
 // 최신순: 연도, 같은 해에는 학회가 열리는 달 기준 (모르는 학회는 원래 순서 유지)
 const venueMonth: Record<string, number> = { IUI: 3, CHI: 4, HCII: 7, SIGIR: 7, AIED: 7, UIST: 9, ASSETS: 10 };
 const month = (p: Publication) => venueMonth[p.v.split(/[\s’']/)[0]] ?? 0;
-const sorted = [...publications].filter(inLine).sort((a, b) => Number(b.y) - Number(a.y) || month(b) - month(a));
+const sorted = [...publications]
+  .filter(inLine)
+  .filter((p) => !p.url || !exclude.includes(p.url))
+  .sort((a, b) => Number(b.y) - Number(a.y) || month(b) - month(a));
 const chosen = selected ? sorted.filter((p) => p.sel) : sorted;
 const items = limit ? chosen.slice(0, limit) : selected ? chosen.slice(0, 5) : chosen;
 const isFirstAuthor = (authors: string) => authors.trim().startsWith('Hyungwoo Song');
+const external = (url: string) => url.startsWith('http');
+const firstLabel = lang === 'ko' ? '1저자' : '1st author';
 ---
 <div class={`pub-list ${selected ? 'selected-pubs' : 'publication-gallery'}`}>
   {items.map((p) => (
     <article
-      class={`pub ${p.image ? 'has-image' : ''}`}
+      class="pub"
       data-theme={p.theme}
       data-year={p.y}
       data-kind={p.kind}
@@ -21,22 +33,27 @@ const isFirstAuthor = (authors: string) => authors.trim().startsWith('Hyungwoo S
       data-award={p.award ? 'true' : 'false'}
       data-selected={p.sel ? 'true' : 'false'}
     >
-      {p.image && (
-        <a class="pub-image" href={p.url || '#'} target={p.url ? '_blank' : undefined} rel={p.url ? 'noreferrer' : undefined} aria-label={`${p.t} representative image`}>
-          <img src={p.image} alt={`${p.t} representative image`} loading="lazy" />
+      {p.image && p.url ? (
+        <a class="pub-thumb" href={p.url} target={external(p.url) ? '_blank' : undefined} rel={external(p.url) ? 'noreferrer' : undefined} tabindex="-1" aria-hidden="true">
+          <img src={p.image} alt="" decoding="async" />
         </a>
+      ) : p.image ? (
+        <div class="pub-thumb" aria-hidden="true"><img src={p.image} alt="" decoding="async" /></div>
+      ) : (
+        <div class="pub-thumb is-empty" aria-hidden="true"></div>
       )}
-      <div class="pub-year">{p.y}<br /><span class="small">{p.v}</span></div>
       <div class="pub-main">
-        <div class="pub-badges">
-          <span class="pub-kind">{p.kind}</span>
-          {isFirstAuthor(p.a) && <span class="pub-first">1st author</span>}
-          {p.award && <span class="pub-award">★ {p.award}</span>}
-        </div>
-        <div class="pub-title">{p.t}</div>
-        {!selected && <div class="pub-meta" set:html={p.a.replaceAll('Hyungwoo Song', '<strong>Hyungwoo Song</strong>')} />}
-        <div class="pub-meta">{p.theme}{p.url && <> · <a href={p.url} target={p.url.startsWith('http') ? '_blank' : undefined} rel={p.url.startsWith('http') ? 'noreferrer' : undefined}>{p.url.includes('doi.org') ? 'DOI' : 'Details'}</a></>}</div>
-        {!selected && <p class="small">{p.n}</p>}
+        <p class="pub-line">
+          <span>{p.v}</span>
+          {!selected && <span>{p.kind}</span>}
+          {isFirstAuthor(p.a) && <span class="pub-first">{firstLabel}</span>}
+          {p.award && <span class="pub-award">{p.award}</span>}
+        </p>
+        <h3 class="pub-title">
+          {p.url ? <a href={p.url} target={external(p.url) ? '_blank' : undefined} rel={external(p.url) ? 'noreferrer' : undefined}>{p.t}</a> : p.t}
+        </h3>
+        {!selected && <p class="pub-authors" set:html={p.a.replaceAll('Hyungwoo Song', '<strong>Hyungwoo Song</strong>')} />}
+        <p class="pub-note">{p.n}</p>
       </div>
     </article>
   ))}
