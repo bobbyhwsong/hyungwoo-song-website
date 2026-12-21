@@ -6,20 +6,20 @@ import { studies } from '../../data/research';
 import { publications } from '../../data/publications';
 const featured = studies.map((s) => s.url).filter(Boolean);
 ---
-<BaseLayout title="연구 — Hyungwoo Song" lang="ko" description="두 연구 줄기: 결정에 대비시키는 AI와 접근성.">
+<BaseLayout title="연구 — Hyungwoo Song" lang="ko" description="두 가지 연구: 결정 준비를 돕는 AI와 접근성.">
   <section class="pg-head"><div class="hm-wrap">
     <h1>남이 보고 겪은 것을, 그것이 필요한 한 사람에게 맞게 바꾸는 AI를 만듭니다.</h1>
-    <p class="hm-lede">연구는 두 줄기입니다. 하나는 다른 사람들의 경험으로 결정을 준비하게 돕는 연구이고, 다른 하나는 볼 수 없는 사람도 이미지를 쓸 수 있게 하는 연구입니다.</p>
+    <p class="hm-lede">연구는 크게 두 가지입니다. 하나는 다른 사람들의 경험으로 결정을 준비하게 돕는 연구이고, 다른 하나는 볼 수 없는 사람도 이미지를 쓸 수 있게 하는 연구입니다.</p>
   </div></section>
 
-  <section class="pg-section" id="decisions"><div class="hm-wrap"><div class="line-head"><h2>결정에 대비시키기</h2><p class="pg-intro">AI는 남의 경험을 대개 정보로 전합니다. 박사논문에서는 AI가 그 이야기를 사용자가 주인공인 경험으로 바꿀 때 사람이 결정을 더 잘 준비한다는 것을 보입니다. 세 연구는 읽기, 대화하기, 해 보기 순서로 나아갑니다.</p></div><StudyList line="decisions" lang="ko" /></div></section>
+  <section class="pg-section" id="decisions"><div class="hm-wrap"><div class="line-head"><h2>결정 준비 돕기</h2><p class="pg-intro">AI는 남의 경험을 대개 정보로 전합니다. 박사논문에서는 AI가 그 이야기를 사용자가 직접 겪는 경험으로 바꿀 때 사람이 결정을 더 잘 준비한다는 것을 보입니다. 세 연구는 차례로 읽기, 대화하기, 직접 해 보기를 다룹니다.</p></div><StudyList line="decisions" lang="ko" /></div></section>
 
   <section class="pg-section band" id="accessibility"><div class="hm-wrap"><div class="line-head"><h2>접근성</h2><p class="pg-intro">보는 사람은 이미지를 보지만, 시각장애인 독자는 누군가 써 둔 설명만 받습니다. 저자가 독자의 맥락과 문화에 맞는 설명을 쓰도록 돕는 도구와, 교실에서 장애 학생을 돕는 도구를 만듭니다.</p></div><StudyList line="accessibility" lang="ko" /></div></section>
 
-  <section class="pg-section" id="more"><div class="hm-wrap"><div class="line-head"><h2>다른 연구</h2><p class="pg-intro">위 두 줄기 밖에서 제가 이끌거나 동료와 함께한 연구입니다. 최신순으로 정리했습니다.</p></div><PublicationList publications={publications} exclude={featured} lang="ko" /></div></section>
+  <section class="pg-section" id="more"><div class="hm-wrap"><div class="line-head"><h2>다른 연구</h2><p class="pg-intro">위 두 분야 밖에서 제가 이끌거나 동료와 함께한 연구입니다. 최신순으로 정리했습니다.</p></div><PublicationList publications={publications} exclude={featured} lang="ko" /></div></section>
 
   <section class="pg-section band" id="next"><div class="hm-wrap hm-split">
     <h2>AI에게 일을 맡기기 전에</h2>
-    <p class="pg-intro">AI 에이전트와 로봇이 사람 대신 일하기 시작했습니다. 다음 연구에서는 일을 맡기기 전에 그 시스템이 할 일을 미리 겪어 보게 하려 합니다. 방법은 같습니다. 결과를 읽을 보고서가 아니라 직접 들어가 볼 수 있는 경험으로 만듭니다.</p>
+    <p class="pg-intro">AI 에이전트와 로봇이 사람 대신 일하기 시작했습니다. 다음 연구에서는 일을 맡기기 전에 그 시스템이 할 일을 미리 겪어 보게 하려 합니다. 방법은 같습니다. 결과를 보고서로 읽게 하는 대신 직접 겪어 보게 합니다.</p>
   </div></section>
 </BaseLayout>

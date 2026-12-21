@@ -70,7 +70,7 @@ export const notes: Note[] = [
     title: { en: 'What counts as “help”?', ko: '도움은 무엇인가?' },
     excerpt: {
       en: 'When a system summarizes, suggests, or acts, the boundary between scaffolding and substitution becomes a design question.',
-      ko: '시스템이 요약하고 제안하고 행동할 때, 발판과 대체 사이의 경계가 디자인 문제가 됩니다.'
+      ko: '시스템이 요약하고 제안하고 행동할 때, 도와주는 것과 대신해 주는 것의 경계가 디자인 문제가 됩니다.'
     },
     body: {
       en: [

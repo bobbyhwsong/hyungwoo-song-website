@@ -24,21 +24,21 @@ export const studies: Study[] = [
     id: 'medibridge', line: 'decisions', venue: 'CHI ’26', url: 'https://doi.org/10.1145/3772318.3790752',
     label: { en: 'Do', ko: '해 보기' },
     title: { en: 'MediBridge', ko: 'MediBridge' },
-    desc: { en: 'Lets newcomers to a health system rehearse a doctor’s visit first, then gives what they practiced back to them as their own.', ko: '낯선 의료 체계에 온 사람이 진료를 미리 연습하게 하고, 연습한 내용을 그 사람의 것으로 돌려줍니다.' },
+    desc: { en: 'Lets newcomers to a health system rehearse a doctor’s visit first, then gives what they practiced back to them as their own.', ko: '낯선 의료 체계에 온 사람이 진료를 미리 연습하게 하고, 연습한 내용을 정리해 그 사람에게 돌려줍니다.' },
     media: { type: 'image', src: '/assets/research/medibridge.jpg', fit: 'contain', alt: { en: 'MediBridge in three steps: a patient struggles to explain symptoms, practices with the MediBridge chat on a phone, then shows the doctor a Helper Note.', ko: 'MediBridge의 세 단계: 증상을 설명하지 못하는 환자, 휴대폰으로 MediBridge와 연습하는 모습, 의사에게 Helper Note를 보여 주는 모습.' } }
   },
   {
     id: 'emobridge', line: 'accessibility', venue: 'ASSETS ’24', url: 'https://doi.org/10.1145/3663548.3675629',
     label: { en: 'Classroom', ko: '교실' },
     title: { en: 'EmoBridge', ko: 'EmoBridge' },
-    desc: { en: 'Connects students with disabilities and their peer note-takers through emoji and real-time sharing.', ko: '이모지와 실시간 공유로 장애 학생과 필기 도우미를 잇습니다.' },
+    desc: { en: 'Connects students with disabilities and their peer note-takers through emoji and real-time sharing.', ko: '장애 학생과 필기 도우미가 이모지와 실시간 공유로 소통하게 합니다.' },
     media: { type: 'image', src: '/assets/research/emobridge.jpg', fit: 'contain', alt: { en: 'The EmoBridge note-taking interface with note-taking and chit-chat emoji panels beside a shared class note.', ko: '공유 수업 노트 옆에 필기 이모지와 대화 이모지 패널이 있는 EmoBridge 필기 화면.' } }
   },
   {
     id: 'altauthor', line: 'accessibility', venue: 'IUI ’25 Companion', url: 'https://doi.org/10.1145/3708557.3716366',
     label: { en: 'Context', ko: '맥락' },
     title: { en: 'AltAuthor', ko: 'AltAuthor' },
-    desc: { en: 'Helps authors write alt text that fits where an image appears, using image classification and a multimodal model.', ko: '이미지 분류와 멀티모달 모델을 써서, 이미지가 놓인 자리에 맞는 대체 텍스트를 쓰도록 돕습니다.' },
+    desc: { en: 'Helps authors write alt text that fits where an image appears, using image classification and a multimodal model.', ko: '이미지 분류와 멀티모달 모델을 써서, 이미지가 쓰인 맥락에 맞는 대체 텍스트를 쓰도록 돕습니다.' },
     media: { type: 'image', src: '/assets/research/altauthor.jpg', fit: 'contain', alt: { en: 'The AltAuthor interface: a dashboard of page URLs, an editing panel with original, AI-generated, and customized alt text, and a live preview of the page.', ko: 'AltAuthor 화면: 페이지 URL 대시보드, 원래·AI 생성·수정 대체 텍스트를 고치는 편집 영역, 페이지 미리보기.' } }
   },
   {
@@ -52,7 +52,7 @@ export const studies: Study[] = [
     id: 'alt-text-criteria', line: 'accessibility', venue: 'ASSETS ’26', url: 'https://doi.org/10.1145/3797867.3828985',
     label: { en: 'Criteria', ko: '기준' },
     title: { en: 'Alt text criteria for shopping', ko: '쇼핑 대체 텍스트 기준' },
-    desc: { en: 'Turns blind and low-vision shoppers’ feedback into criteria for judging AI-generated alt text in e-commerce.', ko: '시각장애인과 저시력 쇼핑객의 피드백을 AI가 만든 상품 이미지 대체 텍스트를 판단하는 기준으로 옮깁니다.' },
+    desc: { en: 'Turns blind and low-vision shoppers’ feedback into criteria for judging AI-generated alt text in e-commerce.', ko: '시각장애인과 저시력 쇼핑객의 피드백을 AI가 만든 상품 이미지 대체 텍스트를 판단할 기준을 만듭니다.' },
     media: { type: 'image', src: '/assets/research/alt-text-criteria.jpg', fit: 'contain', alt: { en: 'Research process: Study 1 with 15 blind and low-vision participants found three needs, a four-stage workflow turned them into domain-specific criteria, and Study 2 with 11 participants tested them.', ko: '연구 과정: 시각장애·저시력 참여자 15명의 연구 1에서 세 가지 요구를 찾고, 4단계 과정으로 분야별 기준을 만든 뒤, 11명의 연구 2에서 검증했습니다.' } }
   }
 ];
