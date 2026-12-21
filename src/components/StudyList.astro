@@ -20,3 +20,9 @@ const paper = lang === 'ko' ? '논문 보기' : 'Read the paper';
     </li>
   ))}
 </ol>
+<script>
+  // Play demo videos muted, unless the visitor asked for less motion. Controls stay visible so they can pause.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('.study-media video').forEach((v) => { v.autoplay = true; v.play().catch(() => {}); });
+  }
+</script>
