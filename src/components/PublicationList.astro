@@ -53,7 +53,7 @@ const firstLabel = lang === 'ko' ? '1저자' : '1st author';
           {p.url ? <a href={p.url} target={external(p.url) ? '_blank' : undefined} rel={external(p.url) ? 'noreferrer' : undefined}>{p.t}</a> : p.t}
         </h3>
         {!selected && <p class="pub-authors" set:html={p.a.replaceAll('Hyungwoo Song', '<strong>Hyungwoo Song</strong>')} />}
-        <p class="pub-note">{p.n}</p>
+        <p class="pub-note">{lang === 'ko' && p.nKo ? p.nKo : p.n}</p>
       </div>
     </article>
   ))}
