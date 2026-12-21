@@ -68,8 +68,8 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .hm-button:active { transform: translateY(1px); }
 .hm-link { font-weight: 650; color: var(--hm-ink); text-decoration: underline; text-decoration-color: var(--hm-rule); text-decoration-thickness: 2px; text-underline-offset: 0.3em; white-space: nowrap; transition: text-decoration-color 0.2s var(--hm-ease); }
 .hm-link:hover { text-decoration-color: var(--hm-accent); }
-.hm-portrait { margin: 0; justify-self: end; width: 100%; max-width: 360px; }
-.hm-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--hm-radius); background: var(--hm-band); }
+.hm-portrait { margin: 0; justify-self: end; width: 100%; max-width: 220px; }
+.hm-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--hm-radius); background: var(--hm-band); }
 .hm-portrait figcaption { margin-top: var(--hm-space-2); font-size: var(--hm-text-small); line-height: 1.5; color: var(--hm-muted); }
 
 /* About: one reading column beside its heading */
@@ -156,7 +156,7 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 
 /* About */
 .about-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--hm-space-5); align-items: start; }
-.about-split .hm-portrait { justify-self: start; max-width: 340px; }
+.about-split .hm-portrait { justify-self: start; max-width: 220px; }
 
 /* Publications filters */
 .site .pub-filter-panel { display: flex; flex-direction: column; gap: var(--hm-space-2); margin-top: var(--hm-space-3); padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
@@ -221,13 +221,13 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
   .line-head { grid-template-columns: minmax(0, 1fr); gap: var(--hm-space-2); }
   .study { grid-template-columns: 120px minmax(0, 1fr); gap: var(--hm-space-2); }
   .hm-hero-grid, .hm-split, .hm-lines, .hm-facts, .about-split, .paper-cols { grid-template-columns: minmax(0, 1fr); gap: var(--hm-space-4); }
-  .hm-portrait { justify-self: start; max-width: 280px; grid-row: 1; }
+  .hm-portrait { justify-self: start; max-width: 160px; grid-row: 1; }
   .hm-about, .hm-research, .hm-pubs { padding: var(--hm-space-5) 0; }
   .site .pub-list article.pub, .site .selected-pubs article.pub { grid-template-columns: 96px minmax(0, 1fr); gap: var(--hm-space-2); }
 }
 @media (max-width: 520px) {
   .hm-wrap { padding: 0 var(--hm-space-2); }
-  .hm-portrait { max-width: 200px; }
+  .hm-portrait { max-width: 128px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

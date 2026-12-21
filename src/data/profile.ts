@@ -7,7 +7,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/hyungwoosong',
   github: 'https://github.com/bobbyhwsong',
   cv: '/assets/Hyungwoo_Song_CV.pdf',
-  portrait: '/assets/hyungwoo-song-portrait.jpg'
+  portrait: '/assets/hyungwoo-song-portrait-face.jpg'
 };
 
 export const ui = {
