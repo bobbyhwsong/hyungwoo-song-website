@@ -9,18 +9,23 @@ const { publications, selected = false, limit, line, exclude = [], lang = 'en' }
   lang?: 'en' | 'ko';
 };
 const inLine = (p: Publication) => !line || (line === 'other' ? !p.line : p.line === line);
-// 최신순: 연도, 같은 해에는 학회가 열리는 달 기준 (모르는 학회는 원래 순서 유지)
-const venueMonth: Record<string, number> = { IUI: 3, CHI: 4, HCII: 7, SIGIR: 7, AIED: 7, UIST: 9, ASSETS: 10 };
-const month = (p: Publication) => venueMonth[p.v.split(/[\s’']/)[0]] ?? 0;
+// 최신순: 학회가 열린 연월(d, 'YYYY-MM') 기준
 const sorted = [...publications]
   .filter(inLine)
   .filter((p) => !p.url || !exclude.includes(p.url))
-  .sort((a, b) => Number(b.y) - Number(a.y) || month(b) - month(a));
+  .sort((a, b) => b.d.localeCompare(a.d));
 const chosen = selected ? sorted.filter((p) => p.sel) : sorted;
 const items = limit ? chosen.slice(0, limit) : selected ? chosen.slice(0, 5) : chosen;
 const isFirstAuthor = (authors: string) => authors.trim().startsWith('Hyungwoo Song');
 const external = (url: string) => url.startsWith('http');
 const firstLabel = lang === 'ko' ? '1저자' : '1st author';
+const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// 'CHI ’26' -> 'CHI', 'IUI ’26 Companion' -> 'IUI Companion', 'HCII 2026' -> 'HCII'
+const venueName = (v: string) => v.replace(/\s*(’\d{2}|\d{4})/, '').trim();
+const when = (d: string) => {
+  const [y, m] = d.split('-').map(Number);
+  return lang === 'ko' ? `${y}년 ${m}월` : `${monthsEn[m - 1]} ${y}`;
+};
 ---
 <div class={`pub-list ${selected ? 'selected-pubs' : 'publication-gallery'}`}>
   {items.map((p) => (
@@ -44,7 +49,7 @@ const firstLabel = lang === 'ko' ? '1저자' : '1st author';
       )}
       <div class="pub-main">
         <p class="pub-line">
-          <span>{p.v}</span>
+          <span class="pub-where"><b class="pub-venue">{venueName(p.v)}</b> <time class="pub-date" datetime={p.d}>{when(p.d)}</time></span>
           {!selected && <span>{p.kind}</span>}
           {isFirstAuthor(p.a) && <span class="pub-first">{firstLabel}</span>}
           {p.award && <span class="pub-award">{p.award}</span>}
