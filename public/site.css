@@ -3,6 +3,7 @@
 /* Hallmark · reworded "Recent work" heading to "Selected publications" (EN) · 54 names the eyebrow above it */
 /* Hallmark · reworded "SIGIR ’24 · SIGIR ’26 · CHI ’26" and the keyword list to commas and a list · 63 names the middle dots */
 /* Hallmark · dropped the "Hello, I’m" eyebrow and the 01/02 ordinals · 54 */
+/* Taste Skill 2.6 (leonxlnx/taste-skill), applied by hand, scripts not run: plainer copy, no label-colon lines, no decorative heavy rules, hero name on one line beside a small portrait */
 /* Hallmark · waive 58 · the about prose is the owner’s own words, kept verbatim */
 
 :root {
@@ -57,9 +58,9 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 
 /* Hero: the name and the portrait */
 .hm-hero { padding: var(--hm-space-5) 0 var(--hm-space-6); }
-.hm-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--hm-space-5); align-items: center; }
-.hm-hero h1 { margin: 0; font-size: var(--hm-text-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; }
-.hm-lede { margin: var(--hm-space-3) 0 0; font-size: var(--hm-text-lede); line-height: 1.45; color: var(--hm-ink-soft); max-width: 32ch; }
+.hm-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--hm-space-5); align-items: center; }
+.hm-hero h1 { margin: 0; font-size: var(--hm-text-display); text-wrap: balance; font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; }
+.hm-lede { margin: var(--hm-space-3) 0 0; font-size: var(--hm-text-lede); line-height: 1.45; color: var(--hm-ink-soft); max-width: 44ch; }
 .hm-lede a { color: var(--hm-ink); text-decoration: underline; text-decoration-color: var(--hm-rule); text-underline-offset: 0.2em; }
 .hm-lede a:hover { text-decoration-color: var(--hm-accent); }
 .hm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-3); margin-top: var(--hm-space-4); }
@@ -68,7 +69,7 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .hm-button:active { transform: translateY(1px); }
 .hm-link { font-weight: 650; color: var(--hm-ink); text-decoration: underline; text-decoration-color: var(--hm-rule); text-decoration-thickness: 2px; text-underline-offset: 0.3em; white-space: nowrap; transition: text-decoration-color 0.2s var(--hm-ease); }
 .hm-link:hover { text-decoration-color: var(--hm-accent); }
-.hm-portrait { margin: 0; justify-self: end; width: 100%; max-width: 220px; }
+.hm-portrait { margin: 0; justify-self: end; width: 220px; max-width: 100%; }
 .hm-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--hm-radius); background: var(--hm-band); }
 .hm-portrait figcaption { margin-top: var(--hm-space-2); font-size: var(--hm-text-small); line-height: 1.5; color: var(--hm-muted); }
 
@@ -94,7 +95,7 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 /* Research: two lines on a band */
 .hm-research { padding: var(--hm-space-6) 0; background: var(--hm-band); }
 .hm-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hm-space-5); margin-top: var(--hm-space-4); }
-.hm-line { display: flex; flex-direction: column; padding-top: var(--hm-space-3); border-top: 2px solid var(--hm-ink); color: var(--hm-ink-soft); }
+.hm-line { display: flex; flex-direction: column; padding-top: var(--hm-space-3); border-top: 1px solid var(--hm-rule); color: var(--hm-ink-soft); }
 .hm-line h3 { margin: 0 0 var(--hm-space-2); font-size: var(--hm-text-title); font-weight: 750; letter-spacing: -0.02em; transition: color 0.2s var(--hm-ease); }
 .hm-line:hover h3 { color: var(--hm-accent); }
 .hm-line p { margin: 0; font-size: var(--hm-text-body); line-height: 1.7; max-width: 60ch; }
@@ -180,7 +181,7 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 
 /* Paper page */
 .paper-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hm-space-4); margin: 0; padding: 0; list-style: none; }
-.paper-figures li { border-top: 2px solid var(--hm-ink); padding-top: var(--hm-space-2); }
+.paper-figures li { border-top: 1px solid var(--hm-rule); padding-top: var(--hm-space-2); }
 .paper-figures strong { display: block; font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: var(--hm-ink); }
 .paper-figures span { display: block; margin-top: var(--hm-space-1); color: var(--hm-ink-soft); font-size: var(--hm-text-body); line-height: 1.5; }
 .paper-statement { margin: 0; max-width: 30ch; font-size: var(--hm-text-section); font-weight: 750; line-height: 1.2; letter-spacing: -0.03em; color: var(--hm-ink); }
