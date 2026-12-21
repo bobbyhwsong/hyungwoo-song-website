@@ -48,12 +48,12 @@ export const lifePosts: LifePost[] = [
     body: {
       en: [
         'What I take from Han Byung-Chul’s The Crisis of Narration is not simply nostalgia for stories. It is a warning about a life made only of updates. There can be many events, many records, many posts, and still no narrative strong enough to hold them together.',
-        'This matters to me because research also risks becoming an update machine: papers, deadlines, prototypes, outputs. Field Notes are partly a small resistance to that. They are a way to ask what thread connects the fragments, not just how many fragments have accumulated.',
+        'This matters to me because research also risks becoming an update machine: papers, deadlines, prototypes, outputs. Writing these notes is partly a small resistance to that. They are a way to ask what thread connects the fragments, not just how many fragments have accumulated.',
         'Narrative is not decoration after life happens. It is one of the ways a person becomes able to stay with what happened.'
       ],
       ko: [
-        '한병철의 『서사의 위기』에서 제가 가져가고 싶은 것은 단순히 “이야기가 좋다”는 향수는 아닙니다. 오히려 업데이트만 남은 삶에 대한 경고에 가깝습니다. 사건은 많고, 기록도 많고, 게시물도 많은데, 그것들을 붙잡아줄 만큼 느린 서사는 없는 상태 말입니다.',
-        '이 말이 연구하는 삶에도 꽤 닿아 있다고 느꼈습니다. 연구도 자칫하면 업데이트 기계가 됩니다. 논문, 마감, 프로토타입, 산출물. 이런 글을 남기는 이유도 조금은 여기에 있습니다. 조각이 얼마나 쌓였는지가 아니라, 그 조각들을 어떤 실로 묶을 수 있는지를 묻고 싶기 때문입니다.',
+        '한병철의 『서사의 위기』에서 제가 가져가고 싶은 것은 “이야기가 좋다”는 향수보다 업데이트만 남은 삶에 대한 경고입니다. 사건은 많고, 기록도 많고, 게시물도 많은데, 그것들을 붙잡아줄 만큼 느린 서사는 없는 상태 말입니다.',
+        '이 말이 연구하는 삶에도 꽤 닿아 있다고 느꼈습니다. 연구도 자칫하면 논문, 마감, 프로토타입, 산출물을 쏟아 내는 업데이트 기계가 됩니다. 이런 글을 남기는 이유도 조금은 여기에 있습니다. 조각이 얼마나 쌓였는지가 아니라, 그 조각들을 어떤 실로 묶을 수 있는지를 묻고 싶기 때문입니다.',
         '서사는 삶이 끝난 뒤 붙는 장식이 아닙니다. 어떤 일이 나에게 일어났는지 오래 붙들 수 있게 해주는 형식입니다.'
       ]
     },

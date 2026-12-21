@@ -4,53 +4,71 @@ import PublicationList from '../../components/PublicationList.astro';
 import { publications } from '../../data/publications';
 import { profile } from '../../data/profile';
 ---
-<BaseLayout title="Hyungwoo Song — HCI 연구자" lang="ko" description="서울대학교 지능정보융합학과 박사과정 송형우의 홈페이지입니다.">
-  <section class="profile-intro">
-    <div class="wrap">
-      <div class="profile-heading">
-        <img class="profile-photo" src={profile.portrait} alt="송형우 프로필 사진" />
-        <div class="profile-name">
-          <h1>송형우</h1>
-          <p>HCI 박사과정생</p>
-        </div>
-        <div class="profile-affiliation">
-          <a href="https://www.snu.ac.kr/" target="_blank" rel="noreferrer">서울대학교</a>
-          <span>지능정보융합학과</span>
-          <span>서울, 대한민국</span>
-          <div class="profile-links"><a href={`mailto:${profile.email}`}>Email</a><a href={profile.scholar} target="_blank" rel="noreferrer">Scholar</a><a href={profile.cv}>CV</a></div>
+<BaseLayout title="Hyungwoo Song — HCI 연구자" lang="ko" page="home" description="서울대학교 지능정보융합학과 박사과정 송형우의 홈페이지입니다.">
+  <section class="hm-hero">
+    <div class="hm-wrap hm-hero-grid">
+      <div class="hm-hero-text">
+        <h1>송형우</h1>
+        <p class="hm-lede"><a href="https://www.snu.ac.kr/" target="_blank" rel="noreferrer">서울대학교</a> 지능정보융합학과 HCI 박사과정생</p>
+        <div class="hm-actions">
+          <a class="hm-button" href={`mailto:${profile.email}`}>Email</a>
+          <a class="hm-link" href={profile.cv}>CV</a>
+          <a class="hm-link" href={profile.scholar} target="_blank" rel="noreferrer">Scholar</a>
         </div>
       </div>
-      <div class="profile-statement">
+      <figure class="hm-portrait">
+        <img src={profile.portrait} alt="송형우 프로필 사진" width="480" height="600" fetchpriority="high" />
+        <figcaption>서울, 대한민국</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="hm-about">
+    <div class="hm-wrap hm-split">
+      <h2>소개</h2>
+      <div class="hm-prose">
         <p><a href="https://www.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />서울대학교</a> <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">지능정보융합학과</a> 박사과정생이고, <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener">서봉원</a> 교수님의 <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff aff-box" src="/assets/logos/hcc.png" alt="" />Human-Centered Computing Lab</a>에서 Human-AI Interaction을 연구하고 있습니다.</p>
         <p>AI를 쓰면서도 <b>사람이 스스로 판단할 수 있는 방법</b>을 연구합니다. 사람들이 AI에게 무엇을 기대하고 어디서 막히는지 먼저 살펴보고, 그에 맞게 AI가 어떻게 말하고 행동해야 할지 설계합니다. 지금까지는 의료, 쇼핑, 교육에서 이 일을 해 왔습니다.</p>
-        <div class="profile-education">
-          <p class="edu-label">공부한 곳</p>
-          <ul>
-            <li>박사과정, <a href="https://www.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />서울대학교</a> <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">지능정보융합학과</a>, 2024.9 – 2027.8 (예정)</li>
-            <li>석사, <a href="https://www.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />서울대학교</a> <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">지능정보융합학과</a>, 2022.9 – 2024.8</li>
-            <li>학사, <a href="https://www.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />서울대학교</a> <a href="https://ece.snu.ac.kr/" target="_blank" rel="noopener">전기·정보공학부</a>, 2016.3 – 2022.8</li>
-          </ul>
+        <div class="hm-facts">
+          <div>
+            <h3>공부한 곳</h3>
+            <ul class="hm-edu">
+              <li><span>박사과정, <a href="https://www.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />서울대학교</a> <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">지능정보융합학과</a></span><time>2024.9 – 2027.8 (예정)</time></li>
+              <li><span>석사, <a href="https://www.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />서울대학교</a> <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">지능정보융합학과</a></span><time>2022.9 – 2024.8</time></li>
+              <li><span>학사, <a href="https://www.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />서울대학교</a> <a href="https://ece.snu.ac.kr/" target="_blank" rel="noopener">전기·정보공학부</a></span><time>2016.3 – 2022.8</time></li>
+            </ul>
+          </div>
+          <div>
+            <h3>키워드</h3>
+            <ul class="hm-keywords"><li>인간-AI 상호작용</li><li>개인화</li><li>결정 준비</li><li>접근성</li><li>LLM 에이전트</li></ul>
+          </div>
         </div>
-        <div class="profile-keywords"><span>키워드</span>인간-AI 상호작용 · 개인화 · 결정 준비 · 접근성 · LLM 에이전트</div>
       </div>
     </div>
   </section>
 
-  <section class="research-map">
-    <div class="wrap">
-      <p class="section-label">Research</p>
+  <section class="hm-research">
+    <div class="hm-wrap">
       <h2>두 연구 줄기</h2>
-      <div class="research-links two">
-        <a href="/ko/research/#decisions"><span>01</span><strong>결정에 대비시키기</strong><p>AI는 남의 경험을 대개 리뷰 요약이나 검색 답변 같은 정보로 전합니다. 저는 그 경험을 사용자가 주인공인 경험으로 바꾸는 AI를 만듭니다. 이야기를 사용자의 상황에 놓고, 사용자를 비춘 AI와 대화하게 하고, 미리 직접 해 보게 합니다.</p><p class="papers">SIGIR ’24 · SIGIR ’26 · CHI ’26</p></a>
-        <a href="/ko/research/#accessibility"><span>02</span><strong>접근성</strong><p>보는 사람은 이미지를 보지만, 시각장애인 독자는 누군가 써 둔 설명만 받습니다. 저자가 독자의 맥락과 문화에 맞는 대체 텍스트를 쓰도록 돕고, 시각장애인 쇼핑객의 피드백을 AI 대체 텍스트의 기준으로 옮기며, 장애 학생과 필기 도우미를 잇는 도구를 만듭니다.</p><p class="papers">ASSETS ’24 · ASSETS ’25 · ASSETS ’26</p></a>
+      <div class="hm-lines">
+        <a class="hm-line" href="/ko/research/#decisions">
+          <h3>결정에 대비시키기</h3>
+          <p>AI는 남의 경험을 대개 리뷰 요약이나 검색 답변 같은 정보로 전합니다. 저는 그 경험을 사용자가 주인공인 경험으로 바꾸는 AI를 만듭니다. 이야기를 사용자의 상황에 놓고, 사용자를 비춘 AI와 대화하게 하고, 미리 직접 해 보게 합니다.</p>
+          <p class="hm-venues">SIGIR ’24, SIGIR ’26, CHI ’26</p>
+        </a>
+        <a class="hm-line" href="/ko/research/#accessibility">
+          <h3>접근성</h3>
+          <p>보는 사람은 이미지를 보지만, 시각장애인 독자는 누군가 써 둔 설명만 받습니다. 저자가 독자의 맥락과 문화에 맞는 대체 텍스트를 쓰도록 돕고, 시각장애인 쇼핑객의 피드백을 AI 대체 텍스트의 기준으로 옮기며, 장애 학생과 필기 도우미를 잇는 도구를 만듭니다.</p>
+          <p class="hm-venues">ASSETS ’24, ASSETS ’25, ASSETS ’26</p>
+        </a>
       </div>
-      <p class="research-next"><strong>다음 연구:</strong> 사람이 AI 에이전트나 로봇에게 일을 맡기기 전에, 그 결과를 미리 겪어 보게 하기.</p>
+      <p class="hm-next"><b>다음 연구:</b> 사람이 AI 에이전트나 로봇에게 일을 맡기기 전에, 그 결과를 미리 겪어 보게 하기.</p>
     </div>
   </section>
 
-  <section class="home-publications">
-    <div class="wrap">
-      <div class="section-heading"><div><p class="section-label">Selected publications</p><h2>대표 논문</h2></div><a href="/ko/publications/">전체 논문 <span aria-hidden="true">→</span></a></div>
+  <section class="hm-pubs">
+    <div class="hm-wrap">
+      <div class="hm-pubs-head"><h2>대표 논문</h2><a class="hm-link" href="/ko/publications/">전체 논문</a></div>
       <div class="reference-publications"><PublicationList publications={publications} selected={true} limit={6} /></div>
     </div>
   </section>

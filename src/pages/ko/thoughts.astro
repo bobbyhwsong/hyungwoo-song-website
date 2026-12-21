@@ -1,5 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { thoughts } from '../../data/thoughts';
+const fmt = (d: string) => d.split('-').map(Number).join('.');
 ---
-<BaseLayout title="생각 — Hyungwoo Song" lang="ko"><section class="page-hero thoughts-hero"><div class="wrap"><div class="eyebrow">Thoughts</div><h1 class="page-title">논문은 아니지만 남겨 두고 싶은 생각들</h1><p class="lead">읽고 본 것, 연구하다 생긴 질문을 정리되지 않은 채로 적어 둡니다.</p></div></section><section class="section tight"><div class="wrap thought-index">{thoughts.map((thought, i)=><a class={`thought-row tone-${i % 4}`} href={`/ko/thoughts/${thought.slug}/`}><div class="note-number">{String(i+1).padStart(2,'0')}</div><div><span class="stamp">{thought.kind.ko} · {thought.tags.slice(0,2).join(' · ')}</span><h2>{thought.title.ko}</h2><p>{thought.excerpt.ko}</p></div><span class="arrow">→</span></a>)}</div></section></BaseLayout>
+<BaseLayout title="생각 — Hyungwoo Song" lang="ko">
+  <section class="pg-head"><div class="hm-wrap">
+    <h1>논문은 아니지만 남겨 두고 싶은 생각들</h1>
+    <p class="hm-lede">읽고 본 것, 연구하다 생긴 질문을 다듬기 전에 적어 둡니다.</p>
+  </div></section>
+  <section class="pg-section"><div class="hm-wrap">
+    <div class="rows two">{thoughts.map((thought) => (
+      <a href={`/ko/thoughts/${thought.slug}/`}><span class="row-label">{thought.kind.ko}<br /><time datetime={thought.date}>{fmt(thought.date)}</time></span><div><h3>{thought.title.ko}</h3><p>{thought.excerpt.ko}</p></div></a>
+    ))}</div>
+  </div></section>
+</BaseLayout>

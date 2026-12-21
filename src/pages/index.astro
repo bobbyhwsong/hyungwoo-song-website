@@ -4,54 +4,71 @@ import PublicationList from '../components/PublicationList.astro';
 import { publications } from '../data/publications';
 import { profile } from '../data/profile';
 ---
-<BaseLayout title="Hyungwoo Song — HCI Researcher" lang="en" description="Hyungwoo Song builds AI that turns what others have seen and lived into something one person can use. Ph.D. student in HCI at Seoul National University.">
-  <section class="profile-intro">
-    <div class="wrap">
-      <div class="profile-heading">
-        <img class="profile-photo" src={profile.portrait} alt="Portrait of Hyungwoo Song" />
-        <div class="profile-name">
-          <p class="eyebrow">Hello, I’m</p>
-          <h1>Hyungwoo Song.</h1>
-          <p>Ph.D. student in HCI</p>
-        </div>
-        <div class="profile-affiliation">
-          <a href="https://www.snu.ac.kr/" target="_blank" rel="noreferrer">Seoul National University</a>
-          <span>Graduate School of Intelligence and Information</span>
-          <span>Seoul, Republic of Korea</span>
-          <div class="profile-links"><a href={`mailto:${profile.email}`}>Email</a><a href={profile.scholar} target="_blank" rel="noreferrer">Scholar</a><a href={profile.cv}>CV</a></div>
+<BaseLayout title="Hyungwoo Song — HCI Researcher" lang="en" page="home" description="Hyungwoo Song builds AI that turns what others have seen and lived into something one person can use. Ph.D. student in HCI at Seoul National University.">
+  <section class="hm-hero">
+    <div class="hm-wrap hm-hero-grid">
+      <div class="hm-hero-text">
+        <h1>Hyungwoo Song</h1>
+        <p class="hm-lede">Ph.D. student in HCI at <a href="https://www.snu.ac.kr/" target="_blank" rel="noreferrer">Seoul National University</a>.</p>
+        <div class="hm-actions">
+          <a class="hm-button" href={`mailto:${profile.email}`}>Email</a>
+          <a class="hm-link" href={profile.cv}>CV</a>
+          <a class="hm-link" href={profile.scholar} target="_blank" rel="noreferrer">Scholar</a>
         </div>
       </div>
-      <div class="profile-statement">
-        <p>I'm a Ph.D. student in the <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">Department of Intelligence and Information</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a>, where I work with <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener">Bongwon Suh</a> in the <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff aff-box" src="/assets/logos/hcc.png" alt="" />Human-Centered Computing Lab</a>, working on Human-AI Interaction.</p>
+      <figure class="hm-portrait">
+        <img src={profile.portrait} alt="Portrait of Hyungwoo Song" width="480" height="600" fetchpriority="high" />
+        <figcaption>Graduate School of Intelligence and Information<br />Seoul, Republic of Korea</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="hm-about">
+    <div class="hm-wrap hm-split">
+      <h2>About</h2>
+      <div class="hm-prose">
+        <p>I'm a Ph.D. student in the <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">Department of Intelligence and Information</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a>, where I work with <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener">Bongwon Suh</a> in the <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff aff-box" src="/assets/logos/hcc.png" alt="" />Human-Centered Computing Lab</a> on Human-AI Interaction.</p>
         <p>I study <b>how people can keep making their own judgments while using AI</b>. I start by looking at what people expect from AI and where they get stuck, then design how the AI should talk and act for them. So far I've done this in healthcare, shopping, and education.</p>
-        <div class="profile-education">
-          <p class="edu-label">Where I studied</p>
-          <ul>
-            <li>Ph.D., <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">Intelligence and Information</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a>, 2024.9 – 2027.8 (expected)</li>
-            <li>M.S., <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">Intelligence and Information</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a>, 2022.9 – 2024.8</li>
-            <li>B.S., <a href="https://ece.snu.ac.kr/" target="_blank" rel="noopener">Electrical and Computer Engineering</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a>, 2016.3 – 2022.8</li>
-          </ul>
+        <div class="hm-facts">
+          <div>
+            <h3>Where I studied</h3>
+            <ul class="hm-edu">
+              <li><span>Ph.D., <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">Intelligence and Information</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a></span><time>2024.9 – 2027.8 (expected)</time></li>
+              <li><span>M.S., <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">Intelligence and Information</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a></span><time>2022.9 – 2024.8</time></li>
+              <li><span>B.S., <a href="https://ece.snu.ac.kr/" target="_blank" rel="noopener">Electrical and Computer Engineering</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a></span><time>2016.3 – 2022.8</time></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Keywords</h3>
+            <ul class="hm-keywords"><li>Human-AI Interaction</li><li>Personalization</li><li>Decision Preparation</li><li>Accessibility</li><li>LLM Agents</li></ul>
+          </div>
         </div>
-        <div class="profile-keywords"><span>Keywords</span>Human-AI Interaction · Personalization · Decision Preparation · Accessibility · LLM Agents</div>
       </div>
     </div>
   </section>
 
-  <section class="research-map">
-    <div class="wrap">
-      <p class="section-label">Research</p>
+  <section class="hm-research">
+    <div class="hm-wrap">
       <h2>Two lines of work</h2>
-      <div class="research-links two">
-        <a href="/research/#decisions"><span>01</span><strong>Preparing people for decisions</strong><p>AI usually passes on other people's experiences as information, such as review summaries and search answers. I build AI that turns those experiences into ones where the user is the protagonist: placing them in the user's situation, letting the user talk with an AI that mirrors them, and letting the user rehearse it first.</p><p class="papers">SIGIR ’24 · SIGIR ’26 · CHI ’26</p></a>
-        <a href="/research/#accessibility"><span>02</span><strong>Accessibility</strong><p>Sighted people see an image; a blind reader gets whatever description someone wrote. I build tools that help authors write image descriptions that fit the reader's context and culture, turn blind shoppers' feedback into criteria for AI-written alt text, and build tools that connect students with disabilities and their peer note-takers.</p><p class="papers">ASSETS ’24 · ASSETS ’25 · ASSETS ’26</p></a>
+      <div class="hm-lines">
+        <a class="hm-line" href="/research/#decisions">
+          <h3>Preparing people for decisions</h3>
+          <p>AI usually passes on other people's experiences as information, such as review summaries and search answers. I build AI that turns those experiences into ones where the user is the protagonist: placing them in the user's situation, letting the user talk with an AI that mirrors them, and letting the user rehearse it first.</p>
+          <p class="hm-venues">SIGIR ’24, SIGIR ’26, CHI ’26</p>
+        </a>
+        <a class="hm-line" href="/research/#accessibility">
+          <h3>Accessibility</h3>
+          <p>Sighted people see an image; a blind reader gets whatever description someone wrote. I build tools that help authors write image descriptions that fit the reader's context and culture, turn blind shoppers' feedback into criteria for AI-written alt text, and build tools that connect students with disabilities and their peer note-takers.</p>
+          <p class="hm-venues">ASSETS ’24, ASSETS ’25, ASSETS ’26</p>
+        </a>
       </div>
-      <p class="research-next"><strong>Next:</strong> letting people experience what an AI agent or robot will do before they hand a task to it.</p>
+      <p class="hm-next"><b>Next:</b> letting people experience what an AI agent or robot will do before they hand a task to it.</p>
     </div>
   </section>
 
-  <section class="home-publications">
-    <div class="wrap">
-      <div class="section-heading"><div><p class="section-label">Selected publications</p><h2>Recent work</h2></div><a href="/publications/">All publications <span aria-hidden="true">→</span></a></div>
+  <section class="hm-pubs">
+    <div class="hm-wrap">
+      <div class="hm-pubs-head"><h2>Selected publications</h2><a class="hm-link" href="/publications/">All publications</a></div>
       <div class="reference-publications"><PublicationList publications={publications} selected={true} limit={6} /></div>
     </div>
   </section>

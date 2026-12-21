@@ -1,6 +1,6 @@
 ---
 import { profile, ui, type Lang } from '../data/profile';
-const { title, description = '', lang = 'en' } = Astro.props as { title: string; description?: string; lang?: Lang };
+const { title, description = '', lang = 'en', page } = Astro.props as { title: string; description?: string; lang?: Lang; page?: string };
 const t = ui[lang];
 const prefix = t.langPrefix;
 const link = (path: string) => `${prefix}${path}` || '/';
@@ -16,8 +16,9 @@ const link = (path: string) => `${prefix}${path}` || '/';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/site.css" />
   </head>
-  <body>
+  <body class={page ? `site page-${page}` : 'site'}>
     <div class="site-bg"></div><div class="grain"></div>
     <header class="nav"><div class="wrap nav-inner"><a class="brand" href={link('/')} aria-label={lang === 'ko' ? '송형우 홈페이지' : 'Hyungwoo Song home'}><img class="brand-logo" src="/assets/logo-mark.svg" alt="" width="28" height="28" aria-hidden="true" /><span>{profile.name}</span></a><nav class="nav-links"><a href={link('/research/')}>{t.nav.research}</a><a href={link('/publications/')}>{t.nav.publications}</a><a href={link('/about/')}>{t.nav.about}</a><a href={link('/cv/')}>{t.nav.cv}</a><a class="lang-switch" href={t.otherLangHref}>{t.nav.otherLang}</a></nav></div></header>
     <main><slot /></main>

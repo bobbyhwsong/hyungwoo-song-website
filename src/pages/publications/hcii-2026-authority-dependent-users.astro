@@ -16,141 +16,79 @@ const citation = `@inproceedings{song2026situated,
   lang="en"
   description="HCII 2026 poster page for Hyungwoo Song's work on authority-dependent users, self-report, and system-mediated observation."
 >
-  <section class="paper-hero nk-paper-hero">
-    <div class="wrap paper-hero-grid">
-      <div>
-        <div class="eyebrow">HCII 2026 · Poster ID 157</div>
-        <h1>{title}</h1>
-        <p class="paper-subtitle">{subtitle}</p>
-        <p class="paper-authors">Hyungwoo Song, Jeongha Kim, Minju Kim, and Hyunggu Jung</p>
-        <div class="paper-action-row">
-          <a class="btn" href={`${assetBase}/HCII2026_poster_A0.pdf`} target="_blank" rel="noreferrer">Poster PDF</a>
-          <a class="btn secondary" href={`${assetBase}/HCII_2026_poster_NK.pdf`} target="_blank" rel="noreferrer">Paper PDF</a>
-          <a class="btn secondary" href="/publications/">All publications</a>
-        </div>
-      </div>
-      <aside class="paper-key-card">
-        <span>Key takeaway</span>
-        <h2>Authority reliance and private questioning can coexist.</h2>
-        <p>System-mediated observation revealed behavior that interviews alone did not capture.</p>
-      </aside>
+  <section class="pg-head"><div class="hm-wrap">
+    <p class="pg-meta">HCII 2026, poster 157</p>
+    <h1>{title}</h1>
+    <p class="hm-lede">{subtitle}</p>
+    <p class="pg-meta">Hyungwoo Song, Jeongha Kim, Minju Kim, and Hyunggu Jung</p>
+    <div class="hm-actions">
+      <a class="hm-button" href={`${assetBase}/HCII2026_poster_A0.pdf`} target="_blank" rel="noreferrer">Poster PDF</a>
+      <a class="hm-link" href={`${assetBase}/HCII_2026_poster_NK.pdf`} target="_blank" rel="noreferrer">Paper PDF</a>
+      <a class="hm-link" href="/publications/">All publications</a>
     </div>
-  </section>
+  </div></section>
 
-  <section class="section tight">
-    <div class="wrap paper-snapshot-grid">
-      <article class="paper-snapshot-card">
-        <span>5/6</span>
-        <p>participants opened the official source first.</p>
-      </article>
-      <article class="paper-snapshot-card">
-        <span>4/6</span>
-        <p>participants consulted the chatbot most often.</p>
-      </article>
-      <article class="paper-snapshot-card">
-        <span>3</span>
-        <p>behavioral patterns were revealed beyond self-report.</p>
-      </article>
-    </div>
-  </section>
+  <section class="pg-section band"><div class="hm-wrap">
+    <p class="paper-statement">People who rely on authority can still question it in private.</p>
+    <p class="pg-intro" style="margin-top: var(--hm-space-2)">Watching people use a system showed behavior that interviews alone did not capture.</p>
+    <ul class="paper-figures" style="margin-top: var(--hm-space-4)">
+      <li><strong>5 of 6</strong><span>participants opened the official source first.</span></li>
+      <li><strong>4 of 6</strong><span>participants consulted the chatbot most often.</span></li>
+      <li><strong>3</strong><span>behavior patterns that self-report did not show.</span></li>
+    </ul>
+  </div></section>
 
-  <section class="section">
-    <div class="wrap paper-two-column">
-      <div>
-        <div class="section-kicker">Overview</div>
-        <h2>From reported barriers to situated behavior.</h2>
-        <p>
-          Prior research on authority-dependent users has often relied on self-report methods such as interviews.
-          This project examines what those methods can miss by studying North Korean defectors as an extreme case of
-          users transitioning from closed to open information environments.
-        </p>
-        <p>
-          We first identified self-reported barriers in emergency medical information seeking, then used a need-informed
-          prototype as an observational probe to examine how participants evaluated multiple information sources in action.
-        </p>
+  <section class="pg-section"><div class="hm-wrap paper-cols">
+    <div>
+      <h2>From reported barriers to situated behavior</h2>
+      <div class="hm-prose" style="margin-top: var(--hm-space-3)">
+        <p>Research on authority-dependent users has mostly relied on self-report methods such as interviews. This project looks at what those methods can miss. We studied North Korean defectors as an extreme case of people moving from closed to open information environments.</p>
+        <p>We first identified the barriers participants reported in seeking emergency medical information. We then used a prototype built around those needs as an observational probe, to see how participants weighed several information sources in practice.</p>
       </div>
-      <figure class="paper-poster-preview">
-        <a href={`${assetBase}/HCII2026_poster_A0.pdf`} target="_blank" rel="noreferrer">
-          <img src={`${assetBase}/poster-source-1-preview.png`} alt="Preview of the HCII 2026 poster" loading="lazy" />
-        </a>
-        <figcaption>Poster preview. Click to open the full PDF.</figcaption>
-      </figure>
     </div>
-  </section>
+    <figure class="paper-poster">
+      <a href={`${assetBase}/HCII2026_poster_A0.pdf`} target="_blank" rel="noreferrer">
+        <img src={`${assetBase}/poster-source-1-preview.png`} alt="Preview of the HCII 2026 poster" loading="lazy" />
+      </a>
+      <figcaption>The poster. Select it to open the full PDF.</figcaption>
+    </figure>
+  </div></section>
 
-  <section class="section paper-band">
-    <div class="wrap">
-      <div class="section-kicker">Approach</div>
-      <h2>Prototype as observational probe.</h2>
-      <div class="paper-method-flow">
-        <article>
-          <span>01</span>
-          <h3>Interviews</h3>
-          <p>Semi-structured interviews with six North Korean defectors identified self-reported barriers.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Need-informed prototype</h3>
-          <p>A multi-source emergency medical information system provided guidelines and a private AI Assistant.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Scenario observation</h3>
-          <p>Think-aloud, source consultation logs, chatbot logs, and post-task interviews surfaced situated behavior.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section class="pg-section"><div class="hm-wrap hm-split">
+    <h2>A prototype as an observational probe</h2>
+    <ol class="rows">
+      <li><span class="row-label">Step 1</span><div><h3>Interviews</h3><p>Semi-structured interviews with six North Korean defectors identified the barriers they reported.</p></div><span class="row-end"></span></li>
+      <li><span class="row-label">Step 2</span><div><h3>A prototype built on their needs</h3><p>A multi-source emergency medical information system offered official guidelines and a private AI assistant.</p></div><span class="row-end"></span></li>
+      <li><span class="row-label">Step 3</span><div><h3>Scenario observation</h3><p>Think-aloud, source consultation logs, chatbot logs, and post-task interviews showed how participants actually behaved.</p></div><span class="row-end"></span></li>
+    </ol>
+  </div></section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-kicker">Findings</div>
-      <h2>What self-report missed.</h2>
-      <div class="paper-findings-grid">
-        <article>
-          <span>Finding 1</span>
-          <h3>Authority bias + private questioning</h3>
-          <p>Participants often began with authoritative sources, but privately questioned the chatbot when they became uncertain.</p>
-        </article>
-        <article>
-          <span>Finding 2</span>
-          <h3>Persona-mediated relief from inhibition</h3>
-          <p>An informal chatbot persona reduced hesitation and supported repeated clarification.</p>
-        </article>
-        <article>
-          <span>Finding 3</span>
-          <h3>Conceptual misalignment beyond vocabulary</h3>
-          <p>Difficulties were not only about unfamiliar words; participants needed help connecting biomedical concepts to prior explanatory frameworks.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section class="pg-section band"><div class="hm-wrap hm-split">
+    <h2>What self-report missed</h2>
+    <ol class="rows">
+      <li><span class="row-label">Finding 1</span><div><h3>Authority bias alongside private questioning</h3><p>Participants often started with authoritative sources, then asked the chatbot privately when they became unsure.</p></div><span class="row-end"></span></li>
+      <li><span class="row-label">Finding 2</span><div><h3>An informal persona lowered hesitation</h3><p>A casual chatbot persona made participants less hesitant and supported repeated clarification.</p></div><span class="row-end"></span></li>
+      <li><span class="row-label">Finding 3</span><div><h3>Misaligned concepts, beyond vocabulary</h3><p>Unfamiliar words were only part of the difficulty. Participants needed help connecting biomedical concepts to the explanations they already held.</p></div><span class="row-end"></span></li>
+    </ol>
+  </div></section>
 
-  <section class="section tight">
-    <div class="wrap paper-implication-panel">
-      <div>
-        <div class="section-kicker">Design implications</div>
-        <h2>Design for conditions that let people ask.</h2>
-      </div>
-      <ul>
-        <li><strong>Support low-pressure questioning</strong> through private channels for questioning authoritative information.</li>
-        <li><strong>Enable non-judgmental clarification</strong> by normalizing repeated questions and simple explanations.</li>
-        <li><strong>Bridge conceptual frameworks</strong> beyond word-level simplification or translation.</li>
-      </ul>
-    </div>
-  </section>
+  <section class="pg-section"><div class="hm-wrap hm-split">
+    <h2>Design for conditions that let people ask</h2>
+    <ul class="rows two">
+      <li><span class="row-label">Low pressure</span><div><h3>Support low-pressure questioning</h3><p>Offer private channels for questioning authoritative information.</p></div></li>
+      <li><span class="row-label">No judgment</span><div><h3>Make clarification non-judgmental</h3><p>Treat repeated questions and simple explanations as normal.</p></div></li>
+      <li><span class="row-label">Concepts</span><div><h3>Bridge conceptual frameworks</h3><p>Go beyond simplifying or translating words.</p></div></li>
+    </ul>
+  </div></section>
 
-  <section class="section">
-    <div class="wrap paper-materials">
-      <div>
-        <div class="section-kicker">Materials</div>
-        <h2>Poster and paper.</h2>
+  <section class="pg-section"><div class="hm-wrap hm-split">
+    <h2>Poster and paper</h2>
+    <div>
+      <div class="hm-actions" style="margin-top: 0">
+        <a class="hm-link" href={`${assetBase}/HCII2026_poster_A0.pdf`} target="_blank" rel="noreferrer">Download poster PDF</a>
+        <a class="hm-link" href={`${assetBase}/HCII_2026_poster_NK.pdf`} target="_blank" rel="noreferrer">Download paper PDF</a>
       </div>
-      <div class="paper-material-links">
-        <a href={`${assetBase}/HCII2026_poster_A0.pdf`} target="_blank" rel="noreferrer">Download poster PDF</a>
-        <a href={`${assetBase}/HCII_2026_poster_NK.pdf`} target="_blank" rel="noreferrer">Download paper PDF</a>
-      </div>
-      <pre class="paper-citation"><code>{citation}</code></pre>
+      <pre class="citation"><code>{citation}</code></pre>
     </div>
-  </section>
+  </div></section>
 </BaseLayout>

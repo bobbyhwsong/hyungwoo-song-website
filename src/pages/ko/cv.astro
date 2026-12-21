@@ -2,4 +2,26 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { profile } from '../../data/profile';
 ---
-<BaseLayout title="CV — Hyungwoo Song" lang="ko"><section class="page-hero"><div class="wrap"><div class="eyebrow">CV</div><h1 class="page-title">CV</h1><p class="lead">여기에는 요약만 있습니다. 전체 내용은 PDF로 확인해 주세요.</p><div class="cta-row"><a class="btn" href={profile.cv}>CV PDF 다운로드</a><a class="btn secondary" href="/ko/publications/">논문 보기</a></div></div></section><section class="section"><div class="wrap grid two"><div class="card"><h3>학력</h3><p>서울대학교 지능정보융합학과 박사과정 — 2027년 가을 졸업 예정</p><p>서울대학교 지능정보융합학과 석사 — 2024년 가을 졸업</p><p>서울대학교 전기·정보공학부 학사 — 2022년 가을 졸업</p></div><div class="card"><h3>수상</h3><p>UIST 2025 Best Demo Award (People’s Choice)</p><p>서울대학교 BK21 미래혁신인재상 동상 (2025)</p><p>한국HCI학회 학술대회 2024 우수 포스터 논문상</p></div></div></section></BaseLayout>
+<BaseLayout title="CV — Hyungwoo Song" lang="ko">
+  <section class="pg-head"><div class="hm-wrap">
+    <h1>CV</h1>
+    <p class="hm-lede">여기에는 요약만 있습니다. 전체 내용은 PDF로 확인해 주세요.</p>
+    <div class="hm-actions"><a class="hm-button" href={profile.cv}>CV PDF 다운로드</a><a class="hm-link" href="/ko/publications/">논문 보기</a></div>
+  </div></section>
+  <section class="pg-section"><div class="hm-wrap hm-split">
+    <h2>학력</h2>
+    <ul class="rows two">
+      <li><span class="row-label">2027년 가을 졸업 예정</span><div><h3>박사, 지능정보융합학과</h3><p>서울대학교</p></div></li>
+      <li><span class="row-label">2024년 가을 졸업</span><div><h3>석사, 지능정보융합학과</h3><p>서울대학교</p></div></li>
+      <li><span class="row-label">2022년 가을 졸업</span><div><h3>학사, 전기·정보공학부</h3><p>서울대학교</p></div></li>
+    </ul>
+  </div></section>
+  <section class="pg-section"><div class="hm-wrap hm-split">
+    <h2>수상</h2>
+    <ul class="rows two">
+      <li><span class="row-label">2025</span><div><h3>Best Demo Award (People’s Choice)</h3><p>UIST 2025</p></div></li>
+      <li><span class="row-label">2025</span><div><h3>BK21 미래혁신인재상 동상</h3><p>서울대학교</p></div></li>
+      <li><span class="row-label">2024</span><div><h3>우수 포스터 논문상</h3><p>한국HCI학회 학술대회 2024</p></div></li>
+    </ul>
+  </div></section>
+</BaseLayout>

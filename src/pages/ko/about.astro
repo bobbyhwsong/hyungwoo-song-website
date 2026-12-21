@@ -2,4 +2,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { profile } from '../../data/profile';
 ---
-<BaseLayout title="소개 — Hyungwoo Song" lang="ko"><section class="page-hero about-hero"><div class="wrap"><div class="eyebrow">About</div><h1 class="page-title">송형우입니다.</h1><p class="lead">서울대학교 지능정보융합학과에서 HCI를 연구하는 박사과정생입니다.</p></div></section><section class="section"><div class="wrap about-grid"><img class="about-photo" src={profile.portrait} alt="송형우 프로필 사진"><div class="about-copy"><p>제 연구는 대개 구체적인 장면에서 시작합니다. 병원에서 무엇을 물어야 할지 모르는 환자, 도움이 필요하지만 친구에게 폐를 끼칠까 망설이는 학생, AI 쇼핑 에이전트의 추천을 믿어도 될지 고민하는 사용자 같은 경우입니다.</p><p>저는 이런 순간의 작은 불편함에 관심이 많습니다. 왜 어떤 사람은 질문을 하지 못하는지, 왜 어떤 말은 제대로 들리지 않는지, 왜 어떤 도움은 편리하면서도 조금 불안한지 궁금합니다.</p><p>연구 분야는 의료, 교육, 접근성, 정보 탐색으로 다양하지만 질문은 같습니다. AI가 일을 대신 처리해 주는 것보다, 사람이 계속 묻고 확인하고 스스로 결정할 수 있게 돕는 도구를 만들고 싶습니다.</p><div class="about-links"><a class="btn" href="/ko/publications/">논문</a><a class="btn secondary" href="/ko/research/">연구 방향</a><a class="btn secondary" href={profile.cv}>CV</a></div></div></div></section></BaseLayout>
+<BaseLayout title="소개 — Hyungwoo Song" lang="ko">
+  <section class="pg-head"><div class="hm-wrap">
+    <h1>송형우입니다.</h1>
+    <p class="hm-lede">서울대학교 지능정보융합학과에서 HCI를 연구하는 박사과정생입니다.</p>
+  </div></section>
+  <section class="pg-section"><div class="hm-wrap about-split">
+    <figure class="hm-portrait"><img src={profile.portrait} alt="송형우 프로필 사진" width="480" height="600" /></figure>
+    <div class="hm-prose">
+      <p>제 연구는 대개 구체적인 장면에서 시작합니다. 병원에서 무엇을 물어야 할지 모르는 환자, 도움이 필요하지만 친구에게 폐를 끼칠까 망설이는 학생, AI 쇼핑 에이전트의 추천을 믿어도 될지 고민하는 사용자 같은 경우입니다.</p>
+      <p>저는 이런 순간의 작은 불편함에 관심이 많습니다. 왜 어떤 사람은 질문을 하지 못하는지, 왜 어떤 말은 제대로 들리지 않는지, 왜 어떤 도움은 편리하면서도 조금 불안한지 궁금합니다.</p>
+      <p>의료, 교육, 접근성, 정보 탐색으로 분야는 달라도 질문은 같습니다. AI가 일을 대신 처리해 주기보다, 사람이 계속 묻고 확인하고 스스로 결정하도록 돕는 도구를 만들고 싶습니다.</p>
+      <div class="hm-actions"><a class="hm-button" href="/ko/publications/">논문</a><a class="hm-link" href="/ko/research/">연구</a><a class="hm-link" href={profile.cv}>CV</a></div>
+    </div>
+  </div></section>
+</BaseLayout>

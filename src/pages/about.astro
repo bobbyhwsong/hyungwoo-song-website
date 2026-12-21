@@ -2,4 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
 ---
-<BaseLayout title="About — Hyungwoo Song" lang="en"><section class="page-hero about-hero"><div class="wrap"><div class="eyebrow">About</div><h1 class="page-title">I look closely at how technology changes people.</h1><p class="lead">I am a Ph.D. student in Intelligence and Information at Seoul National University, working in HCI and human-centered AI.</p></div></section><section class="section"><div class="wrap about-grid"><img class="about-photo" src={profile.portrait} alt="Portrait of Hyungwoo Song"><div class="about-copy"><p>Many of my projects begin at the moment when people first have to deal with an AI system: someone unsure what to ask in a hospital, a student who needs help but does not want to burden a peer, or a user wondering whether an AI agent’s recommendation should be trusted.</p><p>I am interested less in grand predictions about the future and more in these small moments of friction. Why do some people hesitate to ask? Why do some voices have to be translated before they are taken seriously? Why can help feel convenient and unsettling at the same time?</p><p>The topics vary across accessibility, healthcare, education, and information access, but the direction is consistent. I want to design systems that do not simply make life smoother on people’s behalf, but leave people room to understand and adjust their own lives.</p><div class="about-links"><a class="btn" href="/publications/">Publications</a><a class="btn secondary" href="/research/">Research</a><a class="btn secondary" href={profile.cv}>CV</a></div></div></div></section></BaseLayout>
+<BaseLayout title="About — Hyungwoo Song" lang="en">
+  <section class="pg-head"><div class="hm-wrap">
+    <h1>I study how technology changes the way people ask, check, and decide.</h1>
+    <p class="hm-lede">Ph.D. student in Intelligence and Information at Seoul National University, working in HCI and human-centered AI.</p>
+  </div></section>
+  <section class="pg-section"><div class="hm-wrap about-split">
+    <figure class="hm-portrait"><img src={profile.portrait} alt="Portrait of Hyungwoo Song" width="480" height="600" /></figure>
+    <div class="hm-prose">
+      <p>Most of my projects start with a specific moment: a patient who doesn't know what to ask at the hospital, a student who needs help but doesn't want to burden a peer, or a shopper wondering whether to trust an AI agent's recommendation.</p>
+      <p>I'm interested in the small frictions in these moments. Why do some people hold back from asking? Why do some voices have to be translated before anyone takes them seriously? Why can help feel convenient and a little unsettling at the same time?</p>
+      <p>My work spans healthcare, education, accessibility, and information access, but the question stays the same. I want to build tools that help people keep asking, checking, and deciding for themselves, instead of tools that take the work off their hands.</p>
+      <div class="hm-actions"><a class="hm-button" href="/publications/">Publications</a><a class="hm-link" href="/research/">Research</a><a class="hm-link" href={profile.cv}>CV</a></div>
+    </div>
+  </div></section>
+</BaseLayout>

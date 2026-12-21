@@ -2,40 +2,38 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="연구 — Hyungwoo Song" lang="ko" description="두 연구 줄기: 결정에 대비시키는 AI와 접근성.">
-  <section class="page-hero"><div class="wrap">
-    <div class="eyebrow">Research</div>
-    <h1 class="page-title">남이 보고 겪은 것을, 그것이 필요한 한 사람에게 맞게 바꾸는 AI를 만듭니다.</h1>
-    <p class="lead">연구는 두 줄기입니다. 하나는 다른 사람들의 경험으로 사람을 결정에 대비시키는 연구이고, 다른 하나는 볼 수 없는 사람도 이미지를 쓸 수 있게 하는 연구입니다.</p>
+  <section class="pg-head"><div class="hm-wrap">
+    <h1>남이 보고 겪은 것을, 그것이 필요한 한 사람에게 맞게 바꾸는 AI를 만듭니다.</h1>
+    <p class="hm-lede">연구는 두 줄기입니다. 하나는 다른 사람들의 경험으로 결정을 준비하게 돕는 연구이고, 다른 하나는 볼 수 없는 사람도 이미지를 쓸 수 있게 하는 연구입니다.</p>
   </div></section>
 
-  <section class="section tight"><div class="wrap">
-    <div class="line-block" id="decisions">
-      <p class="section-label">01 · 박사논문</p>
-      <h2>결정에 대비시키기</h2>
-      <p class="lead">AI는 남의 경험을 대개 정보로 전합니다. 박사논문에서는 AI가 그 이야기를 사용자가 주인공인 경험으로 만들 때 사람이 결정에 더 잘 대비한다는 것을 보입니다. 세 연구는 읽기, 대화하기, 해 보기 순서로 나아갑니다.</p>
-      <div class="steps">
-        <article><span class="label">읽기</span><h3>Self-Referential Review</h3><p>다른 사람의 리뷰를 읽는 사람 자신의 상황에 놓이도록 고쳐 씁니다.</p><p class="papers">SIGIR ’24</p></article>
-        <article><span class="label">대화하기</span><h3>CRePe</h3><p>사용자를 비춘 AI 쇼핑 에이전트와 대화하게 하고, 그 페르소나가 사용자가 따져 보는 것을 어떻게 바꾸는지 봅니다.</p><p class="papers">SIGIR ’26</p></article>
-        <article><span class="label">해 보기</span><h3>MediBridge</h3><p>낯선 의료 체계에 온 사람이 진료를 미리 연습하게 하고, 연습한 것을 그 사람의 것으로 돌려줍니다.</p><p class="papers">CHI ’26</p></article>
-      </div>
+  <section class="pg-section" id="decisions"><div class="hm-wrap hm-split">
+    <h2>결정에 대비시키기</h2>
+    <div>
+      <p class="pg-intro">AI는 남의 경험을 대개 정보로 전합니다. 박사논문에서는 AI가 그 이야기를 사용자가 주인공인 경험으로 바꿀 때 사람이 결정을 더 잘 준비한다는 것을 보입니다. 세 연구는 읽기, 대화하기, 해 보기 순서로 나아갑니다.</p>
+      <ul class="rows">
+        <li><span class="row-label">읽기</span><div><h3>Self-Referential Review</h3><p>다른 사람의 리뷰를 읽는 사람 자신의 상황에 놓이도록 고쳐 씁니다.</p></div><span class="row-end">SIGIR ’24</span></li>
+        <li><span class="row-label">대화하기</span><div><h3>CRePe</h3><p>사용자를 닮은 AI 쇼핑 에이전트와 대화하게 하고, 그 페르소나가 사용자가 따져 보는 것을 어떻게 바꾸는지 봅니다.</p></div><span class="row-end">SIGIR ’26</span></li>
+        <li><span class="row-label">해 보기</span><div><h3>MediBridge</h3><p>낯선 의료 체계에 온 사람이 진료를 미리 연습하게 하고, 연습한 내용을 그 사람의 것으로 돌려줍니다.</p></div><span class="row-end">CHI ’26</span></li>
+      </ul>
     </div>
+  </div></section>
 
-    <div class="line-block" id="accessibility">
-      <p class="section-label">02 · 접근성</p>
-      <h2>접근성</h2>
-      <p class="lead">보는 사람은 이미지를 보지만, 시각장애인 독자는 누군가 써 둔 설명만 받습니다. 저자가 독자의 맥락과 문화에 맞는 설명을 쓰도록 돕는 도구와, 교실에서 장애 학생을 돕는 도구를 만듭니다.</p>
-      <div class="steps four">
-        <article><span class="label">교실</span><h3>EmoBridge</h3><p>이모지와 실시간 공유로 장애 학생과 필기 도우미를 잇습니다.</p><p class="papers">ASSETS ’24</p></article>
-        <article><span class="label">맥락</span><h3>AltAuthor</h3><p>이미지 분류와 멀티모달 모델로, 이미지가 놓인 맥락에 맞는 대체 텍스트를 쓰도록 돕습니다.</p><p class="papers">IUI ’25 Companion</p></article>
-        <article><span class="label">문화</span><h3>AltCAT</h3><p>대체 텍스트를 만들고, 독자의 문화를 고려해 번역합니다.</p><p class="papers">ASSETS ’25 Demo</p></article>
-        <article><span class="label">기준</span><h3>쇼핑 대체 텍스트 기준</h3><p>시각장애인과 저시력 쇼핑객의 피드백을, AI가 만든 상품 이미지 대체 텍스트를 판단할 기준으로 옮깁니다.</p><p class="papers">ASSETS ’26</p></article>
-      </div>
+  <section class="pg-section band" id="accessibility"><div class="hm-wrap hm-split">
+    <h2>접근성</h2>
+    <div>
+      <p class="pg-intro">보는 사람은 이미지를 보지만, 시각장애인 독자는 누군가 써 둔 설명만 받습니다. 저자가 독자의 맥락과 문화에 맞는 설명을 쓰도록 돕는 도구와, 교실에서 장애 학생을 돕는 도구를 만듭니다.</p>
+      <ul class="rows">
+        <li><span class="row-label">교실</span><div><h3>EmoBridge</h3><p>이모지와 실시간 공유로 장애 학생과 필기 도우미를 잇습니다.</p></div><span class="row-end">ASSETS ’24</span></li>
+        <li><span class="row-label">맥락</span><div><h3>AltAuthor</h3><p>이미지 분류와 멀티모달 모델을 써서, 이미지가 놓인 자리에 맞는 대체 텍스트를 쓰도록 돕습니다.</p></div><span class="row-end">IUI ’25 Companion</span></li>
+        <li><span class="row-label">문화</span><div><h3>AltCAT</h3><p>대체 텍스트를 만들고, 독자의 문화에 맞게 번역합니다.</p></div><span class="row-end">ASSETS ’25 Demo</span></li>
+        <li><span class="row-label">기준</span><div><h3>쇼핑 대체 텍스트 기준</h3><p>시각장애인과 저시력 쇼핑객의 피드백을 AI가 만든 상품 이미지 대체 텍스트를 판단하는 기준으로 옮깁니다.</p></div><span class="row-end">ASSETS ’26</span></li>
+      </ul>
     </div>
+  </div></section>
 
-    <div class="line-block" id="next">
-      <p class="section-label">03 · 다음 연구</p>
-      <h2>AI에게 일을 맡기기 전에</h2>
-      <p class="lead">AI 에이전트와 로봇이 사람 대신 행동하게 됩니다. 일을 맡기기 전에 그 시스템이 할 일을 미리 겪어 보게 하려 합니다. 방법은 같습니다. 결과를 읽을 보고서가 아니라 들어가 볼 수 있는 경험으로 만드는 것입니다.</p>
-    </div>
+  <section class="pg-section" id="next"><div class="hm-wrap hm-split">
+    <h2>AI에게 일을 맡기기 전에</h2>
+    <p class="pg-intro">AI 에이전트와 로봇이 사람 대신 일하기 시작했습니다. 다음 연구에서는 일을 맡기기 전에 그 시스템이 할 일을 미리 겪어 보게 하려 합니다. 방법은 같습니다. 결과를 읽을 보고서가 아니라 직접 들어가 볼 수 있는 경험으로 만듭니다.</p>
   </div></section>
 </BaseLayout>
