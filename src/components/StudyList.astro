@@ -1,0 +1,22 @@
+---
+import { studies, type Study } from '../data/research';
+const { line, lang = 'en' } = Astro.props as { line: Study['line']; lang?: 'en' | 'ko' };
+const items = studies.filter((s) => s.line === line);
+const paper = lang === 'ko' ? '논문 보기' : 'Read the paper';
+---
+<ol class="studies">
+  {items.map((s) => (
+    <li class="study" id={s.id}>
+      <div class={`study-media ${s.media?.fit === 'contain' ? 'is-contain' : ''}`} data-slot={s.media ? undefined : `research/${s.id}`}>
+        {s.media?.type === 'image' && <img src={s.media.src} alt={s.media.alt[lang]} decoding="async" />}
+        {s.media?.type === 'video' && <video src={s.media.src} poster={s.media.poster} controls muted loop playsinline preload="metadata" aria-label={s.media.alt[lang]}></video>}
+        {!s.media && <span class="study-media-name" aria-hidden="true">{s.title[lang]}</span>}
+      </div>
+      <div class="study-text">
+        <h3>{s.title[lang]}</h3>
+        <p>{s.desc[lang]}</p>
+        <p class="study-venue">{s.label[lang]}, {s.venue}{s.url && <><br /><a class="hm-link" href={s.url} target="_blank" rel="noreferrer">{paper}</a></>}</p>
+      </div>
+    </li>
+  ))}
+</ol>

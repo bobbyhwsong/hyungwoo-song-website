@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StudyList from '../components/StudyList.astro';
 ---
 <BaseLayout title="Research — Hyungwoo Song" lang="en" description="Two lines of work: AI that prepares people for decisions, and accessibility.">
   <section class="pg-head"><div class="hm-wrap">
@@ -7,30 +8,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="hm-lede">My work has two lines. One uses other people's experiences to prepare someone for a decision. The other makes images usable for people who can't see them.</p>
   </div></section>
 
-  <section class="pg-section" id="decisions"><div class="hm-wrap hm-split">
-    <h2>Preparing people for decisions</h2>
-    <div>
-      <p class="pg-intro">AI usually passes on other people's experiences as information. My dissertation shows that people are better prepared for a decision when AI turns those stories into experiences where the user is the protagonist. The three studies move from reading, to talking, to doing.</p>
-      <ul class="rows">
-        <li><span class="row-label">Read</span><div><h3>Self-Referential Review</h3><p>Rewrites other people's reviews so they are set in the reader's own situation.</p></div><span class="row-end">SIGIR ’24</span></li>
-        <li><span class="row-label">Talk</span><div><h3>CRePe</h3><p>Lets the user talk with an AI shopping agent that mirrors them, and shows how that persona changes what the user thinks through.</p></div><span class="row-end">SIGIR ’26</span></li>
-        <li><span class="row-label">Do</span><div><h3>MediBridge</h3><p>Lets newcomers to a health system rehearse a doctor's visit first, then gives what they practiced back to them as their own.</p></div><span class="row-end">CHI ’26</span></li>
-      </ul>
-    </div>
-  </div></section>
+  <section class="pg-section" id="decisions"><div class="hm-wrap"><div class="line-head"><h2>Preparing people for decisions</h2><p class="pg-intro">AI usually passes on other people's experiences as information. My dissertation shows that people are better prepared for a decision when AI turns those stories into experiences where the user is the protagonist. The three studies move from reading, to talking, to doing.</p></div><StudyList line="decisions" lang="en" /></div></section>
 
-  <section class="pg-section band" id="accessibility"><div class="hm-wrap hm-split">
-    <h2>Accessibility</h2>
-    <div>
-      <p class="pg-intro">A sighted person sees the image; a blind reader gets only the description someone wrote. I build tools that help authors write descriptions that fit the reader's context and culture, and tools that support students with disabilities in the classroom.</p>
-      <ul class="rows">
-        <li><span class="row-label">Classroom</span><div><h3>EmoBridge</h3><p>Connects students with disabilities and their peer note-takers through emoji and real-time sharing.</p></div><span class="row-end">ASSETS ’24</span></li>
-        <li><span class="row-label">Context</span><div><h3>AltAuthor</h3><p>Helps authors write alt text that fits where an image appears, using image classification and a multimodal model.</p></div><span class="row-end">IUI ’25 Companion</span></li>
-        <li><span class="row-label">Culture</span><div><h3>AltCAT</h3><p>Generates alt text and translates it with the reader's culture in mind.</p></div><span class="row-end">ASSETS ’25 Demo</span></li>
-        <li><span class="row-label">Criteria</span><div><h3>Alt text criteria for shopping</h3><p>Turns blind and low-vision shoppers’ feedback into criteria for judging AI-generated alt text in e-commerce.</p></div><span class="row-end">ASSETS ’26</span></li>
-      </ul>
-    </div>
-  </div></section>
+  <section class="pg-section band" id="accessibility"><div class="hm-wrap"><div class="line-head"><h2>Accessibility</h2><p class="pg-intro">A sighted person sees the image; a blind reader gets only the description someone wrote. I build tools that help authors write descriptions that fit the reader's context and culture, and tools that support students with disabilities in the classroom.</p></div><StudyList line="accessibility" lang="en" /></div></section>
 
   <section class="pg-section" id="next"><div class="hm-wrap hm-split">
     <h2>Before handing a task to AI</h2>
