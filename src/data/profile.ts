@@ -6,7 +6,8 @@ export const profile = {
   orcid: 'https://orcid.org/0009-0008-6649-9453',
   linkedin: 'https://www.linkedin.com/in/hyungwoosong',
   github: 'https://github.com/bobbyhwsong',
-  cv: '/assets/Hyungwoo_Song_CV.pdf',
+  // /assets is cached for a year: change ?v= whenever the PDF changes
+  cv: '/assets/Hyungwoo_Song_CV.pdf?v=20261222c',
   portrait: '/assets/hyungwoo-song-portrait-face.jpg'
 };
 
