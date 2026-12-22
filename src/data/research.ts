@@ -52,7 +52,7 @@ export const studies: Study[] = [
     id: 'alt-text-criteria', line: 'accessibility', venue: 'ASSETS ’26', url: 'https://doi.org/10.1145/3797867.3828985',
     label: { en: 'Criteria', ko: '기준' },
     title: { en: 'Alt text criteria for shopping', ko: '쇼핑 대체 텍스트 기준' },
-    desc: { en: 'Turns blind and low-vision shoppers’ feedback into criteria for judging AI-generated alt text in e-commerce.', ko: '시각장애인과 저시력 쇼핑객의 피드백을 AI가 만든 상품 이미지 대체 텍스트를 판단할 기준을 만듭니다.' },
+    desc: { en: 'Turns blind and low-vision shoppers’ feedback into criteria for judging AI-generated alt text in e-commerce.', ko: '시각장애인과 저시력 쇼핑객의 피드백으로 AI가 만든 상품 이미지 대체 텍스트를 판단할 기준을 만듭니다.' },
     media: { type: 'image', src: '/assets/research/alt-text-criteria.jpg', fit: 'contain', alt: { en: 'Research process: Study 1 with 15 blind and low-vision participants found three needs, a four-stage workflow turned them into domain-specific criteria, and Study 2 with 11 participants tested them.', ko: '연구 과정: 시각장애·저시력 참여자 15명의 연구 1에서 세 가지 요구를 찾고, 4단계 과정으로 분야별 기준을 만든 뒤, 11명의 연구 2에서 검증했습니다.' } }
   }
 ];

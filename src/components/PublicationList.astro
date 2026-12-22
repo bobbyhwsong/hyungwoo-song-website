@@ -16,9 +16,11 @@ const sorted = [...publications]
   .sort((a, b) => b.d.localeCompare(a.d));
 const chosen = selected ? sorted.filter((p) => p.sel) : sorted;
 const items = limit ? chosen.slice(0, limit) : selected ? chosen.slice(0, 5) : chosen;
-const isFirstAuthor = (authors: string) => authors.trim().startsWith('Hyungwoo Song');
+// 'Hyungwoo Song*' = 공동 1저자(이름 순서와 무관), 맨 앞이고 *가 없으면 단독 1저자
+const isCoFirst = (authors: string) => authors.includes('Hyungwoo Song*');
+const isFirstAuthor = (authors: string) => isCoFirst(authors) || authors.trim().startsWith('Hyungwoo Song');
 const external = (url: string) => url.startsWith('http');
-const firstLabel = lang === 'ko' ? '1저자' : '1st author';
+const firstLabel = (authors: string) => isCoFirst(authors) ? (lang === 'ko' ? '공동 1저자' : 'Co-first author') : (lang === 'ko' ? '1저자' : '1st author');
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // 'CHI ’26' -> 'CHI', 'IUI ’26 Companion' -> 'IUI Companion', 'HCII 2026' -> 'HCII'
 const venueName = (v: string) => v.replace(/\s*(’\d{2}|\d{4})/, '').trim();
@@ -51,7 +53,7 @@ const when = (d: string) => {
         <p class="pub-line">
           <span class="pub-where"><b class="pub-venue">{venueName(p.v)}</b> <time class="pub-date" datetime={p.d}>{when(p.d)}</time></span>
           {!selected && <span>{p.kind}</span>}
-          {isFirstAuthor(p.a) && <span class="pub-first">{firstLabel}</span>}
+          {isFirstAuthor(p.a) && <span class="pub-first">{firstLabel(p.a)}</span>}
           {p.award && <span class="pub-award">{p.award}</span>}
         </p>
         <h3 class="pub-title">
