@@ -19,7 +19,17 @@ const featured = studies.map((s) => s.url).filter(Boolean);
   <section class="pg-section" id="more"><div class="hm-wrap"><div class="line-head"><h2>다른 연구</h2><p class="pg-intro">위 두 분야 밖에서 제가 이끌거나 동료와 함께한 연구입니다. 최신순으로 정리했습니다.</p></div><PublicationList publications={publications} exclude={featured} lang="ko" /></div></section>
 
   <section class="pg-section band" id="next"><div class="hm-wrap hm-split">
-    <h2>AI에게 일을 맡기기 전에</h2>
-    <p class="pg-intro">AI 에이전트와 로봇이 사람 대신 일하기 시작했습니다. 다음 연구에서는 일을 맡기기 전에 그 시스템이 할 일을 미리 겪어 보게 하려 합니다. 방법은 같습니다. 결과를 보고서로 읽게 하는 대신 직접 겪어 보게 합니다.</p>
+    <h2>앞으로 하고 싶은 연구</h2>
+    <div>
+      <p class="pg-intro">지금의 AI는 전문가라면 어떻게 할지를 보여 줍니다. 저는 그 사람이 다음에 무엇을 할 수 있는지 보여 주는 AI를 만들고 싶습니다.</p>
+      <div class="hm-prose next-prose">
+        <p>전문가의 답은 받아들이기는 쉽지만 배우기는 어렵습니다. 지금의 나와 거리가 멀고, 받아들이는 순간 더 이상 내 것이 아니기 때문입니다. 진료 연습 연구(CHI 2026)에서 참가자들은 AI 의사와 진료를 연습한 뒤 자기가 한 말을 다듬은 버전을 봤습니다. 기준 시스템과 비교해 무엇을 물어야 할지 더 잘 알게 됐고 덜 위축됐다고 답했습니다. 점수를 매기는 것은 싫어했고, 나아지면서도 자기 말투는 지키고 싶어 했습니다.</p>
+        <p>이것을 일반적인 원칙으로 만들고 싶습니다. 사람마다 다른 능력에 맞춰, 그 사람의 말로, 딱 한 걸음만 앞서 돕는 AI입니다. 두 가지를 알아보려 합니다.</p>
+        <ul class="next-questions">
+          <li><b>AI가 열 걸음이 아니라 한 걸음만 앞서 도울 수 있을까?</b> 도움을 요청받은 모델이 얼마나 멀리 뛰어가는지, 그 사람이 쓴 것이 얼마나 남는지 재고, 지금 수준보다 조금 위를 겨누는 모델을 만들고 싶습니다.</li>
+          <li><b>그렇게 도우면 사람이 주인으로 남을까?</b> 전문가의 답을 볼 때와 내 다음 한 걸음을 볼 때, 결과가 여전히 내 것처럼 느껴지는지, 계속 연습하는지, 도움 없이도 잘하게 되는지 비교하고 싶습니다.</li>
+        </ul>
+      </div>
+    </div>
   </div></section>
 </BaseLayout>

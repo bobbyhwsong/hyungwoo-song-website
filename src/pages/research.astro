@@ -19,7 +19,17 @@ const featured = studies.map((s) => s.url).filter(Boolean);
   <section class="pg-section" id="more"><div class="hm-wrap"><div class="line-head"><h2>Other studies</h2><p class="pg-intro">Papers I led or worked on with colleagues outside these two areas, newest first.</p></div><PublicationList publications={publications} exclude={featured} lang="en" /></div></section>
 
   <section class="pg-section band" id="next"><div class="hm-wrap hm-split">
-    <h2>Before handing a task to AI</h2>
-    <p class="pg-intro">AI agents and robots are starting to act on people's behalf. Next, I want to let people try out what such a system will do before they hand it a task. I take the same approach and let the person try the outcome first.</p>
+    <h2>What I want to do next</h2>
+    <div>
+      <p class="pg-intro">AI today shows people what an expert would do. I want to build AI that shows people what they themselves could do next.</p>
+      <div class="hm-prose next-prose">
+        <p>The difference matters. An expert's answer is easy to accept and hard to learn from: it sits far from where the person is, and it is no longer theirs. In my CHI 2026 study, people rehearsed a doctor's visit with an AI doctor and then saw their own words, refined. Compared with a baseline system, they reported knowing better what to ask and feeling less inhibited. They disliked being scored, and they wanted to keep their own way of speaking even as they improved it.</p>
+        <p>I want to turn this into a general principle: help that stays one step ahead of the person, in the person's own voice. Two questions come first.</p>
+        <ul class="next-questions">
+          <li><b>Can a model take one step instead of ten?</b> I want to measure how far models jump when asked to help and how much of the person's own work survives, and then build models that aim just above where the person is.</li>
+          <li><b>Does this keep people in charge?</b> I want to compare seeing an expert's answer with seeing one's own next step: whether the result still feels like theirs, whether they keep practicing, and how they do without help.</li>
+        </ul>
+      </div>
+    </div>
   </div></section>
 </BaseLayout>
