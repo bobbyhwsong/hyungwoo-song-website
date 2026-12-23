@@ -101,6 +101,16 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .hm-line:hover h3 { color: var(--hm-accent); }
 .hm-line p { margin: 0; font-size: var(--hm-text-body); line-height: 1.7; max-width: 60ch; }
 .hm-line .hm-venues { margin-top: var(--hm-space-2); font-size: var(--hm-text-small); color: var(--hm-muted); }
+/* A 3D scene above the text; subgrid keeps the headings and venues of both columns on the same lines */
+@media (min-width: 861px) {
+  .hm-lines:has(.hm-scene) { grid-template-rows: repeat(4, auto); row-gap: 0; }
+  .hm-lines:has(.hm-scene) .hm-line { display: grid; grid-row: span 4; grid-template-rows: subgrid; border-top: 0; padding-top: 0; }
+  .hm-lines:has(.hm-scene) .hm-line h3 { grid-row: 2; }
+  .hm-lines:has(.hm-scene) .hm-line p { grid-row: 3; }
+  .hm-lines:has(.hm-scene) .hm-line .hm-venues { grid-row: 4; }
+}
+.hm-scene { display: block; width: 105%; max-width: none; height: auto; margin: -1rem -2.5% var(--hm-space-1); }
+.hm-line:has(.hm-scene) { border-top: 0; padding-top: 0; }
 .hm-next { margin: var(--hm-space-5) 0 0; max-width: 40ch; font-size: var(--hm-text-lede); line-height: 1.5; color: var(--hm-ink); }
 .hm-next b { font-weight: 750; }
 
