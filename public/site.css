@@ -111,8 +111,6 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 }
 .hm-scene { display: block; width: 105%; max-width: none; height: auto; margin: -1rem -2.5% var(--hm-space-1); }
 .hm-line:has(.hm-scene) { border-top: 0; padding-top: 0; }
-.hm-next { margin: var(--hm-space-5) 0 0; max-width: 40ch; font-size: var(--hm-text-lede); line-height: 1.5; color: var(--hm-ink); }
-.hm-next b { font-weight: 750; }
 
 /* Publications */
 .hm-pubs { padding: var(--hm-space-6) 0; }
