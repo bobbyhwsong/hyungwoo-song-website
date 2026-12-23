@@ -244,3 +244,9 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
   .hm-button, .hm-link, .hm-line h3, .rows > a h3, .site .filter-btn { transition: none; }
   .hm-button:active { transform: none; }
 }
+
+/* Dissertation block on home */
+.hm-thesis { margin-top: var(--hm-space-4); padding-top: var(--hm-space-3); border-top: 1px solid var(--hm-rule); }
+.hm-thesis h3 { margin: 0 0 var(--hm-space-2); font-size: var(--hm-text-body); font-weight: 700; }
+.hm-thesis p { font-size: var(--hm-text-small); line-height: 1.7; margin: 0; }
+.hm-thesis .hm-thesis-title { font-weight: 600; color: var(--hm-ink); margin-bottom: var(--hm-space-1); }
