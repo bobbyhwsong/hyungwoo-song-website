@@ -73,6 +73,17 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .hm-portrait { margin: 0; justify-self: start; width: 200px; max-width: 100%; }
 .hm-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; border: 5px solid var(--hm-accent); background: var(--hm-band); }
 .hm-portrait figcaption { margin-top: var(--hm-space-2); font-size: var(--hm-text-small); line-height: 1.5; color: var(--hm-muted); }
+/* Clay figure: the button shows the photo; when pressed, the figure rises out of the ring.
+   The window is round at the bottom like the ring and open at the top, so the head can come out. */
+.clay-button { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: #48664e; color: inherit; cursor: pointer; }
+.site .clay-button:focus-visible { border-radius: 50%; outline: 3px solid var(--hm-focus); outline-offset: 4px; }
+.clay-button img { transition: opacity 0.25s var(--hm-ease); }
+.clay-button::after { content: ''; position: absolute; inset: 0; border: 5px solid var(--hm-accent); border-radius: 50%; pointer-events: none; }
+.clay-window { position: absolute; z-index: 1; left: 5px; right: 5px; top: -30%; bottom: 5px; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 37.2% 37.2%; pointer-events: none; }
+.clay-figure { position: absolute; left: -9%; bottom: 0; width: 118%; opacity: 0; transform: translateY(70%); }
+.clay-hint { display: block; }
+.clay.is-clay img { opacity: 0; }
+.clay.is-clay .clay-figure { opacity: 1; transform: none; transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.15s linear; }
 
 /* About: one reading column beside its heading */
 .hm-about { padding: var(--hm-space-6) 0; border-top: 1px solid var(--hm-rule); }

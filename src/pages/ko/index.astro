@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClayPortrait from '../../components/ClayPortrait.astro';
 import PublicationList from '../../components/PublicationList.astro';
 import { publications } from '../../data/publications';
 import { profile } from '../../data/profile';
@@ -16,10 +17,7 @@ import { profile } from '../../data/profile';
           <a class="hm-link" href={profile.scholar} target="_blank" rel="noreferrer">Scholar</a>
         </div>
       </div>
-      <figure class="hm-portrait">
-        <img src={profile.portrait} alt="송형우 프로필 사진" width="600" height="600" fetchpriority="high" />
-        <figcaption>서울, 대한민국</figcaption>
-      </figure>
+      <ClayPortrait lang="ko">서울, 대한민국</ClayPortrait>
     </div>
   </section>
 

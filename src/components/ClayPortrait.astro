@@ -1,0 +1,103 @@
+---
+// 프로필 사진. 누르면 점토 인형으로 바뀌고, 인형이 커서(터치하면 손가락)를 쳐다본다.
+// 그림은 미리 렌더한 것: 가로 13칸(고개 좌우 ±36°), 세로 5칸(위아래 ±16°). 만드는 법은 scripts/clay-portrait/ 참고.
+import { profile } from '../data/profile';
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'ko' };
+const t = lang === 'ko'
+  ? { alt: '송형우 프로필 사진', button: '점토 인형으로 바꾸기', hint: '사진을 눌러 보세요.' }
+  : { alt: 'Portrait of Hyungwoo Song', button: 'Turn into a clay figure', hint: 'Press the photo.' };
+---
+<figure class="hm-portrait clay" data-clay>
+  <button class="clay-button" type="button" aria-pressed="false" aria-label={`${t.alt}. ${t.button}`}>
+    <img src={profile.portrait} alt="" width="600" height="600" fetchpriority="high" />
+    <span class="clay-window" aria-hidden="true"><canvas class="clay-figure" width="420" height="420"></canvas></span>
+  </button>
+  <figcaption><slot /><span class="clay-hint">{t.hint}</span></figcaption>
+</figure>
+<script>
+  const COLS = 13, ROWS = 5, CELL = 420;
+  const BLINK_FROM = 3, BLINK_COLS = 7;
+
+  const load = (src: string) => new Promise<HTMLImageElement>((done, fail) => {
+    const img = new Image();
+    img.onload = () => done(img);
+    img.onerror = fail;
+    img.src = src;
+  });
+  let sheets: Promise<[HTMLImageElement, HTMLImageElement]> | undefined;
+  const getSheets = () => (sheets ??= Promise.all([
+    load('/assets/clay/look.webp'),
+    load('/assets/clay/blink.webp'),
+  ]).catch((e) => { sheets = undefined; throw e; }));
+
+  document.querySelectorAll<HTMLElement>('[data-clay]').forEach((root) => {
+    const button = root.querySelector('button')!;
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const target = { x: 0, y: 0 };
+    const now = { x: 0, y: 0 };
+    let on = false, frame = 0, last = 0, nextBlink = 0, drawn = '';
+
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+    const aim = (e: PointerEvent) => {
+      const r = button.getBoundingClientRect();
+      target.x = clamp((e.clientX - r.left - r.width / 2) / 420);
+      target.y = clamp((e.clientY - r.top - r.height / 2) / 320);
+    };
+    const draw = (look: HTMLImageElement, blink: HTMLImageElement, shut: boolean) => {
+      const c = Math.round((now.x + 1) / 2 * (COLS - 1));
+      const r = Math.round((now.y + 1) / 2 * (ROWS - 1));
+      const b = shut && c >= BLINK_FROM && c < BLINK_FROM + BLINK_COLS;
+      const key = `${b}${c},${r}`;
+      if (key === drawn) return;
+      drawn = key;
+      ctx.clearRect(0, 0, CELL, CELL);
+      ctx.drawImage(b ? blink : look, (b ? c - BLINK_FROM : c) * CELL, r * CELL, CELL, CELL, 0, 0, CELL, CELL);
+    };
+    const run = (look: HTMLImageElement, blink: HTMLImageElement) => {
+      const tick = (time: number) => {
+        const k = 1 - Math.exp(-Math.min(time - last, 100) / 110);
+        last = time;
+        now.x += (target.x - now.x) * k;
+        now.y += (target.y - now.y) * k;
+        if (time > nextBlink + 130) nextBlink = time + 2200 + Math.random() * 2600;
+        draw(look, blink, time > nextBlink);
+        frame = requestAnimationFrame(tick);
+      };
+      last = performance.now();
+      nextBlink = last + 700;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', aim);
+      window.removeEventListener('pointerdown', aim);
+    };
+    button.addEventListener('pointerenter', () => { getSheets().catch(() => {}); }, { once: true });
+    button.addEventListener('click', async () => {
+      on = !on;
+      button.setAttribute('aria-pressed', String(on));
+      if (!on) { stop(); root.classList.remove('is-clay'); return; }
+      try {
+        const [look, blink] = await getSheets();
+        if (!on) return;
+        stop();
+        drawn = '';
+        if (still.matches) {
+          now.x = now.y = 0;
+          draw(look, blink, false);
+        } else {
+          window.addEventListener('pointermove', aim, { passive: true });
+          window.addEventListener('pointerdown', aim, { passive: true });
+          run(look, blink);
+        }
+        root.classList.add('is-clay');
+      } catch {
+        on = false;
+        button.setAttribute('aria-pressed', 'false');
+      }
+    });
+  });
+</script>
