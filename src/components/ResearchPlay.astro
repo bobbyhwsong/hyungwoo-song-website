@@ -39,10 +39,10 @@ const plays: Record<Interest['id'], Play> = {
   },
   conversation: ko ? {
     hint: '공을 눌러 홈런을 쳐 보세요.', study: ['bleacherbot', 'BleacherBot'],
-    options: [], texts: ['옆자리에 AI 셋이 앉아 있습니다.', '친구 같은 AI: “넘어갔다! 봤어? 나 방금 소름 돋았어!”', '해설자 같은 AI: “높이 떴습니다. 담장, 담장, 넘어갑니다!”', '상대 팀 팬 같은 AI: “아… 방금 건 못 본 걸로 하자.”'],
+    options: [], texts: ['옆자리에 AI 셋이 앉아 있습니다.', '친구 같은 AI: “넘어갔다! 봤어? 나 방금 소름 돋았어!”', '캐스터 같은 AI: “쳤습니다! 큽니다! 담장, 담장, 넘어갑니다!”', '상대 팀 팬 같은 AI: “아… 방금 건 못 본 걸로 하자.”'],
   } : {
     hint: 'Press the ball to hit a home run.', study: ['bleacherbot', 'BleacherBot'],
-    options: [], texts: ['Three AIs are sitting next to you.', 'The friend: “It’s gone! Did you see that? I got chills!”', 'The commentator: “High in the air. Back, back, and it’s over the wall!”', 'The rival fan: “Ugh. Let’s pretend I missed that one.”'],
+    options: [], texts: ['Three AIs are sitting next to you.', 'The friend: “No way! Did you see that? I got chills!”', 'The announcer: “High in the air! Back, back, and it’s gone!”', 'The rival fan: “Ugh. Let’s pretend I missed that one.”'],
   },
 };
 const { hint, study, group, options, texts } = plays[kind];
