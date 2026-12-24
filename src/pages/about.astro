@@ -5,31 +5,31 @@ import { profile } from '../data/profile';
 const questions = [
   {
     play: 'people' as const,
-    q: 'If AI can do everything for us, will we still need each other?',
+    q: 'If AI does everything for us, will we still need each other?',
     why: 'More and more, when we don’t know something, we ask AI before we ask a person. Some people take their worries to it too. It’s easy, because you aren’t bothering anyone. But I wonder if bothering each other a little was always part of living together.',
-    ask: 'Can we stay close if we never have to ask each other for anything? Who will AI bring closer to other people, and who will it leave lonelier?',
+    ask: 'Would we stay close if we never had to ask each other for anything? Who will AI bring closer to other people, and who will it leave lonelier?',
   },
   {
     play: 'voice' as const,
-    q: 'When AI says it better than I can, is it still me talking?',
-    why: 'Hand your writing to AI and it usually comes back smoother. Sometimes the hesitation is gone, and so is the way you talk. I don’t think the answer is to stop using it, because it also helps some people say things they couldn’t say before.',
-    ask: 'How much can I hand over and still feel that I did it? Could there be an AI that makes me more like myself the more I use it?',
+    q: 'When AI says it better than I do, is it still me talking?',
+    why: 'Hand your writing to AI and it usually comes back smoother. Sometimes the hesitation is gone, and so is the way you talk. I don’t think the answer is to stop using it, because it also helps some people say things they never managed to say before.',
+    ask: 'How much do I hand over before it stops feeling like something I did? Is there such a thing as an AI that makes me more like myself the more I use it?',
   },
   {
     play: 'person' as const,
     q: 'How do we love people we will never fully understand?',
-    why: 'None of us can live as someone else. However long we listen, there is always a part we don’t know. So we give up on understanding, or we stay around people who are like us. I think living together takes more people who keep trying anyway.',
-    ask: 'Would we feel differently about someone after living even a little of their day? Can we care for each other without understanding everything?',
+    why: 'None of us gets to live as someone else. However long we listen, there is always a part we don’t know. So we give up on understanding, or we stay around people who are like us. I think living together takes more people who keep trying anyway.',
+    ask: 'Would we feel differently about someone after living even a little of their day? Do we have to understand everything to care for each other?',
   },
 ];
 ---
-<BaseLayout title="About — Hyungwoo Song" lang="en" description="Hyungwoo Song wants a world we can all live in together. These are the questions behind that.">
+<BaseLayout title="About — Hyungwoo Song" lang="en" description="Hyungwoo Song wants a world where we all live together. These are the questions behind that.">
   <section class="pg-head"><div class="hm-wrap about-split">
     <figure class="hm-portrait"><img src={profile.portrait} alt="Portrait of Hyungwoo Song" width="600" height="600" /></figure>
     <div class="hm-prose about-intro">
-      <h1>I want a world we can all live in together.</h1>
+      <h1>I want a world where we all live together.</h1>
       <p>I'm Hyungwoo Song (<span lang="ko">송형우</span>). I study people and AI at Seoul National University.</p>
-      <p>I'd like to see a world where we live together and nobody is left out. I don't really know yet how we get there, so I have more questions than answers. Here are three of them.</p>
+      <p>By that I mean a world where nobody is left out. I don't really know yet how we get there, so I have more questions than answers. Here are three of them.</p>
     </div>
   </div></section>
 
@@ -42,7 +42,7 @@ const questions = [
   <section class="pg-section"><div class="hm-wrap hm-split">
     <h2>What I do</h2>
     <div class="hm-prose">
-      <p>Technology can bring people closer, and it can also push them apart. I meet people, listen to them, and try to build AI that helps us live together.</p>
+      <p>Technology sometimes brings people closer and sometimes pushes them apart. I meet people, listen to them, and try to build AI that helps us live together.</p>
       <p>If you think about these things too, or see them differently, I'd be glad to hear from you.</p>
       <div class="hm-actions about-contact"><a class="hm-button" href={`mailto:${profile.email}`}>Email</a><a class="hm-link" href="/research/">Research</a></div>
     </div>
