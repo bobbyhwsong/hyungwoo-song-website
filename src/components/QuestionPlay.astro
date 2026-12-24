@@ -1,7 +1,7 @@
 ---
 // 소개 페이지의 질문마다 하나씩 붙는 작은 놀이.
 // people: 커서를 따라 걷는 '나'에게 주변 사람들이 모여든다.
-// voice: 오른쪽으로 갈수록 말이 매끄러워지고 말투가 사라진다.
+// voice: 오른쪽으로 갈수록 말이 매끄러워지고 말투가 사라진다. voice-room은 가장 긴 문장만큼 자리를 잡아 둔다.
 // person: 겉모습을 비추면 그 뒤에 숨은 외로움, 사랑, 취미가 보인다. 하나는 끝내 알 수 없다.
 const { kind, lang = 'en' } = Astro.props as { kind: 'people' | 'voice' | 'person'; lang?: 'en' | 'ko' };
 const ko = lang === 'ko';
@@ -38,7 +38,10 @@ const facts: [number, string, string][] = ko
   {kind === 'people' && <canvas aria-hidden="true"></canvas>}
   {kind === 'voice' && (
     <div class="voice-box">
-      <p class="voice-text" data-lines={JSON.stringify(lines)} aria-hidden="true">{lines[0]}</p>
+      <div class="voice-lines" aria-hidden="true">
+        <p class="voice-text" data-lines={JSON.stringify(lines)}>{lines[0]}</p>
+        {lines.map((line) => <p class="voice-room">{line}</p>)}
+      </div>
       <label><span>{ko ? '나' : 'Me'}</span><input type="range" min="0" max="100" value="0" aria-valuetext={lines[0]} aria-label={ko ? 'AI에게 맡기는 정도' : 'How much AI rewrites'} /><span>AI</span></label>
     </div>
   )}

@@ -209,14 +209,16 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .play figcaption { margin-top: var(--hm-space-1); font-size: var(--hm-text-small); color: var(--hm-muted); }
 .play-person figcaption { position: relative; z-index: 1; }
 .play-people canvas { display: block; width: 100%; height: 170px; touch-action: pan-y; }
-.voice-box { padding: var(--hm-space-2) 0 0; }
-.questions .voice-text { --loose: 1; display: flex; flex-wrap: wrap; align-content: center; gap: 0 0.3em; min-height: 4.6em; font-size: 1.3rem; line-height: 1.6; font-weight: 650; color: color-mix(in oklch, var(--hm-accent) calc(var(--loose) * 100%), var(--hm-muted)); }
+.voice-lines { display: grid; }
+.voice-lines > p { grid-area: 1 / 1; }
+.questions .voice-room { visibility: hidden; font-size: 1.3rem; line-height: 1.6; font-weight: 650; word-spacing: 0.12em; }
+.questions .voice-text { --loose: 1; display: flex; flex-wrap: wrap; align-content: start; gap: 0 0.3em; font-size: 1.3rem; line-height: 1.6; font-weight: 650; color: color-mix(in oklch, var(--hm-accent) calc(var(--loose) * 100%), var(--hm-muted)); }
 .voice-text .w { white-space: nowrap; }
 .voice-text .w span { display: inline-block; transform: translateY(calc(var(--y) * var(--loose))) rotate(calc(var(--r) * var(--loose))); animation: voice-shake 1.6s var(--d) ease-in-out infinite alternate; }
 @keyframes voice-shake { from { translate: 0 calc(var(--loose) * -1.2px); } to { translate: 0 calc(var(--loose) * 1.2px); } }
 .voice-box label { display: flex; align-items: center; gap: var(--hm-space-2); margin-top: var(--hm-space-1); font-size: var(--hm-text-small); font-weight: 650; }
 .voice-box input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--hm-accent); cursor: pointer; }
-.person-box { position: relative; height: 308px; margin: calc(-1 * var(--hm-space-3)) 0 -32px; padding: var(--hm-space-3) 0 32px; overflow: hidden; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; background: radial-gradient(circle 110px at var(--x, 50%) var(--y, 50%), var(--hm-white-ish) 10%, transparent); }
+.person-box { position: relative; height: 308px; margin: calc(-1 * var(--hm-space-3)) -16px -32px; padding: var(--hm-space-3) 16px 32px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); overflow: hidden; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; background: radial-gradient(circle 110px at var(--x, 50%) var(--y, 50%), var(--hm-white-ish) 10%, transparent); }
 .questions .person-box p { --lit: 0; display: grid; width: max-content; font-size: 1rem; line-height: 36px; white-space: nowrap; }
 .person-box p > * { grid-area: 1 / 1; }
 .person-box span { color: var(--hm-muted); opacity: calc(1 - var(--lit) * 1.6); filter: blur(calc(var(--lit) * 4px)); }
@@ -284,7 +286,7 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
   .rows .row-end { text-align: left; }
   .paper-figures { grid-template-columns: minmax(0, 1fr); }
   .line-head { grid-template-columns: minmax(0, 1fr); gap: var(--hm-space-2); }
-  .questions > li { grid-template-columns: minmax(0, 1fr); }
+  .questions > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--hm-space-3); }
   .study { grid-template-columns: 120px minmax(0, 1fr); gap: var(--hm-space-2); }
   .hm-hero-grid, .hm-split, .hm-lines, .hm-facts, .about-split, .paper-cols { grid-template-columns: minmax(0, 1fr); gap: var(--hm-space-4); }
   .hm-portrait { justify-self: start; max-width: 160px; grid-row: 1; }
