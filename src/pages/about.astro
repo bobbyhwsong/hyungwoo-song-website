@@ -1,18 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import QuestionPlay from '../components/QuestionPlay.astro';
 import { profile } from '../data/profile';
 const questions = [
   {
+    play: 'people' as const,
     q: 'If AI can do everything for us, will we still need each other?',
     why: 'More and more, when we don’t know something, we ask AI before we ask a person. Some people take their worries to it too. It’s easy, because you aren’t bothering anyone. But I wonder if bothering each other a little was always part of living together.',
     ask: 'Can we stay close if we never have to ask each other for anything? Who will AI bring closer to other people, and who will it leave lonelier?',
   },
   {
+    play: 'voice' as const,
     q: 'When AI says it better than I can, is it still me talking?',
     why: 'Hand your writing to AI and it usually comes back smoother. Sometimes the hesitation is gone, and so is the way you talk. I don’t think the answer is to stop using it, because it also helps some people say things they couldn’t say before.',
     ask: 'How much can I hand over and still feel that I did it? Could there be an AI that makes me more like myself the more I use it?',
   },
   {
+    play: 'person' as const,
     q: 'How do we love people we will never fully understand?',
     why: 'None of us can live as someone else. However long we listen, there is always a part we don’t know. So we give up on understanding, or we stay around people who are like us. I think living together takes more people who keep trying anyway.',
     ask: 'Would we feel differently about someone after living even a little of their day? Can we care for each other without understanding everything?',
@@ -31,7 +35,7 @@ const questions = [
 
   <section class="pg-section band"><div class="hm-wrap">
     <ul class="questions">
-      {questions.map(({ q, why, ask }) => <li><h2>{q}</h2><p>{why} <b>{ask}</b></p></li>)}
+      {questions.map(({ play, q, why, ask }) => <li><div><h2>{q}</h2><QuestionPlay kind={play} lang="en" /></div><p>{why} <b>{ask}</b></p></li>)}
     </ul>
   </div></section>
 

@@ -190,6 +190,24 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .questions p { margin: 0; max-width: 60ch; font-size: 1.125rem; line-height: 1.8; color: var(--hm-ink-soft); }
 .questions b { font-weight: 700; color: var(--hm-ink); }
 
+/* A small thing to play with under each question on the About page */
+.play { margin: var(--hm-space-3) 0 0; }
+.play figcaption { margin-top: var(--hm-space-1); font-size: var(--hm-text-small); color: var(--hm-muted); }
+.play-people canvas { display: block; width: 100%; height: 170px; touch-action: pan-y; }
+.voice-box { padding: var(--hm-space-2) 0 0; }
+.questions .voice-text { --loose: 1; display: flex; flex-wrap: wrap; align-content: center; gap: 0 0.3em; min-height: 4.6em; font-size: 1.3rem; line-height: 1.6; font-weight: 650; color: color-mix(in oklch, var(--hm-accent) calc(var(--loose) * 100%), var(--hm-muted)); }
+.voice-text .w { white-space: nowrap; }
+.voice-text .w span { display: inline-block; transform: translateY(calc(var(--y) * var(--loose))) rotate(calc(var(--r) * var(--loose))); animation: voice-shake 1.6s var(--d) ease-in-out infinite alternate; }
+@keyframes voice-shake { from { translate: 0 calc(var(--loose) * -1.2px); } to { translate: 0 calc(var(--loose) * 1.2px); } }
+.voice-box label { display: flex; align-items: center; gap: var(--hm-space-2); margin-top: var(--hm-space-1); font-size: var(--hm-text-small); font-weight: 650; }
+.voice-box input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--hm-accent); cursor: pointer; }
+.person-box { position: relative; height: 180px; overflow: hidden; font-size: 1rem; touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
+.person-box div { position: absolute; inset: 0; }
+.person-box span { position: absolute; white-space: nowrap; }
+.person-far { color: var(--hm-muted); filter: blur(5px); opacity: 0.55; }
+.person-near { color: var(--hm-ink); font-weight: 650; background: var(--hm-band); -webkit-mask-image: radial-gradient(circle 74px at var(--x) var(--y), #000 55%, transparent); mask-image: radial-gradient(circle 74px at var(--x) var(--y), #000 55%, transparent); }
+@media (prefers-reduced-motion: reduce) { .voice-text .w span { animation: none; } }
+
 /* Publications filters */
 .site .pub-filter-panel { display: flex; flex-direction: column; gap: var(--hm-space-2); margin-top: var(--hm-space-3); padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
 .site .pub-filter-row { display: flex; flex-wrap: wrap; gap: var(--hm-space-1); }
