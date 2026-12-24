@@ -1,46 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationFilter from '../../components/PublicationFilter.astro';
 import PublicationList from '../../components/PublicationList.astro';
 import { publications } from '../../data/publications';
-const count = publications.length;
 ---
-<BaseLayout title="논문 — Hyungwoo Song" lang="ko"><section class="pg-head"><div class="hm-wrap"><h1>논문</h1><p class="hm-lede">종류, 1저자, 수상, 대표 논문으로 골라 볼 수 있고, 여러 조건을 함께 고를 수도 있습니다. *는 공동 1저자입니다.</p><div class="pub-filter-panel" data-pub-filter-panel><div class="pub-filter-row"><button class="filter-btn active" type="button" data-filter="all">전체 <span>{count}</span></button><button class="filter-btn" type="button" data-filter="full">Full paper</button><button class="filter-btn" type="button" data-filter="first">1저자</button><button class="filter-btn" type="button" data-filter="award">수상</button><button class="filter-btn" type="button" data-filter="selected">대표 논문</button></div><p class="filter-status"><span data-filter-count>{count}</span>편</p></div></div></section><section class="pg-section"><div class="hm-wrap"><PublicationList publications={publications} lang="ko" /></div></section><script>
-  const panels = document.querySelectorAll('[data-pub-filter-panel]');
-  panels.forEach((panel) => {
-    const buttons = panel.querySelectorAll('[data-filter]');
-    const status = panel.querySelector('[data-filter-count]');
-    const pubs = Array.from(document.querySelectorAll('.publication-gallery .pub'));
-    const matches = (pub, filter) => {
-      if (filter === 'all') return true;
-      if (filter === 'full') return pub.dataset.kind === 'Full Paper' || pub.dataset.kind === 'Conference Paper';
-      if (filter === 'first') return pub.dataset.firstAuthor === 'true';
-      if (filter === 'award') return pub.dataset.award === 'true';
-      if (filter === 'selected') return pub.dataset.selected === 'true';
-      return true;
-    };
-    // Filters combine: e.g. Full papers + 1st author shows first-authored full papers. "All" clears them.
-    const active = new Set();
-    const apply = () => {
-      buttons.forEach((b) => {
-        const on = b.dataset.filter === 'all' ? active.size === 0 : active.has(b.dataset.filter);
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      let visible = 0;
-      pubs.forEach((pub) => {
-        const show = [...active].every((f) => matches(pub, f));
-        pub.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (status) status.textContent = String(visible);
-    };
-    buttons.forEach((button) => button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-      if (filter === 'all') active.clear();
-      else if (active.has(filter)) active.delete(filter);
-      else active.add(filter);
-      apply();
-    }));
-    apply();
-  });
-</script></BaseLayout>
+<BaseLayout title="논문 — Hyungwoo Song" lang="ko">
+  <section class="pg-head pub-head"><div class="hm-wrap">
+    <h1>논문</h1>
+    <p class="hm-lede">태그를 누르면 관련 논문만 모아 볼 수 있고, 여러 개를 함께 고를 수도 있습니다. <span class="nowrap">*는</span> 공동 1저자입니다.</p>
+    <PublicationFilter lang="ko" />
+  </div></section>
+  <section class="pg-section"><div class="hm-wrap"><PublicationList publications={publications} lang="ko" /></div></section>
+</BaseLayout>

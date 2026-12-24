@@ -1,19 +1,14 @@
 ---
 import type { Publication } from '../data/publications';
-const { publications, selected = false, limit, line, exclude = [], lang = 'en' } = Astro.props as {
+import { tags } from '../data/tags';
+const { publications, selected = false, limit, lang = 'en' } = Astro.props as {
   publications: Publication[];
   selected?: boolean;
   limit?: number;
-  line?: 'decision' | 'access' | 'other';
-  exclude?: string[];
   lang?: 'en' | 'ko';
 };
-const inLine = (p: Publication) => !line || (line === 'other' ? !p.line : p.line === line);
 // 최신순: 학회가 열린 연월(d, 'YYYY-MM') 기준
-const sorted = [...publications]
-  .filter(inLine)
-  .filter((p) => !p.url || !exclude.includes(p.url))
-  .sort((a, b) => b.d.localeCompare(a.d));
+const sorted = [...publications].sort((a, b) => b.d.localeCompare(a.d));
 const chosen = selected ? sorted.filter((p) => p.sel) : sorted;
 const items = limit ? chosen.slice(0, limit) : selected ? chosen.slice(0, 5) : chosen;
 // 'Hyungwoo Song*' = 공동 1저자(이름 순서와 무관), 맨 앞이고 *가 없으면 단독 1저자
@@ -33,7 +28,7 @@ const when = (d: string) => {
   {items.map((p) => (
     <article
       class="pub"
-      data-theme={p.theme}
+      data-tags={p.tags.join(' ')}
       data-year={p.y}
       data-kind={p.kind}
       data-first-author={isFirstAuthor(p.a) ? 'true' : 'false'}
@@ -61,6 +56,11 @@ const when = (d: string) => {
         </h3>
         {!selected && <p class="pub-authors" set:html={p.a.replaceAll('Hyungwoo Song', '<strong>Hyungwoo Song</strong>')} />}
         <p class="pub-note">{lang === 'ko' && p.nKo ? p.nKo : p.n}</p>
+        {!selected && (
+          <ul class="pub-tags" aria-label={lang === 'ko' ? '태그' : 'Tags'}>
+            {p.tags.map((tag) => <li><button type="button" data-pub-tag={tag} aria-pressed="false">{tags[tag][lang]}</button></li>)}
+          </ul>
+        )}
       </div>
     </article>
   ))}

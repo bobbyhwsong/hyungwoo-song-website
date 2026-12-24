@@ -1,0 +1,104 @@
+---
+import { publications } from '../data/publications';
+import { tags, tagGroups, type Tag } from '../data/tags';
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'ko' };
+const ko = lang === 'ko';
+const total = publications.length;
+const countOf = (tag: Tag) => publications.filter((p) => p.tags.includes(tag)).length;
+const kinds = [
+  ['full', 'Full papers', 'Full paper'],
+  ['first', '1st author', '1저자'],
+  ['award', 'Awarded', '수상'],
+  ['selected', 'Selected', '대표 논문'],
+];
+---
+<div class="pub-filter-panel" data-pub-filter-panel>
+  {tagGroups.map((g) => (
+    <div class="pub-filter-group" role="group" aria-labelledby={`filter-${g.id}`}>
+      <span class="pub-filter-label" id={`filter-${g.id}`}>{g[lang]}</span>
+      <div class="pub-filter-row">
+        {(Object.keys(tags) as Tag[]).filter((k) => tags[k].group === g.id).map((k) => (
+          <button class="filter-btn" type="button" data-tag={k} aria-pressed="false">{tags[k][lang]} <span data-tag-count>{countOf(k)}</span></button>
+        ))}
+      </div>
+    </div>
+  ))}
+  <div class="pub-filter-group" role="group" aria-labelledby="filter-kind">
+    <span class="pub-filter-label" id="filter-kind">{ko ? '종류' : 'Type'}</span>
+    <div class="pub-filter-row">
+      {kinds.map(([id, en, kr]) => <button class="filter-btn" type="button" data-filter={id} aria-pressed="false">{ko ? kr : en}</button>)}
+    </div>
+  </div>
+  <p class="filter-status"><span role="status">{ko ? <>{total}편 중 <span data-filter-count>{total}</span>편</> : <><span data-filter-count>{total}</span> of {total} publications</>}</span> <button class="filter-clear" type="button" data-filter-clear hidden>{ko ? '선택 해제' : 'Clear filters'}</button></p>
+</div>
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-pub-filter-panel]');
+  if (panel) {
+    const pubs = [...document.querySelectorAll<HTMLElement>('.publication-gallery .pub')];
+    const buttons = [...panel.querySelectorAll<HTMLButtonElement>('[data-tag], [data-filter]')];
+    const cardTags = [...document.querySelectorAll<HTMLButtonElement>('.publication-gallery [data-pub-tag]')];
+    const count = panel.querySelector('[data-filter-count]')!;
+    const clear = panel.querySelector<HTMLButtonElement>('[data-filter-clear]')!;
+    // Keys look like 'tag:education' or 'type:full'. Filters combine: every chosen one must match.
+    const active = new Set<string>();
+    const keyOf = (b: HTMLElement) => (b.dataset.tag ? `tag:${b.dataset.tag}` : `type:${b.dataset.filter}`);
+    const known = new Set(buttons.map(keyOf));
+
+    const matches = (pub: HTMLElement, key: string) => {
+      const [kind, value] = key.split(':');
+      if (kind === 'tag') return (pub.dataset.tags ?? '').split(' ').includes(value);
+      if (value === 'full') return pub.dataset.kind === 'Full Paper' || pub.dataset.kind === 'Conference Paper';
+      if (value === 'first') return pub.dataset.firstAuthor === 'true';
+      if (value === 'award') return pub.dataset.award === 'true';
+      return pub.dataset.selected === 'true';
+    };
+
+    const render = () => {
+      const shown = pubs.filter((p) => [...active].every((k) => matches(p, k)));
+      pubs.forEach((p) => { p.hidden = !shown.includes(p); });
+      count.textContent = String(shown.length);
+      clear.hidden = active.size === 0;
+      buttons.forEach((b) => {
+        const key = keyOf(b);
+        const on = active.has(key);
+        const n = shown.filter((p) => matches(p, key)).length;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+        // A choice that would leave nothing on the page can't be picked.
+        b.disabled = !on && n === 0;
+        const c = b.querySelector('[data-tag-count]');
+        if (c) c.textContent = String(n);
+      });
+      cardTags.forEach((b) => b.setAttribute('aria-pressed', String(active.has(`tag:${b.dataset.pubTag}`))));
+    };
+
+    // The choice lives in the address (?tag=education&type=first) so it can be linked and survives Back.
+    const read = () => {
+      active.clear();
+      const q = new URLSearchParams(location.search);
+      for (const kind of ['tag', 'type']) {
+        for (const v of q.getAll(kind)) if (known.has(`${kind}:${v}`)) active.add(`${kind}:${v}`);
+      }
+      render();
+    };
+    const write = () => {
+      const q = new URLSearchParams();
+      active.forEach((k) => { const [kind, value] = k.split(':'); q.append(kind, value); });
+      history.pushState(null, '', q.size ? `?${q}` : location.pathname);
+      render();
+    };
+    const toggle = (key: string) => {
+      if (!active.delete(key)) active.add(key);
+      write();
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => toggle(keyOf(b))));
+    cardTags.forEach((b) => b.addEventListener('click', () => {
+      toggle(`tag:${b.dataset.pubTag}`);
+      panel.scrollIntoView({ block: 'center' });
+    }));
+    clear.addEventListener('click', () => { active.clear(); write(); buttons[0].focus(); });
+    window.addEventListener('popstate', read);
+    read();
+  }
+</script>

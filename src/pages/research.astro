@@ -1,25 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StudyList from '../components/StudyList.astro';
-import PublicationList from '../components/PublicationList.astro';
-import { studies } from '../data/research';
+import { interests, studies } from '../data/research';
 import { publications } from '../data/publications';
-const featured = studies.map((s) => s.url).filter(Boolean);
+import type { Tag } from '../data/tags';
+const count = (tag: Tag) => publications.filter((p) => p.tags.includes(tag)).length;
+const shown = (id: string) => studies.filter((s) => s.line === id).length;
 ---
-<BaseLayout title="Research — Hyungwoo Song" lang="en" description="Two areas of research: AI that prepares people for decisions, and accessibility.">
+<BaseLayout title="Research — Hyungwoo Song" lang="en" description="Research on decision-making, accessibility, learning and conversation with AI.">
   <section class="pg-head"><div class="hm-wrap">
-    <h1>I build AI that turns what others have seen and lived into something one person can use.</h1>
-    <p class="hm-lede">My work falls into two areas. One uses other people's experiences to prepare someone for a decision. The other makes images usable for people who can't see them.</p>
+    <h1>I study how AI can help with what people actually need.</h1>
+    <p class="hm-lede">These are the topics I care about, each with a few studies. Many papers touch more than one topic, so the full list is sorted by tag.</p>
   </div></section>
 
-  <section class="pg-section" id="decisions"><div class="hm-wrap"><div class="line-head"><h2>Preparing people for decisions</h2><p class="pg-intro">AI usually passes on other people's experiences as information. My dissertation shows that people are better prepared for a decision when AI turns those stories into experiences the user goes through themselves. The three studies move from reading, to talking, to doing.</p></div><StudyList line="decisions" lang="en" /></div></section>
-
-  <section class="pg-section band" id="accessibility"><div class="hm-wrap"><div class="line-head"><h2>Accessibility</h2><p class="pg-intro">A sighted person sees the image; a blind reader gets only the description someone wrote. I build tools that help authors write descriptions that fit the reader's context and culture, and tools that support students with disabilities in the classroom.</p></div><StudyList line="accessibility" lang="en" /></div></section>
-
-  <section class="pg-section" id="more"><div class="hm-wrap"><div class="line-head"><h2>Other studies</h2><p class="pg-intro">Papers I led or worked on with colleagues outside these two areas, newest first.</p></div><PublicationList publications={publications} exclude={featured} lang="en" /></div></section>
-
-  <section class="pg-section band" id="next"><div class="hm-wrap hm-split">
-    <h2>Before handing a task to AI</h2>
-    <p class="pg-intro">AI agents and robots are starting to act on people's behalf. Next, I want to let people try out what such a system will do before they hand it a task. I take the same approach and let the person try the outcome first.</p>
-  </div></section>
+  {interests.map((i, n) => (
+    <section class:list={['pg-section', { band: n % 2 === 1 }]} id={i.id}><div class="hm-wrap">
+      <div class="line-head"><h2>{i.title.en}</h2><p class="pg-intro">{i.text.en}</p></div>
+      <StudyList line={i.id} lang="en" />
+      {count(i.tag) > shown(i.id) && <p class="line-more"><a class="hm-link" href={`/publications/?tag=${i.tag}`}>See all {count(i.tag)} related papers</a></p>}
+    </div></section>
+  ))}
 </BaseLayout>

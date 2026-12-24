@@ -250,3 +250,23 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
 .hm-thesis h3 { margin: 0 0 var(--hm-space-2); font-size: var(--hm-text-body); font-weight: 700; }
 .hm-thesis p { font-size: var(--hm-text-small); line-height: 1.7; margin: 0; }
 .hm-thesis .hm-thesis-title { font-weight: 600; color: var(--hm-ink); margin-bottom: var(--hm-space-1); }
+
+/* Tags: filter rows on the publications page and small tags on each paper */
+.hm-research-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hm-space-3); }
+.line-more { margin: var(--hm-space-3) 0 0; }
+.pub-head { padding-bottom: var(--hm-space-4); }
+.pub-filter-group { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--hm-space-2); align-items: start; }
+.pub-filter-label { padding-top: 0.55rem; font-size: var(--hm-text-small); font-weight: 650; color: var(--hm-muted); }
+.site .pub-filter-group .filter-btn { min-height: 38px; }
+.site .filter-btn:disabled { opacity: 0.4; cursor: default; background: none; border-color: var(--hm-rule); }
+.filter-status { min-height: 1.6em; }
+.filter-clear { margin-left: var(--hm-space-1); padding: 0.25rem 0; border: 0; background: none; color: var(--hm-ink); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.pub-tags { display: flex; flex-wrap: wrap; gap: 0 var(--hm-space-2); margin: 0.35rem 0 0; padding: 0; list-style: none; }
+.pub-tags button { padding: 0.25rem 0; border: 0; background: none; color: var(--hm-muted); font: inherit; font-size: var(--hm-text-small); cursor: pointer; text-decoration: underline; text-decoration-color: var(--hm-rule); text-underline-offset: 0.25em; }
+.pub-tags button:hover { color: var(--hm-accent); }
+.pub-tags button[aria-pressed="true"] { color: var(--hm-accent); font-weight: 650; }
+@media (max-width: 860px) {
+  .pub-filter-group { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .pub-filter-label { padding-top: 0; }
+}
+.nowrap { white-space: nowrap; }
