@@ -1,0 +1,145 @@
+---
+// 연구 페이지의 관심사마다 하나씩 붙는 작은 놀이. 그 관심사의 연구 하나를 몇 초 만에 겪어 보게 한다.
+// decisions: 같은 리뷰가 읽는 사람의 상황으로 바뀐다 (Self-Referential Review)
+// accessibility: 그림은 덮여 있고 설명만 읽는다. 설명은 그림이 쓰인 곳에 따라 달라진다 (AltAuthor)
+// learning: 답을 달라고 할 때마다 답 대신 생각할 거리를 준다 (DEBSIM)
+// conversation: 같은 홈런도 옆자리 AI가 누구냐에 따라 다르게 말한다 (BleacherBot)
+import type { Interest } from '../data/research';
+const { kind, lang = 'en' } = Astro.props as { kind: Interest['id']; lang?: 'en' | 'ko' };
+const ko = lang === 'ko';
+
+type Play = { hint: string; study: [id: string, name: string]; group?: string; options: string[]; texts: string[] };
+const plays: Record<Interest['id'], Play> = {
+  decisions: ko ? {
+    hint: '읽는 사람을 바꿔 보세요.', study: ['self-referential-review', 'Self-Referential Review'], group: '읽는 사람',
+    options: ['원래 리뷰', '혼자 사는 나', '아이가 있는 나'],
+    texts: ['“에어프라이어가 커서 네 식구가 먹을 치킨이 한 번에 들어가요.”', '퇴근하고 혼자 먹을 치킨을 데웠다. 자리가 한참 남아서 조금 작은 걸 살 걸 그랬다.', '아이 간식과 내 저녁을 한 번에 넣었다. 두 번 돌리지 않으니 저녁에 앉아 있을 시간이 생겼다.'],
+  } : {
+    hint: 'Change who is reading.', study: ['self-referential-review', 'Self-Referential Review'], group: 'Reader',
+    options: ['Original', 'Living alone', 'With a kid'],
+    texts: ['“This air fryer is big. It fits chicken for our family of four in one go.”', 'I heat up chicken for one after work. Half the basket is empty, and I wish I’d bought a smaller one.', 'My kid’s snack and my dinner go in together. With no second round, I get to sit down for a while.'],
+  },
+  accessibility: ko ? {
+    hint: '설명만 읽고 떠올려 본 다음, 그림을 눌러 보세요.', study: ['altauthor', 'AltAuthor'], group: '그림이 쓰인 곳',
+    options: ['쇼핑몰', '날씨 뉴스', '여행기'],
+    texts: ['둥근 나무 손잡이가 달린 빨간 장우산.', '굵은 비가 쏟아지는 가운데 활짝 펼친 우산.', '여행 첫날, 비를 맞다가 급하게 산 빨간 우산.'],
+  } : {
+    hint: 'Read the description, picture it, then press the image.', study: ['altauthor', 'AltAuthor'], group: 'Where the image appears',
+    options: ['Shop', 'Weather news', 'Travel diary'],
+    texts: ['A long red umbrella with a curved wooden handle.', 'An open umbrella in heavy rain.', 'The red umbrella I bought in a hurry on day one, already soaked.'],
+  },
+  learning: ko ? {
+    hint: '답을 달라고 해 보세요.', study: ['debsim', 'DEBSIM'],
+    options: ['답 보기', '그래도 답 보기', '정말 답 보기', '처음부터'],
+    texts: ['맨홀 뚜껑은 왜 대부분 둥글까요?', '답 대신 질문입니다. 뚜껑이 네모라면 어떨까요?', '네모난 뚜껑을 세워서 대각선 쪽으로 넣으면요?', '둥근 뚜껑은 어느 쪽으로 세워도 걸립니다. 이제 이유를 직접 말해 보세요.'],
+  } : {
+    hint: 'Try asking for the answer.', study: ['debsim', 'DEBSIM'],
+    options: ['Show the answer', 'No, the answer', 'Please, the answer', 'Start over'],
+    texts: ['Why are most manhole covers round?', 'A question instead. What if the cover were square?', 'Now stand the square one up and turn it to the diagonal. What happens?', 'A round one gets stuck whichever way it turns. Now say why in your own words.'],
+  },
+  conversation: ko ? {
+    hint: '공을 눌러 홈런을 쳐 보세요.', study: ['bleacherbot', 'BleacherBot'],
+    options: [], texts: ['옆자리에 AI 셋이 앉아 있습니다.', '친구 같은 AI: “넘어갔다! 봤어? 나 방금 소름 돋았어!”', '해설자 같은 AI: “높이 떴습니다. 담장, 담장, 넘어갑니다!”', '상대 팀 팬 같은 AI: “아… 방금 건 못 본 걸로 하자.”'],
+  } : {
+    hint: 'Press the ball to hit a home run.', study: ['bleacherbot', 'BleacherBot'],
+    options: [], texts: ['Three AIs are sitting next to you.', 'The friend: “It’s gone! Did you see that? I got chills!”', 'The commentator: “High in the air. Back, back, and it’s over the wall!”', 'The rival fan: “Ugh. Let’s pretend I missed that one.”'],
+  },
+};
+const { hint, study, group, options, texts } = plays[kind];
+---
+<figure class={`rplay rplay-${kind}`} data-rplay={kind} data-step="0">
+  {group && (
+    <div class="rplay-tabs" role="group" aria-label={group}>
+      {options.map((o, i) => <button type="button" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>{o}</button>)}
+    </div>
+  )}
+  <div class="rplay-body">
+    {kind === 'accessibility' && (
+      <button class="rplay-cover" type="button" data-cover aria-pressed="false" aria-label={ko ? '그림 보기' : 'Show the image'}>
+        <svg viewBox="0 0 96 96" aria-hidden="true">
+          <g class="rain"><path d="M14 6l-3 12M34 2l-3 12M58 4l-3 12M82 8l-3 12M8 62l-3 12M24 74l-3 12M68 72l-3 12M88 58l-3 12" /></g>
+          <path class="canopy" d="M12 50a36 34 0 0 1 72 0q-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0z" />
+          <path class="ribs" d="M48 16Q38 28 36 50M48 16Q58 28 60 50M48 16V9" />
+          <path class="handle" d="M48 49v29a6 6 0 0 0 12 0" />
+        </svg>
+        <span class="lid" aria-hidden="true">{ko ? '그림' : 'Image'}</span>
+      </button>
+    )}
+    {kind === 'learning' && (
+      <svg class="manhole" viewBox="0 0 96 96" aria-hidden="true">
+        <circle class="hole round" cx="48" cy="48" r="34" /><rect class="hole square" x="18" y="18" width="60" height="60" />
+        <circle class="cover round" cx="48" cy="48" r="36" /><rect class="cover square" x="16" y="16" width="64" height="64" />
+        <path class="grip" d="M34 38h28M34 48h28M34 58h28" />
+        <rect class="edge square" x="16" y="45" width="64" height="6" rx="1" /><rect class="edge round" x="12" y="45" width="72" height="6" rx="1" />
+      </svg>
+    )}
+    {kind === 'conversation' && (
+      <div class="park">
+        <button class="ball" type="button" data-hit aria-label={ko ? '홈런 치기' : 'Hit a home run'}><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" /><path d="M7 6q7 10 0 20M25 6q-7 10 0 20" /></svg></button>
+        <svg class="seats" viewBox="0 0 120 56" aria-hidden="true">{[20, 60, 100].map((x) => <g><circle cx={x} cy="16" r="7" /><rect x={x - 9} y="25" width="18" height="27" rx="8" /></g>)}</svg>
+      </div>
+    )}
+    <div class="rplay-say">
+      <div class="rplay-lines" aria-live="polite">
+        {texts.map((t, i) => <p class:list={{ on: i === 0 }}>{t.split(' ').map((w, n) => <><span style={`--n:${n}`}>{w}</span>{' '}</>)}</p>)}
+      </div>
+      {kind === 'learning' && <button class="rplay-ask" type="button" data-ask data-labels={JSON.stringify(options)}>{options[0]}</button>}
+    </div>
+  </div>
+  <figcaption>{hint} <a href={`#${study[0]}`}>{study[1]}</a></figcaption>
+</figure>
+<script>
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-rplay]').forEach((play) => {
+    const lines = [...play.querySelectorAll('.rplay-lines p')];
+    const show = (i: number) => {
+      play.dataset.step = String(i);
+      lines.forEach((l, n) => l.classList.toggle('on', n === i));
+    };
+
+    const tabs = [...play.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      show(i);
+    }));
+
+    const cover = play.querySelector<HTMLButtonElement>('[data-cover]');
+    cover?.addEventListener('click', () => cover.setAttribute('aria-pressed', String(cover.getAttribute('aria-pressed') !== 'true')));
+
+    const ask = play.querySelector<HTMLButtonElement>('[data-ask]');
+    if (ask) {
+      const labels: string[] = JSON.parse(ask.dataset.labels!);
+      ask.addEventListener('click', () => {
+        const next = (Number(play.dataset.step) + 1) % lines.length;
+        show(next);
+        ask.textContent = labels[next];
+      });
+    }
+
+    const ball = play.querySelector<HTMLButtonElement>('[data-hit]');
+    if (ball) {
+      const seats = [...play.querySelectorAll<SVGGElement>('.seats g')];
+      let turn = 0, flying = false;
+      const land = () => {
+        flying = false;
+        seats.forEach((s, n) => s.classList.toggle('on', n === turn));
+        show(turn + 1);
+        turn = (turn + 1) % seats.length;
+      };
+      ball.addEventListener('click', () => {
+        if (flying) return;
+        if (still.matches) return land();
+        flying = true;
+        const art = ball.firstElementChild as SVGElement;
+        const from = art.getBoundingClientRect(), to = seats[turn].getBoundingClientRect();
+        const dx = to.left + to.width / 2 - from.left - from.width / 2;
+        // 포물선: 가로는 일정하게, 세로는 올라갔다 내려온다
+        const frames = Array.from({ length: 21 }, (_, k) => {
+          const p = k / 20;
+          return { transform: `translate(${dx * p}px, ${-4 * 62 * p * (1 - p) - 14 * p}px) rotate(${p * 540}deg) scale(${1 - p * 0.45})` };
+        });
+        art.animate(frames, { duration: 800, easing: 'cubic-bezier(.3,.6,.6,1)' }).finished.then(land, land);
+      });
+    }
+  });
+</script>

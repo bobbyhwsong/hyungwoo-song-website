@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StudyList from '../components/StudyList.astro';
+import ResearchPlay from '../components/ResearchPlay.astro';
 import { interests, studies } from '../data/research';
 import { publications } from '../data/publications';
 import type { Tag } from '../data/tags';
@@ -15,7 +16,7 @@ const shown = (id: string) => studies.filter((s) => s.line === id).length;
 
   {interests.map((i, n) => (
     <section class:list={['pg-section', { band: n % 2 === 1 }]} id={i.id}><div class="hm-wrap">
-      <div class="line-head"><h2>{i.title.en}</h2><p class="pg-intro">{i.text.en}</p></div>
+      <div class="line-head"><h2>{i.title.en}</h2><p class="pg-intro">{i.text.en}</p><ResearchPlay kind={i.id} lang="en" /></div>
       <StudyList line={i.id} lang="en" />
       {count(i.tag) > shown(i.id) && <p class="line-more"><a class="hm-link" href={`/publications/?tag=${i.tag}`}>See all {count(i.tag)} related papers</a></p>}
     </div></section>
