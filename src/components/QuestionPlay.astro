@@ -2,21 +2,37 @@
 // 소개 페이지의 질문마다 하나씩 붙는 작은 놀이.
 // people: 커서를 따라 걷는 '나'에게 주변 사람들이 모여든다.
 // voice: 오른쪽으로 갈수록 말이 매끄러워지고 말투가 사라진다.
-// person: 들여다본 곳만 보이고, 끝내 보이지 않는 말이 하나 있다.
+// person: 겉모습을 비추면 그 뒤에 숨은 외로움, 사랑, 취미가 보인다. 하나는 끝내 알 수 없다.
 const { kind, lang = 'en' } = Astro.props as { kind: 'people' | 'voice' | 'person'; lang?: 'en' | 'ko' };
 const ko = lang === 'ko';
 const hint = {
   people: ko ? '사람들 사이로 들어가 보세요.' : 'Walk in among them.',
   voice: ko ? '옆으로 천천히 움직여 보세요.' : 'Move slowly from side to side.',
-  person: ko ? '천천히 들여다보세요.' : 'Take a slow look.',
+  person: ko ? '겉모습 너머를 천천히 비춰 보세요.' : 'Look slowly past the surface.',
 }[kind];
 const lines = ko
   ? ['음… 그게, 있잖아. 나는 그냥… 같이 있고 싶었어.', '그게, 나는 그냥 같이 있고 싶었어.', '나는 같이 있고 싶었어.', '저는 함께 있고 싶었습니다.', '함께할 수 있는 기회를 희망합니다.']
   : ['Um… I just, you know… I wanted to be with you.', 'I just, you know, wanted to be with you.', 'I just wanted to be with you.', 'I wanted to spend time with you.', 'I would value the opportunity to connect.'];
-// x, y는 칸 안의 위치(%). t가 없으면 끝내 보이지 않는 말.
-const facts = ko
-  ? [[4, 8, '비 오는 날을 좋아한다'], [56, 4, '전화가 무섭다'], [34, 29, '웃을 때 입을 가린다'], [2, 50, '고향이 그립다'], [44, 53], [70, 40, '노래를 잘한다'], [12, 76, '어제 조금 울었다'], [58, 78, '아침을 자주 거른다']]
-  : [[3, 8, 'likes rainy days'], [54, 4, 'afraid of phone calls'], [28, 29, 'covers their mouth to laugh'], [2, 50, 'misses home'], [34, 53], [74, 45, 'sings well'], [10, 76, 'cried a little yesterday'], [62, 78, 'skips breakfast']];
+// [왼쪽 여백(%), 겉으로 보이는 모습, 그 뒤에 숨은 것]. 숨은 것이 '…'이면 끝내 알 수 없다.
+const facts: [number, string, string][] = ko
+  ? [
+      [4, '늘 잘 웃는다', '집에 가는 길에는 말이 없다'],
+      [40, '답장이 늦다', '썼다 지운 문자가 많다'],
+      [14, '주말마다 바쁘다고 한다', '몰래 탭댄스를 배운다'],
+      [46, '괜찮다고 한다', '…'],
+      [2, '혼자가 편하다고 한다', '적막해서 늘 영상을 틀어 둔다'],
+      [38, '무뚝뚝하다', '엄마의 음성 메시지를 못 지운다'],
+      [12, '조용하다', '아무도 없으면 크게 노래한다'],
+    ]
+  : [
+      [4, 'always smiling', 'goes quiet on the way home'],
+      [28, 'slow to text back', 'deletes more than they send'],
+      [12, 'busy every weekend', 'secretly learning to tap dance'],
+      [46, 'says they’re fine', '…'],
+      [2, 'likes being alone', 'leaves the TV on for the voices'],
+      [18, 'a little blunt', 'keeps an old voicemail from Mom'],
+      [10, 'quiet', 'sings loudly when no one’s home'],
+    ];
 ---
 <figure class={`play play-${kind}`} data-play={kind}>
   {kind === 'people' && <canvas aria-hidden="true"></canvas>}
@@ -28,9 +44,7 @@ const facts = ko
   )}
   {kind === 'person' && (
     <div class="person-box" aria-hidden="true">
-      {['far', 'near'].map((layer) => (
-        <div class={`person-${layer}`}>{facts.map(([x, y, t]) => <span style={`left:${x}%;top:${y}%`}>{t ?? (layer === 'near' ? '…' : ko ? '아직 말하지 못한 것' : 'something unsaid')}</span>)}</div>
-      ))}
+      {facts.map(([x, seen, hidden]) => <p style={`margin-left:${x}%`}><span>{seen}</span><b>{hidden}</b></p>)}
     </div>
   )}
   <figcaption aria-hidden={kind === 'voice' ? undefined : 'true'}>{hint}</figcaption>
@@ -178,7 +192,17 @@ const facts = ko
     const box = root.querySelector<HTMLElement>('.person-box')!;
     const at = { x: 0.25, y: 0.3 }, to = { x: 0.25, y: 0.3 };
     let held = false;
-    const put = () => { box.style.setProperty('--x', `${at.x * 100}%`); box.style.setProperty('--y', `${at.y * 100}%`); };
+    const rows = [...box.querySelectorAll<HTMLElement>('p')];
+    // 빛이 닿은 줄은 겉모습이 옅어지고 숨은 말이 떠오른다.
+    const put = () => {
+      const x = at.x * box.clientWidth, y = at.y * box.clientHeight;
+      box.style.setProperty('--x', `${x}px`); box.style.setProperty('--y', `${y}px`);
+      rows.forEach((p) => {
+        const dx = Math.max(0, p.offsetLeft - x, x - p.offsetLeft - p.offsetWidth) * 0.4;
+        const dy = Math.abs(p.offsetTop + p.offsetHeight / 2 - y);
+        p.style.setProperty('--lit', Math.max(0, Math.min(1, (40 - Math.hypot(dx, dy)) / 20)).toFixed(3));
+      });
+    };
     const aim = (e: PointerEvent) => {
       const r = box.getBoundingClientRect();
       to.x = (e.clientX - r.left) / r.width; to.y = (e.clientY - r.top) / r.height; held = true;
