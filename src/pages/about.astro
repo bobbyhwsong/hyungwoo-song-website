@@ -2,18 +2,58 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
 ---
-<BaseLayout title="About — Hyungwoo Song" lang="en">
-  <section class="pg-head"><div class="hm-wrap">
-    <h1>I study how technology changes the way people ask, check, and decide.</h1>
-    <p class="hm-lede">Ph.D. student in Intelligence and Information at Seoul National University, working in HCI and human-centered AI.</p>
-  </div></section>
-  <section class="pg-section"><div class="hm-wrap about-split">
+<BaseLayout title="About — Hyungwoo Song" lang="en" description="About Hyungwoo Song, a Ph.D. student in HCI at Seoul National University: background, and the questions behind the research.">
+  <section class="pg-head"><div class="hm-wrap about-split">
     <figure class="hm-portrait"><img src={profile.portrait} alt="Portrait of Hyungwoo Song" width="600" height="600" /></figure>
+    <div class="hm-prose about-intro">
+      <h1>About me</h1>
+      <p>I'm Hyungwoo Song (<span lang="ko">송형우</span>), a Ph.D. student in human-computer interaction at Seoul National University, advised by <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener">Bongwon Suh</a>.</p>
+      <p>I studied electrical and computer engineering as an undergraduate and started in HCI with my master's in 2022. Since then I've worked with North Korean defectors, blind shoppers, students with disabilities, and teachers. I ask what they need, build a system for it, and try it out with them.</p>
+      <p>I think AI should fit the person using it, and that person should stay in charge of the result.</p>
+    </div>
+  </div></section>
+
+  <section class="pg-section band"><div class="hm-wrap hm-split">
+    <h2>Questions I keep coming back to</h2>
+    <ul class="questions">
+      <li>
+        <h3>Why is it so hard to ask?</h3>
+        <p>We talked with ten North Korean defectors about going to the hospital in South Korea. One said that back in the North, asking a question meant challenging authority. Another would just nod, even without understanding the doctor. So we built an app where people can practice with an AI doctor before the real visit. People who used it felt better able to talk with a doctor.</p>
+        <p class="question-papers"><a href="https://doi.org/10.1145/3772318.3790752" target="_blank" rel="noopener">“I Should Know, But I Dare Not Ask”</a>, CHI ’26</p>
+      </li>
+      <li>
+        <h3>Does someone's experience help more when they are like me?</h3>
+        <p>People read reviews before they buy something, but the reviewer's situation is often different from theirs. We used AI to rewrite reviews around the reader's own life, and then had people shop with an AI agent that resembled them. They read the reviews differently, and they thought about the products differently too. Whether this helps them decide is what I'm testing in my dissertation.</p>
+        <p class="question-papers"><a href="https://doi.org/10.1145/3626772.3657969" target="_blank" rel="noopener">Self-Referential Review</a>, SIGIR ’24<br /><a href="https://doi.org/10.1145/3805712.3809984" target="_blank" rel="noopener">Who Is Shopping With You?</a>, SIGIR ’26</p>
+      </li>
+      <li>
+        <h3>Who should decide what a good description is?</h3>
+        <p>AI can now write a description for almost any image. The person who has to rely on that description knows best whether it is any use. We asked blind and low-vision shoppers what they need from product images, and turned their answers into criteria for checking what the AI writes.</p>
+        <p class="question-papers"><a href="https://doi.org/10.1145/3797867.3828985" target="_blank" rel="noopener">Domain-Specific Criteria for AI-Generated Alt Text</a>, ASSETS ’26</p>
+      </li>
+      <li>
+        <h3>When does help get in the way of thinking?</h3>
+        <p>I've worked on two studies about this as a co-author. In one, an LLM sometimes helped people read a paper critically and sometimes cut that thinking short. In the other, we built an AI debate tutor and made some steps hard on purpose, so that students could use what they learned somewhere else.</p>
+        <p class="question-papers"><a href="https://doi.org/10.1145/3772363.3798788" target="_blank" rel="noopener">Supporting or Hindering?</a>, CHI EA ’26<br /><a href="https://doi.org/10.1007/978-3-032-31660-8_1" target="_blank" rel="noopener">DEBSIM</a>, ITS 2026</p>
+      </li>
+    </ul>
+  </div></section>
+
+  <section class="pg-section"><div class="hm-wrap hm-split">
+    <h2>Background</h2>
+    <ul class="rows two">
+      <li><span class="row-label">2024 – now</span><div><h3>Ph.D. student, Seoul National University</h3><p>My dissertation is on using AI to let people experience a choice before they make it. I expect to finish in August 2027. <a class="hm-link" href="/research/">Research</a></p></div></li>
+      <li><span class="row-label">2022 – 2024</span><div><h3>Master's, Seoul National University</h3><p>One of my early projects was EmoBridge, a shared note-taking app for students with disabilities and the classmates who take notes for them.</p></div></li>
+      <li><span class="row-label">2016 – 2022</span><div><h3>Bachelor's, Seoul National University</h3><p>Electrical and computer engineering.</p></div></li>
+      <li><span class="row-label">Teaching</span><div><h3>Building with LLMs</h3><p>I also help teach people to build their own AI applications. I've done this with employees at Samsung Electronics and Woori Financial Group, and with students at the LG AI Youth Camp. <a class="hm-link" href="/cv/">CV</a></p></div></li>
+    </ul>
+  </div></section>
+
+  <section class="pg-section"><div class="hm-wrap hm-split">
+    <h2>Get in touch</h2>
     <div class="hm-prose">
-      <p>Most of my projects start with a specific moment: a patient who doesn't know what to ask at the hospital, a student who needs help but doesn't want to burden a peer, or a shopper wondering whether to trust an AI agent's recommendation.</p>
-      <p>I'm interested in the small frictions in these moments. Why do some people hold back from asking? Why do some voices have to be translated before anyone takes them seriously? Why can help feel convenient and a little unsettling at the same time?</p>
-      <p>My work spans healthcare, education, accessibility, and information access, but the question stays the same. I want to build tools that help people keep asking, checking, and deciding for themselves.</p>
-      <div class="hm-actions"><a class="hm-button" href="/publications/">Publications</a><a class="hm-link" href="/research/">Research</a><a class="hm-link" href={profile.cv}>CV</a></div>
+      <p>If you're thinking about similar questions, I'd be glad to hear from you.</p>
+      <div class="hm-actions about-contact"><a class="hm-button" href={`mailto:${profile.email}`}>Email</a><a class="hm-link" href={profile.scholar} target="_blank" rel="noopener">Scholar</a><a class="hm-link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
   </div></section>
 </BaseLayout>
