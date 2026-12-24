@@ -183,16 +183,12 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .about-contact { margin-top: var(--hm-space-3); }
 .site .about-contact .hm-button { color: var(--hm-accent-ink); text-decoration: none; }
 .questions { list-style: none; margin: 0; padding: 0; }
-.questions > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--hm-space-3) var(--hm-space-5); padding: var(--hm-space-5) 0; border-top: 1px solid var(--hm-rule); }
+.questions > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--hm-space-2) var(--hm-space-5); padding: var(--hm-space-4) 0; border-top: 1px solid var(--hm-rule); }
 .questions > li:first-child { padding-top: 0; border-top: 0; }
 .questions > li:last-child { padding-bottom: 0; }
 .questions h2 { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.3; text-wrap: balance; }
 .questions p { margin: 0; max-width: 60ch; font-size: 1.125rem; line-height: 1.8; color: var(--hm-ink-soft); }
-.questions h3 { margin: 0 0 var(--hm-space-1); font-size: var(--hm-text-small); font-weight: 650; color: var(--hm-accent); }
-.questions p + h3 { margin-top: var(--hm-space-3); }
-.wonder { list-style: disc; margin: 0; padding: 0 0 0 1.1em; max-width: 60ch; font-size: 1.125rem; line-height: 1.7; color: var(--hm-ink); }
-.wonder li + li { margin-top: 0.4rem; }
-.wonder li::marker { color: var(--hm-muted); }
+.questions b { font-weight: 700; color: var(--hm-ink); }
 
 /* Publications filters */
 .site .pub-filter-panel { display: flex; flex-direction: column; gap: var(--hm-space-2); margin-top: var(--hm-space-3); padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
