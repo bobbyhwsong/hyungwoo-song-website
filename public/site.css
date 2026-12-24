@@ -178,19 +178,16 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 /* About */
 .about-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--hm-space-4); align-items: start; }
 .about-split .hm-portrait { justify-self: start; max-width: 200px; }
-.about-intro h1 { margin: 0 0 var(--hm-space-3); }
+.about-intro h1 { text-wrap: balance; margin: 0 0 var(--hm-space-3); }
 .about-intro h1 + p { font-size: var(--hm-text-lede); line-height: 1.6; color: var(--hm-ink); }
 .about-contact { margin-top: var(--hm-space-3); }
 .site .about-contact .hm-button { color: var(--hm-accent-ink); text-decoration: none; }
 .questions { list-style: none; margin: 0; padding: 0; }
-.questions li { padding: var(--hm-space-4) 0; border-top: 1px solid var(--hm-rule); }
+.questions li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--hm-space-2) var(--hm-space-5); padding: var(--hm-space-4) 0; border-top: 1px solid var(--hm-rule); }
 .questions li:first-child { padding-top: 0; border-top: 0; }
 .questions li:last-child { padding-bottom: 0; }
-.questions h3 { margin: 0 0 var(--hm-space-2); font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 750; line-height: 1.3; letter-spacing: -0.025em; }
-.questions p { margin: 0; max-width: 64ch; font-size: var(--hm-text-body); line-height: 1.75; color: var(--hm-ink-soft); }
-.questions .question-papers { margin-top: var(--hm-space-2); font-size: var(--hm-text-small); line-height: 1.7; color: var(--hm-muted); }
-.question-papers a { color: var(--hm-ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--hm-rule); text-underline-offset: 0.25em; }
-.question-papers a:hover { text-decoration-color: var(--hm-accent); }
+.questions h2 { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.3; text-wrap: balance; }
+.questions p { margin: 0; max-width: 60ch; font-size: 1.125rem; line-height: 1.8; color: var(--hm-ink-soft); }
 
 /* Publications filters */
 .site .pub-filter-panel { display: flex; flex-direction: column; gap: var(--hm-space-2); margin-top: var(--hm-space-3); padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
@@ -253,6 +250,7 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
   .rows .row-end { text-align: left; }
   .paper-figures { grid-template-columns: minmax(0, 1fr); }
   .line-head { grid-template-columns: minmax(0, 1fr); gap: var(--hm-space-2); }
+  .questions li { grid-template-columns: minmax(0, 1fr); }
   .study { grid-template-columns: 120px minmax(0, 1fr); gap: var(--hm-space-2); }
   .hm-hero-grid, .hm-split, .hm-lines, .hm-facts, .about-split, .paper-cols { grid-template-columns: minmax(0, 1fr); gap: var(--hm-space-4); }
   .hm-portrait { justify-self: start; max-width: 160px; grid-row: 1; }

@@ -1,59 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
+const questions = [
+  { q: 'What does it mean to live together?', a: 'People can share a city their whole lives and never meet. They don’t know how the others are doing, or what makes their days hard. I often wonder if being close by is enough to say we live together.' },
+  { q: 'Why is it always the same people who have to adjust?', a: 'Someone new to a place starts by changing the way they talk. Someone in a wheelchair checks whether they can get into a restaurant before going. If you never have to adjust, it’s easy to miss that someone else is doing it. Could we each do a little of it instead?' },
+  { q: 'Why does asking for help feel like something to apologize for?', a: 'Nobody gets by alone. We all rely on other people every day. But some kinds of help we take for granted, and other kinds come with an apology each time. I want to know where that difference comes from.' },
+  { q: 'Why do we stop listening to some people?', a: 'When someone tells a story calmly and smoothly, we listen. When they get angry or hesitate, we tune out, even if the story is the same. Before asking people to speak better, I think there’s something the rest of us can do as listeners.' },
+  { q: 'If life gets more convenient, will we need each other less?', a: 'We can now do many things on our own that we once had to ask someone about. For some people, that means finally being able to ask without feeling judged. But if we have fewer reasons to ask each other for things, do we also lose chances to get to know each other?' },
+];
 ---
-<BaseLayout title="About — Hyungwoo Song" lang="en" description="About Hyungwoo Song, a Ph.D. student in HCI at Seoul National University: background, and the questions behind the research.">
+<BaseLayout title="About — Hyungwoo Song" lang="en" description="Hyungwoo Song wants a world we can all live in together. These are the questions behind that.">
   <section class="pg-head"><div class="hm-wrap about-split">
     <figure class="hm-portrait"><img src={profile.portrait} alt="Portrait of Hyungwoo Song" width="600" height="600" /></figure>
     <div class="hm-prose about-intro">
-      <h1>About me</h1>
-      <p>I'm Hyungwoo Song (<span lang="ko">송형우</span>), a Ph.D. student in human-computer interaction at Seoul National University, advised by <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener">Bongwon Suh</a>.</p>
-      <p>I studied electrical and computer engineering as an undergraduate and started in HCI with my master's in 2022. Since then I've worked with North Korean defectors, blind shoppers, students with disabilities, and teachers. I ask what they need, build a system for it, and try it out with them.</p>
-      <p>I think AI should fit the person using it, and that person should stay in charge of the result.</p>
+      <h1>I want a world we can all live in together.</h1>
+      <p>I'm Hyungwoo Song (<span lang="ko">송형우</span>). I study people and AI at Seoul National University.</p>
+      <p>I'd like to see a world where we live together and nobody is left out. I don't really know yet how we get there, so I have more questions than answers. These are some of the ones I think about often.</p>
     </div>
   </div></section>
 
-  <section class="pg-section band"><div class="hm-wrap hm-split">
-    <h2>Questions I keep coming back to</h2>
+  <section class="pg-section band"><div class="hm-wrap">
     <ul class="questions">
-      <li>
-        <h3>Why is it so hard to ask?</h3>
-        <p>We talked with ten North Korean defectors about going to the hospital in South Korea. One said that back in the North, asking a question meant challenging authority. Another would just nod, even without understanding the doctor. So we built an app where people can practice with an AI doctor before the real visit. People who used it felt better able to talk with a doctor.</p>
-        <p class="question-papers"><a href="https://doi.org/10.1145/3772318.3790752" target="_blank" rel="noopener">“I Should Know, But I Dare Not Ask”</a>, CHI ’26</p>
-      </li>
-      <li>
-        <h3>Does someone's experience help more when they are like me?</h3>
-        <p>People read reviews before they buy something, but the reviewer's situation is often different from theirs. We used AI to rewrite reviews around the reader's own life, and then had people shop with an AI agent that resembled them. They read the reviews differently, and they thought about the products differently too. Whether this helps them decide is what I'm testing in my dissertation.</p>
-        <p class="question-papers"><a href="https://doi.org/10.1145/3626772.3657969" target="_blank" rel="noopener">Self-Referential Review</a>, SIGIR ’24<br /><a href="https://doi.org/10.1145/3805712.3809984" target="_blank" rel="noopener">Who Is Shopping With You?</a>, SIGIR ’26</p>
-      </li>
-      <li>
-        <h3>Who should decide what a good description is?</h3>
-        <p>AI can now write a description for almost any image. The person who has to rely on that description knows best whether it is any use. We asked blind and low-vision shoppers what they need from product images, and turned their answers into criteria for checking what the AI writes.</p>
-        <p class="question-papers"><a href="https://doi.org/10.1145/3797867.3828985" target="_blank" rel="noopener">Domain-Specific Criteria for AI-Generated Alt Text</a>, ASSETS ’26</p>
-      </li>
-      <li>
-        <h3>When does help get in the way of thinking?</h3>
-        <p>I've worked on two studies about this as a co-author. In one, an LLM sometimes helped people read a paper critically and sometimes cut that thinking short. In the other, we built an AI debate tutor and made some steps hard on purpose, so that students could use what they learned somewhere else.</p>
-        <p class="question-papers"><a href="https://doi.org/10.1145/3772363.3798788" target="_blank" rel="noopener">Supporting or Hindering?</a>, CHI EA ’26<br /><a href="https://doi.org/10.1007/978-3-032-31660-8_1" target="_blank" rel="noopener">DEBSIM</a>, ITS 2026</p>
-      </li>
+      {questions.map(({ q, a }) => <li><h2>{q}</h2><p>{a}</p></li>)}
     </ul>
   </div></section>
 
   <section class="pg-section"><div class="hm-wrap hm-split">
-    <h2>Background</h2>
-    <ul class="rows two">
-      <li><span class="row-label">2024 – now</span><div><h3>Ph.D. student, Seoul National University</h3><p>My dissertation is on using AI to let people experience a choice before they make it. I expect to finish in August 2027. <a class="hm-link" href="/research/">Research</a></p></div></li>
-      <li><span class="row-label">2022 – 2024</span><div><h3>Master's, Seoul National University</h3><p>One of my early projects was EmoBridge, a shared note-taking app for students with disabilities and the classmates who take notes for them.</p></div></li>
-      <li><span class="row-label">2016 – 2022</span><div><h3>Bachelor's, Seoul National University</h3><p>Electrical and computer engineering.</p></div></li>
-      <li><span class="row-label">Teaching</span><div><h3>Building with LLMs</h3><p>I also help teach people to build their own AI applications. I've done this with employees at Samsung Electronics and Woori Financial Group, and with students at the LG AI Youth Camp. <a class="hm-link" href="/cv/">CV</a></p></div></li>
-    </ul>
-  </div></section>
-
-  <section class="pg-section"><div class="hm-wrap hm-split">
-    <h2>Get in touch</h2>
+    <h2>What I do</h2>
     <div class="hm-prose">
-      <p>If you're thinking about similar questions, I'd be glad to hear from you.</p>
-      <div class="hm-actions about-contact"><a class="hm-button" href={`mailto:${profile.email}`}>Email</a><a class="hm-link" href={profile.scholar} target="_blank" rel="noopener">Scholar</a><a class="hm-link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></div>
+      <p>Technology can bring people closer, and it can also push them apart. I meet people, listen to them, and try to build AI that helps us live together.</p>
+      <p>If you think about these things too, or see them differently, I'd be glad to hear from you.</p>
+      <div class="hm-actions about-contact"><a class="hm-button" href={`mailto:${profile.email}`}>Email</a><a class="hm-link" href="/research/">Research</a></div>
     </div>
   </div></section>
 </BaseLayout>
