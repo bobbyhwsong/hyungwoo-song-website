@@ -19,14 +19,7 @@ for (x,y,z,q),c in zip(((-.85,0,1.78,.36),(-.42,.12,2.12,.40),(.08,-.05,1.98,.42
     k=np.random.default_rng(int(x*100)+200); cs=[(arr(x,y,z)+(k.random(3)-.5)*q*1.1,q*(.62+.2*k.random())) for _ in range(6)]
     solid(lambda P:su(.05,*[np.linalg.norm(P-a,axis=-1)-b for a,b in cs]),(x-1.4*q-.05,y-1.4*q-.05,z-1.4*q-.05),(x+1.4*q+.05,y+1.4*q+.05,z+1.4*q+.05),mat(c,.9,.3,25),tr,.016)
 # speech bubbles, turned to the viewer
-AZ=8
-def bubble(x,y,z,side,m='#fdfbf7'):
-    e=empty((x,y,z),math.radians(AZ)); mm=mat(m,.6)
-    def f(P):
-        q=np.abs(P)-arr(.21,.02,.15)+arr(.09,.0,.09); d=np.linalg.norm(np.maximum(q,0),axis=-1)+np.minimum(q.max(-1),0)-.09
-        d=np.maximum(d,np.abs(P[...,1])-.03); t=np.maximum(cone(P,(side*.07,0,-.12),(side*.15,0,-.235),.055,.008),np.abs(P[...,1])-.03)
-        return su(.02,d,t)
-    solid(f,(-.3,-.06,-.28),(.3,.06,.22),mm,e,.006); return e
+bubble=lambda x,y,z,side: talk_bubble(x,y,z,side,8)
 F=-.036
 def dot(e,x,z,r,m): cyl((x,-.02,z),(x,F-.012,z),r,m,e)
 red=mat(BURG,.6); ink=mat('#37424f',.6); teal=mat('#4f8088',.6)
@@ -63,23 +56,26 @@ who('signer',empty((-.80,.22,0),math.radians(-52)),'#6f9a8a','#3e3b46','#f0c9a8'
 # 3. blind person with a cane and a guide dog
 who('cane',empty((1.0,.12,0),math.radians(205)),'#5f7f9a','#cdb99a','#e8bb9b','#b9b3ad','#5a4437',glasses=True,style='bun',hands=(((.10,-.25,.18),(.28,-.24,.12)),((.10,.25,.19),(.31,.20,.13))),head=(0,-.05,.05))
 cyl((.56,.02,.98),(.32,-.42,.03),.012,mat('#fdfbf7',.4),None); cyl((.352,-.36,.16),(.32,-.42,.03),.0135,red,None); cyl((.60,.09,1.12),(.565,.03,.99),.018,ty,None)
-def quad(p,m,m2,s=1,sit=False,ears='flop',tail='up',wag=0,paw=0,bodyl=.5,legl=.3,snout=.10,so=.08,hr=(.105,.09,.09)):
+def quad(p,m,m2,s=1,sit=False,ears='flop',tail='up',wag=0,up=0,shut=0,bodyl=.5,legl=.3,snout=.10,so=.08,hr=(.105,.09,.09)):
     e=empty((0,0,0),0,p); e.scale=(s,)*3; H=legl
     fr_=arr(bodyl/2,0,H+(.10 if sit else .05)); bk=arr(-bodyl/2+(.12 if sit else 0),0,.13 if sit else H+.05); hd=fr_+arr(.13,0,.24)
-    foot=lambda y: arr(fr_[0]+(.17*min(paw,1) if y<0 else 0),y,.04+(H*1.02*paw if y<0 else 0))
     def f(P):
         d=[cone(P,bk,fr_,.115 if sit else .10,.115),cone(P,fr_,hd,.085,.075),ell(P,hd+arr(.02,0,.02),hr),cone(P,hd+arr(so,0,0),hd+arr(so+snout,0,-.02),.05,.036)]
         for y in(-.065,.065):
-            d+= [cone(P,fr_+arr(-.02,y,-.02),foot(y),.045,.032),cone(P,foot(y)-arr(0,0,.01),foot(y)+arr(.05,0,-.012+.05*(paw>0 and y<0)),.032,.03)]
+            d+= [cone(P,fr_+arr(-.02,y,-.02),(fr_[0],y,.04),.045,.032),cone(P,(fr_[0],y,.03),(fr_[0]+.05,y,.028),.032,.03)]
             d+= [ell(P,bk+arr(.02,y*1.4,-.01),(.13,.06,.11)),cone(P,(bk[0]+.05,y*1.5,.03),(bk[0]+.19,y*1.5,.028),.034,.03)] if sit else [cone(P,bk+arr(0,y,-.02),(bk[0]-.02,y,.04),.05,.032),cone(P,(bk[0]-.02,y,.03),(bk[0]+.03,y,.028),.032,.03)]
-        d.append(cone(P,bk+arr(-.08,0,0),bk+(arr(-.25*math.cos(wag),.25*math.sin(wag),.14) if tail=='up' else arr(-.2,.16,.12)),.030,.024))
+        if up:     # from lying at the side to upright with a hooked tip
+            T=[arr(-.08,0,0),*[arr(*a)*(1-up)+arr(*b)*up for a,b in (((-.11,.045,.035),(-.155,0,.13)),((-.14,.085,.065),(-.165,0,.27)),((-.17,.12,.09),(-.165,0,.40)),((-.185,.14,.105),(-.165,-.035,.485)),((-.2,.16,.12),(-.165,-.10,.475)))]]
+            d.append(np.minimum.reduce([cone(P,bk+a,bk+b,.030-.0012*i,.0288-.0012*i) for i,(a,b) in enumerate(zip(T[:-1],T[1:]))]))
+        else: d.append(cone(P,bk+arr(-.08,0,0),bk+(arr(-.25*math.cos(wag),.25*math.sin(wag),.14) if tail=='up' else arr(-.2,.16,.12)),.030,.024))
         return su(.035,*d)
     solid(f,(-bodyl/2-.45,-.3,-.005),(bodyl/2+.45,.3,H+.62),m,e,.008)
     for y in(-1,1):
         if ears=='flop': solid(lambda P:cone(P,hd+arr(-.01,y*.075,.07),hd+arr(-.02,y*.115,-.04),.035,.032,(1,.6,1)),hd-.2,hd+.2,m2,e,.005)
         elif ears=='tri': solid(lambda P:cone(P,hd+arr(.0,y*.07,.08),hd+arr(-.005,y*.09,.17),.042,.008),hd-.2,hd+.2,m2,e,.005)
         else: solid(lambda P:cone(P,hd+arr(-.03,y*.035,.07),hd+arr(-.08,y*.06,.27),.028,.026,(.7,1,1)),hd-.3,hd+.32,m2,e,.005)
-        solid(lambda P:np.linalg.norm(P-hd-arr(hr[0]+.012,y*.042,.04),axis=-1)-.0125,hd+arr(.07,y*.042-.03,.01),hd+arr(.16,y*.042+.03,.07),mat('#231d1c',.2),e,.004)
+        if shut==1: tube([hd+arr(hr[0]+.008,y*.066,.036),hd+arr(hr[0]+.016,y*.045,.026),hd+arr(hr[0]+.02,y*.024,.036)],.0055,mat('#231d1c',.4),e); continue
+        solid(lambda P:np.linalg.norm((P-hd-arr(hr[0]+.012,y*.042,.04))/arr(1,1,1-.75*shut),axis=-1)*(1-.75*shut)-.0125*(1-.75*shut),hd+arr(.07,y*.042-.03,.01),hd+arr(.16,y*.042+.03,.07),mat('#231d1c',.2),e,.004)
     solid(lambda P:np.linalg.norm(P-hd-arr(so+.032+snout,0,-.008),axis=-1)-.02,hd+arr(so-.01+snout,-.04,-.05),hd+arr(so+.07+snout,.04,.04),mat('#3a2e2b' if ears!='long' else '#c98a85',.4),e,.004)
     return e,hd
 dg=empty((1.50,-.55,0),math.radians(196)); dog=lambda **k: quad(dg,mat('#e3bf86',.9,.3,40),mat('#c99a5c',.9,.3),1.0,sit=True,**k)[0]; DOG=[dog()]
@@ -163,7 +159,8 @@ def redo(L, make):
     for o in [L[0], *L[0].children_recursive]: bpy.data.objects.remove(o)
     L[0] = make()
 def dog_(p): redo(DOG, lambda: dog(wag=.75 * math.sin(p)))
-def cat_(f): u, p = f; redo(CAT, lambda: cat(paw=u * (1.1 + .2 * math.cos(p))))
+def cat_(f):   # what cats do when they like someone: turn to them with the tail upright, then blink slowly
+    u, shut = f; ct.rotation_euler.z = math.radians(-8 - 50 * u); redo(CAT, lambda: cat(up=u, shut=shut))
 def rabbit(t): rb.location.z = .30 * math.sin(math.pi * t); rb.rotation_euler.y = -.26 * math.sin(2 * math.pi * t)
 def bird_(p):
     yb.location.z = .13 * abs(math.sin(p / 2))
@@ -173,14 +170,14 @@ def bird_(p):
 ACTS = dict(
     wheel=(wheel, WAVE, (250, 240, 520, 640)), signer=(signer, KSL, (480, 185, 700, 600)), cane=(cane, WAVE, (765, 205, 975, 625)),
     child=(child, WAVE, (655, 400, 850, 720)), elder=(elder, [ease(i / 8) for i in range(1, 9)], (930, 170, 1240, 620)),
-    dog=(dog_, RING, (850, 500, 1130, 700)), cat=(cat_, [(u, 0) for u in UP] + [(1, i * math.pi / 3) for i in range(1, 7)], (505, 565, 670, 710)),
+    dog=(dog_, RING, (850, 500, 1130, 700)), cat=(cat_, [(ease(i / 6), 0) for i in range(1, 7)] + [(1, .45), (1, .85), (1, 1)], (490, 520, 690, 712)),
     rabbit=(rabbit, [i / 9 for i in range(1, 10)], (140, 470, 290, 675)), bird=(bird_, RING, (310, 590, 430, 710)))
 
 if __name__ == '__main__':
     out, W, S = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); part, parts = map(int, sys.argv[4].split('/')); names = sys.argv[5:]
     os.makedirs(out, exist_ok=True); stage(W, S, 8, tz=.94)
     R = sc.render; R.use_persistent_data = True; sc.cycles.seed = 1; H = round(W * .6); n = 0
-    if part == 0: json.dump({k: v[2] for k, v in ACTS.items()}, open(f'{out}/boxes.json', 'w'))
+    if part == 0: json.dump({k: dict(frames=k, at=v[2][:2], box=v[2]) for k, v in ACTS.items()}, open(f'{out}/boxes.json', 'w'))
     def shot(path):
         R.filepath = path; bpy.ops.render.render(write_still=True)
     if part == 0 and (not names or 'base' in names): shot(f'{out}/base.png')

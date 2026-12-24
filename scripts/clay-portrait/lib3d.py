@@ -172,6 +172,14 @@ def flower(x,y,c,s=1):
     e=empty((x,y,0),x*7); e.scale=(s,)*3; cyl((0,0,0),(0,0,.10),.006,mat('#6f8f63',.8),e)
     for i in range(5): a=i*1.2566; solid(lambda P:ell(P,(math.cos(a)*.022,math.sin(a)*.022,.105),(.02,.02,.01)),(-.05,-.05,.08),(.05,.05,.13),mat(c,.7),e,.005)
     solid(lambda P:ell(P,(0,0,.112),(.012,.012,.01)),(-.03,-.03,.09),(.03,.03,.14),mat('#e6b84f',.7),e,.004)
+def talk_bubble(x,y,z,side,az,m='#fdfbf7'):
+    """speech bubble turned to a camera at az; side = where the tail points (-1 left, 1 right)"""
+    e=empty((x,y,z),math.radians(az)); mm=mat(m,.6)
+    def f(P):
+        q=np.abs(P)-arr(.21,.02,.15)+arr(.09,.0,.09); d=np.linalg.norm(np.maximum(q,0),axis=-1)+np.minimum(q.max(-1),0)-.09
+        d=np.maximum(d,np.abs(P[...,1])-.03); t=np.maximum(cone(P,(side*.07,0,-.12),(side*.15,0,-.235),.055,.008),np.abs(P[...,1])-.03)
+        return su(.02,d,t)
+    solid(f,(-.3,-.06,-.28),(.3,.06,.22),mm,e,.006); return e
 def stage(W,S,az,el=25,tz=.62,dist=16.6,lens=87,tx=0):
     bpy.ops.mesh.primitive_plane_add(size=40,location=(0,0,-.161)); bpy.context.object.is_shadow_catcher=True
     w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background']; bg.inputs[0].default_value=(1,.97,.95,1); bg.inputs[1].default_value=.58
