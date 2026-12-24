@@ -122,6 +122,20 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 }
 .hm-scene { display: block; width: 105%; max-width: none; height: auto; margin: -1rem -2.5% var(--hm-space-1); }
 .hm-line:has(.hm-scene) { border-top: 0; padding-top: 0; }
+/* The accessibility scene answers when a friend is pressed, so only the text below it is the link */
+.hm-line-split { position: relative; }
+.hm-line-split h3 a { color: inherit; text-decoration: none; }
+.hm-line-split h3 a::after { content: ""; position: absolute; inset: 0; }
+.hm-line-split:has(.friends:hover) h3 { color: inherit; }
+.friends { position: relative; z-index: 1; }
+.friends-stage { position: relative; }
+.friends-stage img, .friends-stage canvas { display: block; width: 100%; height: auto; }
+.friends-stage canvas { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.friends.is-live canvas { visibility: visible; }
+.friends.is-live img { opacity: 0; }
+.site .friends-stage button { position: absolute; min-width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.site .friends-stage button:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; border-radius: 12px; }
+.hm-line .friends-say { min-height: 1.7em; margin: 0 0 var(--hm-space-2); font-size: var(--hm-text-small); color: var(--hm-muted); }
 
 /* Publications */
 .hm-pubs { padding: var(--hm-space-6) 0; }

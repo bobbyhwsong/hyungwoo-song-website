@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClayPortrait from '../../components/ClayPortrait.astro';
+import ClayFriends from '../../components/ClayFriends.astro';
 import PublicationList from '../../components/PublicationList.astro';
 import { publications } from '../../data/publications';
 import { profile } from '../../data/profile';
@@ -60,12 +61,12 @@ import { profile } from '../../data/profile';
           <p>AI는 남의 경험을 대개 리뷰 요약이나 검색 답변 같은 정보로 전합니다. 저는 그 경험을 사용자가 직접 겪는 경험으로 바꾸는 AI를 만듭니다. 이야기를 사용자의 상황에 놓고, 사용자를 닮은 AI와 대화하게 하고, 미리 직접 해 보게 합니다.</p>
           <p class="hm-venues">SIGIR ’24, SIGIR ’26, CHI ’26</p>
         </a>
-        <a class="hm-line" href="/ko/research/#accessibility">
-          <img class="hm-scene" src="/assets/research/accessibility-scene.webp" alt="큰 나무 아래에 여러 사람과 동물이 모여 이야기하는 3D 그림. 휠체어를 탄 사람은 말로, 옆 사람은 수어로, 흰 지팡이를 든 시각장애인은 점자로, 나이 든 사람은 웃는 표정으로 이야기합니다. 의족을 한 아이, 안내견, 고양이, 토끼, 새도 함께 있습니다." width="1400" height="840" loading="lazy" decoding="async" />
-          <h3>접근성</h3>
+        <div class="hm-line hm-line-split">
+          <ClayFriends lang="ko" />
+          <h3><a href="/ko/research/#accessibility">접근성</a></h3>
           <p>보는 사람은 이미지를 보지만, 시각장애인 독자는 누군가 써 둔 설명만 받습니다. 저자가 독자의 맥락과 문화에 맞는 대체 텍스트를 쓰도록 돕고, 시각장애인 쇼핑객의 피드백으로 AI 대체 텍스트의 기준을 만들고, 장애 학생과 필기 도우미가 소통하도록 돕는 도구를 만듭니다.</p>
           <p class="hm-venues">ASSETS ’24, ASSETS ’25, ASSETS ’26</p>
-        </a>
+        </div>
       </div>
     </div>
   </section>

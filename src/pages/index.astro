@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ClayPortrait from '../components/ClayPortrait.astro';
+import ClayFriends from '../components/ClayFriends.astro';
 import PublicationList from '../components/PublicationList.astro';
 import { publications } from '../data/publications';
 import { profile } from '../data/profile';
@@ -60,12 +61,12 @@ import { profile } from '../data/profile';
           <p>AI usually passes on other people's experiences as information, such as review summaries and search answers. I build AI that lets the user go through those experiences themselves. It places other people's stories in the user's situation, lets the user talk with an AI that resembles them, and lets them rehearse first.</p>
           <p class="hm-venues">SIGIR ’24, SIGIR ’26, CHI ’26</p>
         </a>
-        <a class="hm-line" href="/research/#accessibility">
-          <img class="hm-scene" src="/assets/research/accessibility-scene.webp" alt="3D illustration of people and animals talking together under a large tree. A wheelchair user speaks, the person beside them signs, a blind person with a white cane uses braille, and an older person smiles. A child with a prosthetic leg, a guide dog, a cat, a rabbit and birds are with them." width="1400" height="840" loading="lazy" decoding="async" />
-          <h3>Accessibility</h3>
+        <div class="hm-line hm-line-split">
+          <ClayFriends lang="en" />
+          <h3><a href="/research/#accessibility">Accessibility</a></h3>
           <p>Sighted people see an image; a blind reader gets whatever description someone wrote. I build tools that help authors write image descriptions that fit the reader's context and culture, turn blind shoppers' feedback into criteria for AI-written alt text, and build tools that connect students with disabilities and their peer note-takers.</p>
           <p class="hm-venues">ASSETS ’24, ASSETS ’25, ASSETS ’26</p>
-        </a>
+        </div>
       </div>
     </div>
   </section>

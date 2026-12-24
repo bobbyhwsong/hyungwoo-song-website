@@ -74,31 +74,36 @@ def empty(loc=(0,0,0),rz=0,p=None):
 
 
 BURG='#8d121e'
+ARMS,HEADS={},{}
 def arr(*v): return np.array(v,float)
-def person(p, top, pants, skin, hair, shoe, pelvis=.86, legs=None, hands=None, style='short', head=(0,0,0), M=None, shorts=False, blade=None, skirt=None, glasses=False, wide=1, collar=None):
-    """facing +x. legs/hands = ((knee,ankle)|(elbow,hand)) for y-, y+ ; hands are relative to the pelvis."""
+def person(p, top, pants, skin, hair, shoe, pelvis=.86, legs=None, hands=None, style='short', head=(0,0,0), M=None, shorts=False, blade=None, skirt=None, glasses=False, wide=1, collar=None, fists=(0,0), into=None):
+    """facing +x. legs/hands = ((knee,ankle)|(elbow,hand)) for y-, y+ ; hands are relative to the pelvis.
+    into = a body returned earlier: only its torso, arms and hands are built again (for animation)."""
     q=(lambda h,*a:M) if M else mat
     T,PA,SK,H,SH=q(top,.85,.25,60),q(pants,.85,.2,60),q(skin,.55),q(hair,.6,.2),q(shoe,.5)
     legs=legs or (((.02,-.09,.46),(-.01,-.095,.12)),((.02,.09,.46),(-.01,.095,.12)))
     hands=hands or (((-.01,-.25,.17),(.07,-.255,-.06)),((-.01,.25,.17),(.07,.255,-.06)))
-    b=empty((0,0,pelvis),0,p); pz=pelvis
+    b=into or empty((0,0,pelvis),0,p); pz=pelvis
+    if into:
+        for o in ARMS[b.name]: bpy.data.objects.remove(o)
     def lg(P):
         d=[ell(P,(-.01,0,pz),(.13,.165*wide,.12))]
         for s,(k,an) in zip((-1,1),legs):
             k,an=arr(*k),arr(*an); e=k+(an-k)*(.12 if shorts else .97)
             d.append(su(.03,cone(P,(0,s*.085*wide,pz-.01),k,.095,.07),cone(P,k,e,.07,.066 if shorts else .054)))
         return su(.035,*d)
-    L=np.array([x for l in legs for x in l]); lo=np.minimum(L.min(0),[0,0,pz])-.2; hi=np.maximum(L.max(0),[0,0,pz])+.2
-    solid(lg,lo,hi,PA,p)
-    if skirt: solid(lambda P:np.maximum(cone(P,(0,0,pz+.02),(0,0,pz-.42),.15,.25),(pz-.40)-P[...,2]),(-.35,-.35,pz-.5),(.35,.35,pz+.25),q(skirt,.85,.2,60),p)
-    for i,(s,(k,an)) in enumerate(zip((-1,1),legs)):
-        k,an=arr(*k),arr(*an)
-        if blade==i:
-            m=mat('#4b5259',.35); d=an-k
-            cyl(k+d*.18,k+d*.42,.05,mat('#c9ced1',.35),p,.034)
-            tube([k+d*.40,k+d*.72+arr(-.055,0,0),an+arr(-.05,0,-.03),an+arr(.03,0,-.103),an+arr(.13,0,-.098)],.019,m,p); continue
-        if shorts: solid(lambda P:cone(P,k,an,.056,.043),np.minimum(k,an)-.09,np.maximum(k,an)+.09,SK,p)
-        solid(lambda P:np.maximum(su(.03,ell(P,an+arr(.012,0,-.07),(.075,.052,.065)),ell(P,an+arr(.09,s*.005,-.088),(.09,.053,.05))),(an[2]-.118)-P[...,2]),an-arr(.12,.1,.15),an+arr(.24,.1,.05),SH,p)
+    if not into:
+        L=np.array([x for l in legs for x in l]); lo=np.minimum(L.min(0),[0,0,pz])-.2; hi=np.maximum(L.max(0),[0,0,pz])+.2
+        solid(lg,lo,hi,PA,p)
+        if skirt: solid(lambda P:np.maximum(cone(P,(0,0,pz+.02),(0,0,pz-.42),.15,.25),(pz-.40)-P[...,2]),(-.35,-.35,pz-.5),(.35,.35,pz+.25),q(skirt,.85,.2,60),p)
+        for i,(s,(k,an)) in enumerate(zip((-1,1),legs)):
+            k,an=arr(*k),arr(*an)
+            if blade==i:
+                m=mat('#4b5259',.35); d=an-k
+                cyl(k+d*.18,k+d*.42,.05,mat('#c9ced1',.35),p,.034)
+                tube([k+d*.40,k+d*.72+arr(-.055,0,0),an+arr(-.05,0,-.03),an+arr(.03,0,-.103),an+arr(.13,0,-.098)],.019,m,p); continue
+            if shorts: solid(lambda P:cone(P,k,an,.056,.043),np.minimum(k,an)-.09,np.maximum(k,an)+.09,SK,p)
+            solid(lambda P:np.maximum(su(.03,ell(P,an+arr(.012,0,-.07),(.075,.052,.065)),ell(P,an+arr(.09,s*.005,-.088),(.09,.053,.05))),(an[2]-.118)-P[...,2]),an-arr(.12,.1,.15),an+arr(.24,.1,.05),SH,p)
     def torso(P):
         t=su(.07,cone(P,(-.01,0,.035),(.03,0,.295),.135*wide,.135*wide,(.95,1.2,1)),cone(P,(.035,-.115*wide,.42),(.035,.115*wide,.42),.075,.075))
         ar=[]
@@ -106,13 +111,16 @@ def person(p, top, pants, skin, hair, shoe, pelvis=.86, legs=None, hands=None, s
             e,w=arr(*el),arr(*ha); ar.append(su(.02,cone(P,(.035,s*.175*wide,.41),e,.066,.052),cone(P,e,e+(w-e)*.86,.052,.043)))
         t=su(.03,t,*ar); return ss(t,cone(P,(.05,0,.485),(.07,0,.635),.058,.075),.012)
     A=np.array([x for l in hands for x in l]); lo=np.minimum(A.min(0),[-.05,-.12*wide,0])-.15; hi=np.maximum(A.max(0),[.1,.12*wide,.45])+.13
-    solid(torso,lo,hi,T,b)
+    ARMS[b.name]=[solid(torso,lo,hi,T,b)]
     bpy.ops.mesh.primitive_torus_add(major_radius=.062,minor_radius=.014,location=(.052,0,.487),rotation=(0,.12,0)); o=bpy.context.object; o.data.materials.append(q(collar,.8) if collar else T); o.data.shade_smooth(); o.parent=b
-    for s,(el,ha) in zip((-1,1),hands):
+    for s,(el,ha),fi in zip((-1,1),hands,fists):
         e,w=arr(*el),arr(*ha); d=(w-e)/np.linalg.norm(w-e); th=w+d*.03+arr(0,-s*.035,.02)
-        solid(lambda P:su(.015,cone(P,w-d*.05,w,.029,.031),cone(P,w,w+d*.075,.034,.022,(1,1,.8)),cone(P,w,th,.016,.013)),w-.13,w+.13,SK,b,.005)
+        if fi: f=lambda P:su(.012,cone(P,w-d*.05,w,.029,.031),ell(P,w+d*.03,(.046,.042,.038)),cone(P,w+d*.035+arr(0,-s*.034,-.012),w+d*.062+arr(0,-s*.008,-.018),.014,.012))
+        else: f=lambda P:su(.015,cone(P,w-d*.05,w,.029,.031),cone(P,w,w+d*.075,.034,.022,(1,1,.8)),cone(P,w,th,.016,.013))
+        ARMS[b.name].append(solid(f,w-.13,w+.13,SK,b,.005))
+    if into: return b
     solid(lambda P:cone(P,(.045,0,.415),(.07,0,.595),.05,.048),(-.05,-.1,.33),(.2,.1,.66),SK,b)
-    hd=empty((.075,0,.585),0,b); hd.rotation_euler=head
+    hd=empty((.075,0,.585),0,b); hd.rotation_euler=head; HEADS[b.name]=hd
     def hf(P):
         g=su(.05,ell(P,(.015,0,.135),(.118,.105,.128)),ell(P,(.05,0,.065),(.075,.072,.07))); g=su(.018,g,ell(P,(.137,0,.105),(.022,.015,.02)))
         for s in(-1,1): g=su(.008,g,ell(P,(0,s*.108,.105),(.024,.012,.032)))
@@ -164,7 +172,7 @@ def flower(x,y,c,s=1):
     e=empty((x,y,0),x*7); e.scale=(s,)*3; cyl((0,0,0),(0,0,.10),.006,mat('#6f8f63',.8),e)
     for i in range(5): a=i*1.2566; solid(lambda P:ell(P,(math.cos(a)*.022,math.sin(a)*.022,.105),(.02,.02,.01)),(-.05,-.05,.08),(.05,.05,.13),mat(c,.7),e,.005)
     solid(lambda P:ell(P,(0,0,.112),(.012,.012,.01)),(-.03,-.03,.09),(.03,.03,.14),mat('#e6b84f',.7),e,.004)
-def finish(out,W,S,az,el=25,tz=.62,dist=16.6,lens=87,tx=0):
+def stage(W,S,az,el=25,tz=.62,dist=16.6,lens=87,tx=0):
     bpy.ops.mesh.primitive_plane_add(size=40,location=(0,0,-.161)); bpy.context.object.is_shadow_catcher=True
     w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background']; bg.inputs[0].default_value=(1,.97,.95,1); bg.inputs[1].default_value=.58
     for loc,tgt,size,pw,c in(((-4.5,-4.5,6.5),(0,0,.5),2.4,470,(1,.95,.89)),((6,-5,3.5),(0,0,.8),5,130,(.9,.95,1))):
@@ -175,5 +183,6 @@ def finish(out,W,S,az,el=25,tz=.62,dist=16.6,lens=87,tx=0):
     sc.render.engine='CYCLES'; cy=sc.cycles; cy.samples=S; cy.use_denoising=True; cy.max_bounces=6; cy.transparent_max_bounces=16; cy.adaptive_threshold=.02
     sc.render.film_transparent=True; sc.view_settings.view_transform='Standard'
     sc.render.resolution_x=W; sc.render.resolution_y=round(W*.6); sc.render.image_settings.color_mode='RGBA'
-    sc.render.filepath=out; bpy.ops.render.render(write_still=True)
+def finish(out,W,S,*a,**k):
+    stage(W,S,*a,**k); sc.render.filepath=out; bpy.ops.render.render(write_still=True)
     if len(sys.argv)>4: bpy.ops.wm.save_as_mainfile(filepath=sys.argv[4])
