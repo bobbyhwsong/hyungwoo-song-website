@@ -18,37 +18,36 @@ head = empty(PIV); inner = empty(-PIV, 0, head)
 def skull(P):
     g = su(.22, ell(P, (0, 0, .12), (.86, .79, .92)), ell(P, (.14, 0, -.42), (.68, .66, .53)))
     for s in (-1, 1):
-        g = su(.16, g, ell(P, (.52, s * .36, -.27), (.25, .27, .24)))          # cheeks lifted by the smile
+        g = su(.16, g, ell(P, (.52, s * .36, -.29), (.23, .27, .23)))          # cheeks lifted by the smile
     g = su(.07, g, cone(P, (.80, 0, .16), (.90, 0, -.10), .05, .10), ell(P, (.90, 0, -.13), (.115, .115, .095)))
     for s in (-1, 1):
         g = su(.05, g, ell(P, (.84, s * .10, -.155), (.08, .07, .065)))
     return g
-Z0, W = -.43, .33
-up = lambda y: Z0 + .11 * (y / W) ** 2
-lo_ = lambda y: Z0 - .175 + .285 * (y / W) ** 2
-def mouth(P, e=0):
-    y, z = P[..., 1], P[..., 2]
-    return smax(.02, (z - up(y)) * .8, (lo_(y) - z) * .72, .45 - P[..., 0]) - e
+# closed mouth: a thin line whose corners rise a little
+Z0, W = -.455, .215
+smile = lambda y: Z0 + .062 * np.clip(np.abs(y) / W, 0, 1.2) ** 2.2
+def line(Q, r):
+    y, z = Q[..., 0], Q[..., 1]; over = np.clip(np.abs(y) - W, 0, None)
+    return np.sqrt((z - smile(y)) ** 2 * .8 + over ** 2) - r * (1 - .45 * np.clip(np.abs(y) / W, 0, 1))
 def face(P):
-    g = ss(skull(P), mouth(P), .035)
+    g = su(.06, skull(P), ell(P, (.795, 0, Z0 - .075), (.075, .13, .045)))              # lower lip
+    g = ss(g, smax(.02, line(P[..., 1:], .022), -(skull(P) + .035), .3 - P[..., 0]), .03)
+    for s in (-1, 1): g = ss(g, ell(P, (.80, s * (W + .03), Z0 + .072), (.03, .012, .024)), .05)   # dimples
     for s in (-1, 1):
         ear = ss(ell(P, (-.02, s * .84, -.02), (.15, .085, .23)), ell(P, (.07, s * .90, .0), (.08, .06, .14)), .03)
         g = su(.05, g, ear)
     return g
 solid(face, (-1.05, -1.05, -1.15), (1.2, 1.05, 1.2), SKIN, inner, .016)
-solid(lambda P: np.maximum(skull(P) + .15, mouth(P, .05)), (.3, -.5, -.85), (1.1, .5, -.1), mat('#6d2226', .6), inner, .012)
-teeth = lambda P: smax(.025, skull(P) + .055, mouth(P, .03), (Z0 - .115 + .20 * (P[..., 1] / W) ** 2) - P[..., 2])
-solid(teeth, (.3, -.5, -.75), (1.1, .5, -.1), mat('#fffaf2', .3), inner, .009)
-
 def on_face(shape, t, m, lo, hi, h=.009, parent=None, k=.03):
     """a raised patch that follows the face, cut by a 2-D (y, z) outline"""
     solid(lambda P: smax(k, skull(P) - t, shape(P[..., 1:]), .3 - P[..., 0]), lo, hi, m, parent or inner, h)
 def cap(Q, a, b, ra, rb):
     a, b = arr(*a), arr(*b); d = b - a; t = np.clip(((Q - a) @ d) / (d @ d), 0, 1)
     return np.linalg.norm(Q - a - t[..., None] * d, axis=-1) - (ra + (rb - ra) * t)
+on_face(lambda Q: line(Q, .017), -.006, mat('#8f4a40', .7), (.3, -.35, -.6), (1.1, .35, -.25), .006, None, .008)
 eyes = empty((0, 0, 0), 0, inner); lids = empty((0, 0, 0), 0, inner)
 for s in (-1, 1):
-    brow = lambda Q: su(.03, cap(Q, (s * .165, .355), (s * .40, .375), .048, .054), cap(Q, (s * .40, .375), (s * .575, .295), .054, .028))
+    brow = lambda Q: su(.03, cap(Q, (s * .165, .355), (s * .40, .375), .048, .054), cap(Q, (s * .40, .375), (s * .575, .325), .054, .03))
     on_face(brow, .035, HAIR, (.2, s * .37 - .32, .2), (1.1, s * .37 + .32, .5))
     c = arr(s * .325, .115)
     on_face(lambda Q: ell(Q, c, (.086, .074)), .022, mat('#1b1413', .55), (.3, c[0] - .16, -.05), (1.1, c[0] + .16, .28), .007, eyes)
