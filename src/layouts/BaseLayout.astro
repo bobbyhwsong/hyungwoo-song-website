@@ -3,6 +3,10 @@ import { profile, ui, type Lang } from '../data/profile';
 const { title, description = '', lang = 'en', page } = Astro.props as { title: string; description?: string; lang?: Lang; page?: string };
 const t = ui[lang];
 const prefix = t.langPrefix;
+// Every page exists in both languages: /x/ and /ko/x/. The pair is announced to search engines.
+const path = Astro.url.pathname.replace(/^\/ko(?=\/)/, '').replace(/\/?$/, '/');
+const enUrl = new URL(path, Astro.site).href;
+const koUrl = new URL(`/ko${path}`, Astro.site).href;
 const link = (path: string) => `${prefix}${path}` || '/';
 ---
 <!doctype html>
@@ -10,8 +14,13 @@ const link = (path: string) => `${prefix}${path}` || '/';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content={description} />
+    {description && <meta name="description" content={description} />}
     <title>{title}</title>
+    <link rel="canonical" href={lang === 'ko' ? koUrl : enUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="ko" href={koUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <slot name="head" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

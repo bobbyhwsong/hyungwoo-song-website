@@ -5,14 +5,17 @@ import ClayFriends from '../components/ClayFriends.astro';
 import ClayPaths from '../components/ClayPaths.astro';
 import PublicationList from '../components/PublicationList.astro';
 import { publications } from '../data/publications';
+import PersonData from '../components/PersonData.astro';
 import { profile } from '../data/profile';
 ---
-<BaseLayout title="Hyungwoo Song — HCI Researcher" lang="en" page="home" description="Hyungwoo Song builds AI that turns what others have seen and lived into something one person can use. Ph.D. student in HCI at Seoul National University.">
+<BaseLayout title="Hyungwoo Song — HCI Researcher" lang="en" page="home" description="Hyungwoo Song is a Ph.D. student in HCI at Seoul National University, studying how to make AI help with what people actually need, in healthcare, shopping, education, and accessibility.">
+  <PersonData slot="head" />
   <section class="hm-hero">
     <div class="hm-wrap hm-hero-grid">
       <div class="hm-hero-text">
         <h1>Hyungwoo Song</h1>
         <p class="hm-lede">Ph.D. student in HCI at <a href="https://www.snu.ac.kr/" target="_blank" rel="noreferrer">Seoul National University</a>.</p>
+        <p class="hm-next">Looking for postdoc and other research positions from fall 2027.</p>
         <div class="hm-actions">
           <a class="hm-button" href={`mailto:${profile.email}`}>Email</a>
           <a class="hm-link" href={profile.cv}>CV</a>
@@ -28,7 +31,7 @@ import { profile } from '../data/profile';
       <h2>About</h2>
       <div class="hm-prose">
         <p>I'm a Ph.D. student in the <a href="https://convergence.snu.ac.kr/intl_inf_intro/" target="_blank" rel="noopener">Department of Intelligence and Information</a> at <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff" src="/assets/logos/snu.svg" alt="" />Seoul National University</a>, where I work with <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener">Bongwon Suh</a> in the <a href="https://hcc.snu.ac.kr/" target="_blank" rel="noopener"><img class="aff aff-box" src="/assets/logos/hcc.png" alt="" />Human-Centered Computing Lab</a> on Human-AI Interaction.</p>
-        <p>I study <b>how AI can help with what people actually need</b>. I start by finding out what people need in a particular situation, design what the AI should do and say for them, and then test it with those people. So far I've done this in healthcare, shopping, education, and accessibility.</p>
+        <p>I study <b>how to make AI help with what people actually need</b>. I start by finding out what people need in a particular situation, design what the AI should do and say for them, and then test it with those people. So far I've done this in healthcare, shopping, education, and accessibility.</p>
         <div class="hm-thesis">
           <h3>Dissertation</h3>
           <p class="hm-thesis-title">Facilitating Decision Making through AI-Generated Personalized Vicarious Experience</p>

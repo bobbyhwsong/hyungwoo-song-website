@@ -1,6 +1,7 @@
 ---
 import type { Publication } from '../data/publications';
 import { tags } from '../data/tags';
+import { bibtex } from '../data/bibtex';
 const { publications, selected = false, limit, lang = 'en' } = Astro.props as {
   publications: Publication[];
   selected?: boolean;
@@ -58,7 +59,13 @@ const when = (d: string) => {
         </h3>
         {!selected && <p class="pub-authors" set:html={p.a.replaceAll('Hyungwoo Song', '<strong>Hyungwoo Song</strong>')} />}
         <p class="pub-note">{lang === 'ko' && p.nKo ? p.nKo : p.n}</p>
-        {p.page && <p class="pub-links"><a class="hm-link" href={target(p)}>{lang === 'ko' ? '직접 해 보기' : 'Try it yourself'}</a>{p.url && <a class="hm-link" href={p.url} target="_blank" rel="noreferrer">{lang === 'ko' ? '논문 보기' : 'Read the paper'}</a>}</p>}
+        {(p.page || !selected) && (
+          <p class="pub-links">
+            {p.page && <a class="hm-link" href={target(p)}>{lang === 'ko' ? '직접 해 보기' : 'Try it yourself'}</a>}
+            {p.page && p.url && <a class="hm-link" href={p.url} target="_blank" rel="noreferrer">{lang === 'ko' ? '논문 보기' : 'Read the paper'}</a>}
+            {!selected && <button class="hm-link pub-cite" type="button" data-bibtex={bibtex(p)} data-done={lang === 'ko' ? '복사했습니다' : 'Copied'} data-failed={lang === 'ko' ? '복사하지 못했습니다' : 'Copy failed'} aria-label={lang === 'ko' ? `BibTeX 복사: ${p.t}` : `Copy BibTeX: ${p.t}`}>{lang === 'ko' ? 'BibTeX 복사' : 'Copy BibTeX'}</button>}
+          </p>
+        )}
         {!selected && (
           <ul class="pub-tags" aria-label={lang === 'ko' ? '태그' : 'Tags'}>
             {p.tags.map((tag) => <li><button type="button" data-pub-tag={tag} aria-pressed="false">{tags[tag][lang]}</button></li>)}
@@ -68,3 +75,39 @@ const when = (d: string) => {
     </article>
   ))}
 </div>
+{!selected && <p class="sr-only" role="status" data-cite-status></p>}
+<script>
+  const status = document.querySelector<HTMLElement>('[data-cite-status]');
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older browsers and in-app browsers without clipboard permission
+      const box = document.createElement('textarea');
+      box.value = text;
+      box.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(box);
+      box.select();
+      const ok = document.execCommand('copy');
+      box.remove();
+      return ok;
+    }
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-bibtex]').forEach((button) => {
+    const label = button.textContent;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const ok = await copy(button.dataset.bibtex!);
+      button.focus();
+      const message = (ok ? button.dataset.done : button.dataset.failed)!;
+      button.textContent = message;
+      if (status) status.textContent = message;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = label;
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>

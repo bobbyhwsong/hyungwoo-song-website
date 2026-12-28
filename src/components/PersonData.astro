@@ -1,0 +1,17 @@
+---
+// Tells search engines who this site is about, with both spellings of the name.
+import { profile } from '../data/profile';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Hyungwoo Song',
+  alternateName: '송형우',
+  url: new URL('/', Astro.site).href,
+  image: new URL(profile.portrait, Astro.site).href,
+  jobTitle: 'Ph.D. student',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Seoul National University', url: 'https://en.snu.ac.kr/' },
+  knowsAbout: ['Human-AI Interaction', 'AI-Supported Decision-Making', 'AI in Education', 'Accessibility'],
+  sameAs: [profile.scholar, profile.orcid, profile.linkedin, profile.github],
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />

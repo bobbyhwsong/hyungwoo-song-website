@@ -4,10 +4,10 @@ import PublicationFilter from '../components/PublicationFilter.astro';
 import PublicationList from '../components/PublicationList.astro';
 import { publications } from '../data/publications';
 ---
-<BaseLayout title="Publications — Hyungwoo Song" lang="en">
+<BaseLayout title="Publications — Hyungwoo Song" lang="en" description="Papers by Hyungwoo Song on human-AI interaction, decision-making, education, and accessibility, published at CHI, SIGIR, ASSETS, IUI, and other venues.">
   <section class="pg-head pub-head"><div class="hm-wrap">
     <h1>Publications</h1>
-    <p class="hm-lede">Pick a tag to see related papers. You can combine tags. * marks equal contribution.</p>
+    <p class="hm-lede">Pick a tag to see related papers. Pick more than one to narrow the list. * marks equal contribution.</p>
     <PublicationFilter />
   </div></section>
   <section class="pg-section"><div class="hm-wrap"><PublicationList publications={publications} /></div></section>
