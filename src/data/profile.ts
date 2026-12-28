@@ -7,7 +7,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/hyungwoosong',
   github: 'https://github.com/bobbyhwsong',
   // /assets is cached for a year: change ?v= whenever the PDF changes
-  cv: '/assets/Hyungwoo_Song_CV.pdf?v=20261228',
+  cv: '/assets/Hyungwoo_Song_CV.pdf?v=20261228b',
   portrait: '/assets/hyungwoo-song-portrait-face.jpg'
 };
 
