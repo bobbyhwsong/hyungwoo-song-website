@@ -14,6 +14,7 @@ const items = limit ? chosen.slice(0, limit) : selected ? chosen.slice(0, 5) : c
 // 'Hyungwoo Song*' = 공동 1저자(이름 순서와 무관), 맨 앞이고 *가 없으면 단독 1저자
 const isCoFirst = (authors: string) => authors.includes('Hyungwoo Song*');
 const isFirstAuthor = (authors: string) => isCoFirst(authors) || authors.trim().startsWith('Hyungwoo Song');
+const drawnLabel = lang === 'ko' ? '설명용 그림' : 'Illustration';
 const external = (url: string) => url.startsWith('http');
 // 이야기 페이지(page)가 있으면 제목은 그쪽으로, 논문(DOI)은 아래 링크로
 const target = (p: Publication) => p.page ? `${p.page}?lang=${lang}` : p.url;
@@ -40,6 +41,7 @@ const when = (d: string) => {
       {p.image && target(p) ? (
         <a class="pub-thumb" href={target(p)} target={external(target(p)) ? '_blank' : undefined} rel={external(target(p)) ? 'noreferrer' : undefined} tabindex="-1" aria-hidden="true">
           <img src={p.image} alt="" decoding="async" />
+          {p.drawn && <small>{drawnLabel}</small>}
         </a>
       ) : p.image ? (
         <div class="pub-thumb" aria-hidden="true"><img src={p.image} alt="" decoding="async" /></div>

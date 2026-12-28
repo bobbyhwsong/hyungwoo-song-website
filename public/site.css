@@ -147,6 +147,7 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .site .pub-list article.pub:hover { transform: none; box-shadow: none; }
 .site .pub-list .pub-thumb { display: block; margin: 0; padding: 0.2rem 0 0; border: 0; border-radius: 0; background: none; overflow: hidden; }
 .site .pub-list .pub-thumb img { display: block; width: 100%; height: auto; max-height: 150px; min-height: 0; object-fit: contain; object-position: left top; mix-blend-mode: multiply; }
+.site .pub-list .pub-thumb small { display: block; margin-top: 0.35rem; font-size: 0.75rem; line-height: 1.4; color: var(--hm-muted); }
 .site .pub-list .pub-line { display: flex; flex-wrap: wrap; gap: 0 var(--hm-space-2); margin: 0 0 0.25rem; font-size: var(--hm-text-small); line-height: 1.5; color: var(--hm-muted); }
 .site .pub-list .pub-line span { display: inline; padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; line-height: inherit; letter-spacing: 0; font-weight: 500; color: var(--hm-muted); }
 .site .pub-list .pub-line .pub-where { color: var(--hm-muted); }
