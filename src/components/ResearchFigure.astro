@@ -8,7 +8,7 @@ const fields = kind === 'fields';
 type Icon = 'review' | 'agent' | 'visit' | 'photo' | 'game' | 'history' | 'notes' | 'peer' | 'chatbot' | 'page' | 'translate';
 // x: 가운데, y: 아이콘 가운데, t: 첫 줄 글자의 높이
 type Item = { icon: Icon; x: number; y: number; t: number; to: string; en: string[]; ko: string[]; venue: [en: string, ko?: string]; small?: boolean; thesis?: boolean; ring?: number };
-const chatbot = `/publications/hcii-2026-authority-dependent-users/?lang=${lang}`;
+const chatbot = 'https://doi.org/10.1007/978-3-032-30552-7_45';
 
 const items: Item[] = fields ? [
   { icon: 'review', x: 1091, y: 230, t: 343, to: '#self-referential-review', en: ['Reviews rewritten as if', 'the user wrote them'], ko: ['사용자가 쓴 것처럼', '바꾼 리뷰'], venue: ['SIGIR ’24'], thesis: true },
@@ -41,6 +41,7 @@ const rings = [
   { r: 901, y: 530, name: ko ? '상대의 말' : 'A partner’s words', text: ko ? '사용자 앞에 있는 상대가 하는 말' : 'What someone talking with the user says or writes' },
   { r: 1242, y: 189, name: ko ? '제3자의 말' : 'A third party’s words', text: ko ? '사용자와 대화하지 않는 누군가가 쓴 설명' : 'Descriptions by someone who is not talking with the user' },
 ];
+const away = (to: string) => (to.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {});
 const label = (i: Item) => `${i[lang].join(' ')}, ${(ko && i.venue[1]) || i.venue[0]}`;
 const summary = fields
   ? (ko ? '연구를 의사결정 지원, 대화형 AI, 정보 접근성 세 분야로 나눈 그림. 겹치는 곳에 있는 연구는 두세 분야에 함께 속합니다.' : 'Three overlapping fields: decision support, conversational AI, and information access. Studies in an overlap belong to more than one field.')
@@ -82,7 +83,7 @@ const icons: Record<Icon, string> = {
       </>
     )}
     {items.map((i) => (
-      <a href={i.to} class:list={['item', { small: i.small }]} aria-label={label(i)}>
+      <a href={i.to} {...away(i.to)} class:list={['item', { small: i.small }]} aria-label={label(i)}>
         <rect class="hit" x={i.x - 165} y={i.y - 75} width="330" height={i.t - i.y + 75 + i[lang].length * 37 + 12} rx="20" />
         {i.thesis && <g class="thesis"><rect x={i.x - (ko ? 69 : 82)} y={i.icon === 'review' ? 93 : i.y - 118} width={ko ? 138 : 164} height="42" rx="21" /><text x={i.x} y={(i.icon === 'review' ? 93 : i.y - 118) + 30}>{ko ? '박사논문' : 'Dissertation'}</text></g>}
         <g class="icon" transform={`translate(${i.x} ${i.y})${fields ? '' : ' scale(.84)'}`}><Fragment set:html={icons[i.icon]} /></g>
@@ -98,7 +99,7 @@ const icons: Record<Icon, string> = {
       <g class="edge"><circle cx="1091" cy="572" r="543" /><circle cx="796" cy="1103" r="543" /><circle cx="1387" cy="1103" r="543" /></g>
       {areas.map((a) => <a href={`#${a.id}`} class="area" style="text-anchor:middle"><text class="name" x={a.mx} y={a.my}>{a.name}</text></a>)}
       {items.map((i) => (
-        <a href={i.to} class:list={['item', { small: i.small }]} aria-label={label(i)}>
+        <a href={i.to} {...away(i.to)} class:list={['item', { small: i.small }]} aria-label={label(i)}>
           <rect class="hit" x={i.x - 130} y={i.y - 60} width="260" height="220" rx="30" />
           <g class="icon" transform={`translate(${i.x} ${i.y + 45}) scale(1.15)`}><Fragment set:html={icons[i.icon]} /></g>
         </a>

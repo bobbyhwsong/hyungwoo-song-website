@@ -1,12 +1,11 @@
 """렌더한 낱장에서 움직인 부분만 남겨 친구마다 그림판 한 장으로 묶음.
-usage: python pack.py frames_dir site_root scene   (scene: friends | paths)"""
+usage: python pack.py frames_dir site_root scene   (scene: friends | paths | talk)"""
 import glob, json, math, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
 src, root, scene = sys.argv[1:4]
-picture = dict(friends='accessibility', paths='decisions')[scene]
+picture = dict(friends='accessibility', paths='decisions', talk='conversation')[scene]
 load = lambda f: Image.open(f).convert('RGBA')
-published = load(f'{root}/public/assets/research/{picture}-scene.webp')
 base = load(f'{src}/base.png'); W, H = base.size
 
 def soften(im):
@@ -19,6 +18,9 @@ def soften(im):
     a[..., :3] = np.where(shadow[..., None] & (a[..., 3:] < 200), a[..., :3] * .5 + np.array([92, 70, 64]) * .5, a[..., :3])
     return a
 
+still = f'{root}/public/assets/research/{picture}-scene.webp'
+if not os.path.exists(still): Image.fromarray(soften(base).clip(0, 255).round().astype('uint8')).save(still, quality=86, alpha_quality=90, method=6)
+published = load(still)
 boxes = json.load(open(f'{src}/boxes.json')); pre = lambda a: np.concatenate([a[..., :3] * a[..., 3:] / 255, a[..., 3:]], -1)
 B, P = pre(soften(base)), pre(np.asarray(published).astype(np.float32)); out = {}
 os.makedirs(f'{root}/public/assets/{scene}', exist_ok=True)

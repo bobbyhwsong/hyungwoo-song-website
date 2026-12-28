@@ -19,6 +19,11 @@ const ACTS: Record<string, Record<string, Act>> = {
     rabbit: { order: [...span(1, 9), 0, 0, ...span(1, 9)], fps: 18, still: 4 },
     bird: { order: [...span(1, 8), ...span(1, 8)], fps: 16, still: 3 },
   },
+  talk: {
+    history: { order: [...span(1, 16)], fps: 9, still: 9 },
+    game: { order: [...span(1, 16)], fps: 10, still: 8 },
+    shop: { order: [...span(1, 16)], fps: 9, still: 9 },
+  },
   paths: {
     left: { order: span(1, 28), fps: 10, still: 20 },
     right: { order: span(1, 28), fps: 10, still: 20 },

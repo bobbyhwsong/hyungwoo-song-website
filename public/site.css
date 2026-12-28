@@ -405,7 +405,6 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
 
 /* Links under a paper that has its own story page */
 .pub-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0.4rem 0 0; font-size: var(--hm-text-small); }
-.study-gap { display: inline-block; width: 1.1rem; }
 
 /* Copy BibTeX: a button that looks like the links beside it */
 .site .pub-cite { padding: 0; border: 0; background: none; font: inherit; font-weight: 650; cursor: pointer; }
@@ -476,3 +475,5 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
   .rfig-stack a { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--hm-space-2); align-items: center; padding: 0.45rem 0; color: var(--hm-ink); font-weight: 650; line-height: 1.4; text-decoration: none; }
   .rfig-stack small { display: block; font-size: 0.82rem; font-weight: 400; color: var(--hm-muted); }
 }
+.hm-line-wide:has(.scene) { align-items: center; }
+.hm-line-wide .scene-say { min-height: 3.4em; margin-bottom: 0; }

@@ -7,7 +7,6 @@ const paper = lang === 'ko' ? '논문 보기' : 'Read the paper';
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // 학회 연월은 publications.ts에서 같은 논문(url)으로 찾아 씀
 const dateOf = (url?: string) => publications.find((p) => url && p.url === url)?.d;
-const pageOf = (url?: string) => publications.find((p) => url && p.url === url)?.page;
 const venueName = (v: string) => v.replace(/\s*(’\d{2}|\d{4})/, '').trim();
 const when = (d: string) => {
   const [y, m] = d.split('-').map(Number);
@@ -25,7 +24,7 @@ const when = (d: string) => {
       <div class="study-text">
         <h3>{s.title[lang]}</h3>
         <p>{s.desc[lang]}</p>
-        <p class="study-venue">{s.label[lang]}, {dateOf(s.url) ? <><b>{venueName(s.venue)}</b> <time datetime={dateOf(s.url)}>{when(dateOf(s.url)!)}</time></> : s.venue}{s.url && <><br />{pageOf(s.url) && <><a class="hm-link" href={`${pageOf(s.url)}?lang=${lang}`}>{lang === 'ko' ? '직접 해 보기' : 'Try it yourself'}</a><span class="study-gap"></span></>}<a class="hm-link" href={s.url} target="_blank" rel="noreferrer">{paper}</a></>}</p>
+        <p class="study-venue">{s.label[lang]}, {dateOf(s.url) ? <><b>{venueName(s.venue)}</b> <time datetime={dateOf(s.url)}>{when(dateOf(s.url)!)}</time></> : s.venue}{s.url && <><br /><a class="hm-link" href={s.url} target="_blank" rel="noreferrer">{paper}</a></>}</p>
       </div>
     </li>
   ))}

@@ -1,0 +1,31 @@
+---
+import sheets from '../data/clay-talk.json';
+
+interface Props { lang?: 'en' | 'ko' }
+const { lang = 'en' } = Astro.props;
+const ko = lang === 'ko';
+
+// at: 눌리는 자리(왼쪽, 위, 너비, 높이 %). 대사는 이 그림을 위해 지은 예시.
+const pairs = [
+  { id: 'history', at: [8, 20, 28, 66], ko: ['역사 속 인물이 된 AI에게 묻기', '학생: “그때 왜 그런 결정을 하셨어요?” AI: “그날 이야기부터 들려주마.”'], en: ['Ask the AI playing a historical figure', 'Student: “Why did you decide that?” AI: “Let me start with what happened that day.”'] },
+  { id: 'game', at: [37, 14, 25, 46], ko: ['AI와 함께 응원하기', '팬: “넘어갔다!” AI: “봤어? 나 방금 소름 돋았어!”'], en: ['Cheer with the AI', 'Fan: “It’s gone!” AI: “Did you see that? I got chills!”'] },
+  { id: 'shop', at: [63, 26, 28, 52], ko: ['나를 닮은 쇼핑 AI와 이야기하기', '나: “이거 살까?” 나를 닮은 AI: “나라면 집에 있는 것부터 떠올려 볼래.”'], en: ['Talk with the shopping AI that takes after the user', 'User: “Should I get this?” AI: “If I were you, I’d think of what’s already at home.”'] },
+];
+const alt = ko
+  ? '세 사람이 저마다 AI 로봇과 이야기하는 3D 그림. 왼쪽에서는 책을 든 학생이 신사 모자를 쓴 로봇에게 묻고, 가운데에서는 야구팬과 야구 모자를 쓴 로봇이 화면 앞에서 두 팔을 들어 응원하고, 오른쪽에서는 카트를 미는 사람이 자기와 머리 모양과 옷 색이 같은 로봇과 이야기합니다.'
+  : '3D illustration of three people, each talking with an AI robot. On the left a student holding a book asks a robot in a top hat. In the middle a baseball fan and a robot in a baseball cap cheer in front of a screen. On the right a shopper with a cart talks with a robot that has the same hair and clothes color.';
+---
+<div class="scene" data-scene="talk" data-sheets={JSON.stringify(sheets)}>
+  <div class="scene-stage hm-scene">
+    <img src="/assets/research/conversation-scene.webp" alt={alt} width="1400" height="840" loading="lazy" decoding="async" />
+    <canvas width="1400" height="840" aria-hidden="true"></canvas>
+    {pairs.map((p) => (
+      <button type="button" data-act={p.id} data-say={p[lang][1]} aria-label={p[lang][0]} style={`left:${p.at[0]}%;top:${p.at[1]}%;width:${p.at[2]}%;height:${p.at[3]}%`}></button>
+    ))}
+  </div>
+  <p class="scene-say" role="status">{ko ? '이야기하는 사람과 AI를 눌러 보세요.' : 'Press a person and their AI to hear them talk.'}</p>
+</div>
+
+<script>
+  import '../scripts/clay-scene';
+</script>

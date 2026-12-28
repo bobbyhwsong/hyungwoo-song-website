@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ClayPortrait from '../components/ClayPortrait.astro';
 import ClayFriends from '../components/ClayFriends.astro';
+import ClayTalk from '../components/ClayTalk.astro';
 import ClayPaths from '../components/ClayPaths.astro';
 import PublicationList from '../components/PublicationList.astro';
 import { publications } from '../data/publications';
@@ -73,8 +74,12 @@ import { profile } from '../data/profile';
         </div>
       </div>
       <div class="hm-line hm-line-split hm-line-wide">
-        <h3><a href="/research/#conversation">Conversational AI</a></h3>
-        <div><p>I build AI that talks with people as they shop, watch baseball, and learn history. I study how the way it talks, and whose role it takes, changes what people think and feel.</p><p class="hm-venues">CHI ’25, SIGIR ’26, AIED 2026</p></div>
+        <ClayTalk lang="en" />
+        <div>
+          <h3><a href="/research/#conversation">Conversational AI</a></h3>
+          <p>I build AI that talks with people as they shop, watch baseball, and learn history. I study how the way it talks, and whose role it takes, changes what people think and feel.</p>
+          <p class="hm-venues">CHI ’25, SIGIR ’26, AIED 2026</p>
+        </div>
       </div>
     </div>
   </section>
