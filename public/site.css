@@ -122,6 +122,7 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 }
 .hm-scene { display: block; width: 105%; max-width: none; height: auto; margin: -1rem -2.5% var(--hm-space-1); }
 .hm-line:has(.hm-scene) { border-top: 0; padding-top: 0; }
+.hm-lines-more { margin-top: var(--hm-space-5); }
 /* The scenes move when pressed, so only the text below them is the link */
 .hm-line-split { position: relative; }
 .hm-line-split h3 a { color: inherit; text-decoration: none; }
