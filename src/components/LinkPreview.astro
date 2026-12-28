@@ -1,15 +1,15 @@
 ---
-import { card, previews, site } from '../data/previews';
+import { card, previews } from '../data/previews';
 import type { Lang } from '../data/profile';
 const { title, description = '', lang = 'en' } = Astro.props as { title: string; description?: string; lang?: Lang };
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const p = previews[path] ?? { title, description };
-const image = site + card[lang].src;
+const image = new URL(card[lang].src, Astro.site).href;
 ---
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Hyungwoo Song" />
 <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
-<meta property="og:url" content={site + path} />
+<meta property="og:url" content={new URL(path, Astro.site).href} />
 <meta property="og:title" content={p.title} />
 {p.description && <meta property="og:description" content={p.description} />}
 <meta property="og:image" content={image} />

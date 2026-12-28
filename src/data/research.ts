@@ -30,7 +30,7 @@ export const interests: Interest[] = [
     id: 'learning', tag: 'education',
     title: { en: 'Learning with AI', ko: 'AI와 함께 배우기' },
     text: {
-      en: 'AI can give students the answer right away. I’m interested in how students can still do the thinking, and in how teachers run lessons that use AI.',
+      en: 'AI gives students the answer right away. I’m interested in how students still do the thinking themselves, and in how teachers run lessons that use AI.',
       ko: 'AI는 학생에게 답을 바로 줄 수 있습니다. 그래도 학생이 직접 생각하며 배우게 하는 방법과, 교사가 AI를 쓰는 수업을 이끄는 방식에 관심이 있습니다.'
     }
   },
@@ -98,7 +98,7 @@ export const studies: Study[] = [
     id: 'debsim', line: 'learning', venue: 'ITS 2026', url: 'https://doi.org/10.1007/978-3-032-31660-8_1',
     label: { en: 'Debate', ko: '토론' },
     title: { en: 'DEBSIM', ko: 'DEBSIM' },
-    desc: { en: 'An LLM debate tutor with deliberate hard steps, so students can use what they learn in new situations.', ko: 'LLM 토론 튜터에 일부러 어려운 단계를 넣어, 배운 것을 다른 상황에서도 쓰게 했습니다.' },
+    desc: { en: 'An LLM debate tutor with deliberate hard steps, so students use what they learn in new situations.', ko: 'LLM 토론 튜터에 일부러 어려운 단계를 넣어, 배운 것을 다른 상황에서도 쓰게 했습니다.' },
     media: { type: 'image', src: '/assets/research/debsim.jpg', fit: 'contain', alt: { en: 'A student overwhelmed by sources without DEBSIM; with DEBSIM, the student forms an argument, adds evidence and simulates counterarguments, then debates in person.', ko: 'DEBSIM 없이 자료에 파묻힌 학생, DEBSIM으로 주장을 세우고 근거를 보강하고 반론을 연습하는 학생, 실제 토론에 나선 학생을 그린 그림.' } }
   },
   {
@@ -126,7 +126,7 @@ export const studies: Study[] = [
     id: 'pragmatic-markers', line: 'conversation', venue: 'CHI EA ’25', url: 'https://doi.org/10.1145/3706599.3719797',
     label: { en: 'Voice', ko: '음성' },
     title: { en: '“I feel you, but...”', ko: '“I feel you, but...”' },
-    desc: { en: 'We tested how far a voice agent can go with fillers like “oh, I see” before it sounds unnatural.', ko: '음성 에이전트가 “아, 그렇군요” 같은 말을 붙일 때 어디까지 자연스럽게 들리는지 실험했습니다.' },
+    desc: { en: 'We tested how far a voice agent goes with fillers like “oh, I see” before it sounds unnatural.', ko: '음성 에이전트가 “아, 그렇군요” 같은 말을 붙일 때 어디까지 자연스럽게 들리는지 실험했습니다.' },
     media: { type: 'image', src: '/assets/research/pragmatic-markers.jpg', fit: 'contain', alt: { en: 'A participant talking to a voice agent on a laptop, sample replies that begin with “Ah” and “Well”, and a diagram of the system.', ko: '노트북의 음성 에이전트와 대화하는 참가자, “Ah”와 “Well”로 시작하는 응답 예시, 시스템 구조도.' } }
   }
 ];

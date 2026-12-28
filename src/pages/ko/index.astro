@@ -5,14 +5,17 @@ import ClayFriends from '../../components/ClayFriends.astro';
 import ClayPaths from '../../components/ClayPaths.astro';
 import PublicationList from '../../components/PublicationList.astro';
 import { publications } from '../../data/publications';
+import PersonData from '../../components/PersonData.astro';
 import { profile } from '../../data/profile';
 ---
-<BaseLayout title="Hyungwoo Song — HCI 연구자" lang="ko" page="home" description="서울대학교 지능정보융합학과 박사과정 송형우의 홈페이지입니다.">
+<BaseLayout title="송형우 (Hyungwoo Song) — HCI 연구자" lang="ko" page="home" description="서울대학교 지능정보융합학과 HCI 박사과정 송형우의 홈페이지입니다. 의료, 쇼핑, 교육, 접근성에서 사람의 필요를 AI로 돕는 방법을 연구합니다.">
+  <PersonData slot="head" />
   <section class="hm-hero">
     <div class="hm-wrap hm-hero-grid">
       <div class="hm-hero-text">
         <h1>송형우</h1>
         <p class="hm-lede"><a href="https://www.snu.ac.kr/" target="_blank" rel="noreferrer">서울대학교</a> 지능정보융합학과 HCI 박사과정생</p>
+        <p class="hm-next">2027년 가을부터 일할 교수직과 포닥 자리를 찾고 있습니다.</p>
         <div class="hm-actions">
           <a class="hm-button" href={`mailto:${profile.email}`}>Email</a>
           <a class="hm-link" href={profile.cv}>CV</a>

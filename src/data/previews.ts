@@ -1,8 +1,6 @@
 import type { Lang } from './profile';
 
 // 메일이나 카톡으로 링크를 보낼 때 뜨는 제목과 설명. 여기 없는 페이지는 그 페이지의 title과 description을 쓴다.
-export const site = 'https://www.hyungwoosong.com';
-
 // /assets is cached for a year: use a new file name whenever a picture changes
 export const card: Record<Lang, { src: string; alt: string }> = {
   en: {

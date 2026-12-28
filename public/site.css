@@ -400,3 +400,10 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
 /* Links under a paper that has its own story page */
 .pub-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0.4rem 0 0; font-size: var(--hm-text-small); }
 .study-gap { display: inline-block; width: 1.1rem; }
+
+/* Copy BibTeX: a button that looks like the links beside it */
+.site .pub-cite { padding: 0; border: 0; background: none; font: inherit; font-weight: 650; cursor: pointer; }
+
+/* What I'm looking for after the Ph.D., under the first line on the home page */
+.hm-next { margin: var(--hm-space-2) 0 0; line-height: 1.5; color: var(--hm-ink-soft); max-width: 48ch; }
+.site .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
