@@ -122,7 +122,8 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 }
 .hm-scene { display: block; width: 105%; max-width: none; height: auto; margin: -1rem -2.5% var(--hm-space-1); }
 .hm-line:has(.hm-scene) { border-top: 0; padding-top: 0; }
-.hm-lines-more { margin-top: var(--hm-space-5); }
+.hm-line-wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--hm-space-5); margin-top: var(--hm-space-5); }
+@media (max-width: 860px) { .hm-line-wide { grid-template-columns: minmax(0, 1fr); margin-top: var(--hm-space-4); } }
 /* The scenes move when pressed, so only the text below them is the link */
 .hm-line-split { position: relative; }
 .hm-line-split h3 a { color: inherit; text-decoration: none; }
@@ -269,6 +270,8 @@ body.site { background: var(--hm-paper); color: var(--hm-ink); font-family: var(
 .line-head:has(.rplay) h2 { grid-area: title; }
 .line-head:has(.rplay) .pg-intro { grid-area: intro; }
 .rplay { grid-area: play; min-width: 0; margin: 0; }
+.line-head:has(.rplay-learning) { grid-template-areas: "title intro" "play more"; }
+.line-head .rplay-learning { grid-area: more; }
 .site .rplay button { font: inherit; color: inherit; cursor: pointer; }
 .rplay-tabs { display: flex; flex-wrap: wrap; gap: 0 var(--hm-space-2); margin-bottom: var(--hm-space-1); }
 .site .rplay-tabs button { min-height: 32px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; font-size: var(--hm-text-small); font-weight: 650; color: var(--hm-muted); }
@@ -353,7 +356,9 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
   .rows .row-end { text-align: left; }
   .paper-figures { grid-template-columns: minmax(0, 1fr); }
   .line-head { grid-template-columns: minmax(0, 1fr); gap: var(--hm-space-2); }
-  .line-head:has(.rplay) { grid-template-areas: "title" "intro" "play"; grid-template-rows: none; row-gap: var(--hm-space-2); }
+  .line-head:has(.rplay-learning) { grid-template-areas: "title" "intro" "play" "more"; }
+  .line-head:has(.rplay):not(:has(.rplay-learning)) { grid-template-areas: "title" "intro" "play"; }
+  .line-head:has(.rplay) { grid-template-rows: none; row-gap: var(--hm-space-2); }
   .rplay { margin-top: var(--hm-space-1); }
   .questions > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--hm-space-3); }
   .study { grid-template-columns: 120px minmax(0, 1fr); gap: var(--hm-space-2); }
@@ -408,3 +413,66 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
 /* What I'm looking for after the Ph.D., under the first line on the home page */
 .hm-next { margin: var(--hm-space-2) 0 0; line-height: 1.5; color: var(--hm-ink-soft); max-width: 48ch; }
 .site .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The owner's two research drawings, redrawn in the site's color and type (ResearchFigure.astro) */
+.rfig { --me: var(--hm-accent); --other: oklch(0.58 0.01 30); }
+.rfig svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--hm-font); }
+.rfig .zone { fill: oklch(0.45 0.01 30 / 0.09); }
+.rfig .zone.main { fill: color-mix(in oklch, var(--hm-accent) 13%, transparent); }
+.rfig .edge { fill: none; stroke: var(--hm-paper); stroke-width: 6; }
+.rfig .ring { stroke: var(--hm-paper); stroke-width: 6; }
+.rfig .ring-2 { fill: oklch(0.965 0.004 30); }
+.rfig .ring-1 { fill: oklch(0.925 0.005 30); }
+.rfig .ring-0 { fill: color-mix(in srgb, var(--hm-accent) 13%, var(--hm-paper)); }
+.rfig .me { fill: var(--me); }
+.rfig .other { fill: var(--other); }
+.rfig .pale { fill: oklch(0.84 0.01 30); }
+.rfig .box { fill: var(--hm-white-ish); stroke: var(--other); stroke-width: 6; stroke-linejoin: round; }
+.rfig .mine .box { stroke: var(--me); }
+.rfig .mine path:not(.box, .me, .pale), .rfig .line, .rfig .arrow { fill: none; stroke: var(--me); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.rfig .line { stroke: var(--other); }
+.rfig .cross { stroke-width: 9; }
+.rfig .arrow { stroke: var(--hm-ink); }
+.rfig .ai rect { fill: var(--hm-ink); }
+.rfig text { text-anchor: middle; fill: var(--hm-ink); }
+.rfig .area text { text-anchor: inherit; }
+.rfig .ai text { fill: var(--hm-paper); font-size: 27px; font-weight: 700; }
+.rfig .ask { fill: var(--me); font-size: 29px; font-weight: 750; }
+.rfig .tag text { stroke: none; fill: var(--other); font-size: 24px; font-weight: 700; }
+.rfig .thesis rect { fill: var(--me); }
+.rfig .thesis text { fill: var(--hm-accent-ink); font-size: 25px; font-weight: 650; }
+.rfig .name { font-size: 54px; font-weight: 750; letter-spacing: -0.02em; }
+.rfig-words .name { font-size: 44px; }
+.rfig .own .name, .rfig .user text { fill: var(--me); }
+.rfig .user text { font-size: 28px; font-weight: 700; }
+.rfig .note { font-size: 29px; fill: var(--hm-muted); }
+.rfig-words .note { font-size: 27px; }
+.rfig .title { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.rfig .venue { font-size: 26px; fill: var(--hm-muted); }
+.rfig .small .title { font-weight: 450; fill: var(--hm-ink-soft); }
+.rfig .small .icon { opacity: 0.72; }
+.rfig .hit { fill: transparent; }
+.rfig svg a { text-decoration: none; }
+.rfig svg a:hover .title, .rfig svg a.area:hover .name { text-decoration: underline; text-decoration-color: var(--hm-accent); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.rfig svg a:focus-visible { outline: none; }
+.rfig svg a:focus-visible .hit { stroke: var(--hm-focus); stroke-width: 6; }
+.rfig svg a.area:focus-visible .name { fill: var(--hm-focus); }
+.rfig .rfig-small, .rfig-stack { display: none; }
+.rfig-section .pg-intro { margin: var(--hm-space-2) 0 var(--hm-space-4); }
+.rfig-lead { padding-bottom: var(--hm-space-5); }
+
+@media (max-width: 860px) {
+  .rfig .rfig-art { display: none; }
+  .rfig .rfig-small { display: block; }
+  .rfig-small .name { font-size: 74px; }
+  .rfig-stack { display: grid; gap: var(--hm-space-1); }
+  .rfig-stack, .rfig-stack ul { list-style: none; margin: 0; padding: 0; }
+  .rfig-stack > li { padding: var(--hm-space-3); border-radius: var(--hm-radius); background: oklch(0.965 0.004 30); }
+  .rfig-stack > li:nth-child(2) { background: oklch(0.925 0.005 30); }
+  .rfig-stack > li.own { background: color-mix(in srgb, var(--hm-accent) 13%, var(--hm-paper)); }
+  .rfig-stack h3 { margin: 0; font-size: var(--hm-text-title); }
+  .rfig-stack .own h3 { color: var(--hm-accent); }
+  .rfig-stack p { margin: 0.2rem 0 var(--hm-space-2); font-size: var(--hm-text-small); color: var(--hm-ink-soft); }
+  .rfig-stack a { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--hm-space-2); align-items: center; padding: 0.45rem 0; color: var(--hm-ink); font-weight: 650; line-height: 1.4; text-decoration: none; }
+  .rfig-stack small { display: block; font-size: 0.82rem; font-weight: 400; color: var(--hm-muted); }
+}

@@ -7,39 +7,31 @@ type T = { en: string; ko: string };
 export type Media = { type: 'image' | 'video'; src: string; poster?: string; alt: T; fit?: 'cover' | 'contain' };
 export type Study = { id: string; line: Interest['id']; label: T; title: T; desc: T; venue: string; url?: string; media?: Media };
 
-// What I'm interested in, in the order shown on the research page. `tag` links to the matching papers.
-export type Interest = { id: 'decisions' | 'accessibility' | 'learning' | 'conversation'; tag: Tag; title: T; text: T };
+// The three fields in the owner's drawing (ResearchFigure.astro), in the order shown on the research page. `tag` links to the matching papers.
+export type Interest = { id: 'decisions' | 'conversation' | 'accessibility'; tag: Tag; title: T; text: T };
 export const interests: Interest[] = [
   {
     id: 'decisions', tag: 'decisions',
-    title: { en: 'Making decisions with AI', ko: 'AI와 함께 결정하기' },
+    title: { en: 'Decision support', ko: '의사결정 지원' },
     text: {
-      en: 'People look at other people’s experiences before they decide, but it is hard to find someone like them. In my dissertation, AI shows people themselves doing it, and I test whether that helps them decide.',
-      ko: '사람들은 결정하기 전에 다른 사람의 경험을 참고하지만, 나와 닮은 사람은 찾기 어렵습니다. 박사논문에서는 AI로 ‘그 일을 하는 내 모습’을 만들어 보여 주고, 이것이 결정에 도움이 되는지 확인합니다.'
-    }
-  },
-  {
-    id: 'accessibility', tag: 'accessibility',
-    title: { en: 'Accessibility', ko: '접근성' },
-    text: {
-      en: 'Blind readers get only the image description someone wrote. I build tools for writing descriptions that fit the reader’s context and culture, and tools that support students with disabilities in the classroom.',
-      ko: '시각장애인 독자는 누군가 써 둔 설명으로만 이미지를 접합니다. 독자의 맥락과 문화에 맞는 설명을 쓰도록 돕는 도구와, 교실에서 장애 학생을 돕는 도구를 만듭니다.'
-    }
-  },
-  {
-    id: 'learning', tag: 'education',
-    title: { en: 'Learning with AI', ko: 'AI와 함께 배우기' },
-    text: {
-      en: 'AI gives students the answer right away. I’m interested in how students still do the thinking themselves, and in how teachers run lessons that use AI.',
-      ko: 'AI는 학생에게 답을 바로 줄 수 있습니다. 그래도 학생이 직접 생각하며 배우게 하는 방법과, 교사가 AI를 쓰는 수업을 이끄는 방식에 관심이 있습니다.'
+      en: 'I help people decide where to go, what to buy, and what to tell a doctor. People look at other people’s experiences before they decide, but it is hard to find someone like them. In my dissertation, AI shows people themselves doing it, and I test whether that helps them decide.',
+      ko: '어디로 갈지, 무엇을 살지, 의사에게 무엇을 말할지 정하는 사람을 돕습니다. 사람들은 결정하기 전에 다른 사람의 경험을 참고하지만, 나와 닮은 사람은 찾기 어렵습니다. 박사논문에서는 AI로 ‘그 일을 하는 내 모습’을 만들어 보여 주고, 이것이 결정에 도움이 되는지 확인합니다.'
     }
   },
   {
     id: 'conversation', tag: 'conversation',
-    title: { en: 'Talking with AI', ko: 'AI와 대화하기' },
+    title: { en: 'Conversational AI', ko: '대화형 AI' },
     text: {
-      en: 'How an AI talks, and whose role it takes, changes how people think and feel. I study this with AI that watches a game with you, discusses a film, or listens.',
-      ko: 'AI가 누구의 역할을 맡아 어떻게 말하느냐에 따라 사람의 생각과 기분이 달라집니다. 경기를 같이 보고, 영화 이야기를 나누고, 고민을 들어 주는 AI로 이를 연구합니다.'
+      en: 'I build AI that talks with people as they shop, watch baseball, and learn history. How an AI talks, and whose role it takes, changes how people think and feel. In class, I look at how students still do the thinking themselves when AI gives them the answer right away.',
+      ko: '쇼핑할 때, 야구를 볼 때, 역사를 배울 때 사람과 대화하는 AI를 만듭니다. AI가 누구의 역할을 맡아 어떻게 말하느냐에 따라 사람의 생각과 기분이 달라집니다. 수업에서는 AI가 답을 바로 주더라도 학생이 직접 생각하며 배우게 하는 방법을 찾습니다.'
+    }
+  },
+  {
+    id: 'accessibility', tag: 'accessibility',
+    title: { en: 'Information access', ko: '정보 접근성' },
+    text: {
+      en: 'I help blind people, students with disabilities, and North Korean defectors get information. Blind readers get only the image description someone wrote, so I build tools for writing descriptions that fit the reader’s context and culture, and tools that support students with disabilities in the classroom.',
+      ko: '시각장애인, 장애 학생, 북한이탈주민이 정보를 얻도록 돕습니다. 시각장애인 독자는 누군가 써 둔 설명으로만 이미지를 접합니다. 그래서 독자의 맥락과 문화에 맞는 설명을 쓰도록 돕는 도구와, 교실에서 장애 학생을 돕는 도구를 만듭니다.'
     }
   }
 ];
@@ -95,25 +87,25 @@ export const studies: Study[] = [
     media: { type: 'image', src: '/assets/research/alt-text-criteria.jpg', fit: 'contain', alt: { en: 'Research process: Study 1 with 15 blind and low-vision participants found three needs, a four-stage workflow turned them into domain-specific criteria, and Study 2 with 11 participants tested them.', ko: '연구 과정: 시각장애·저시력 참여자 15명의 연구 1에서 세 가지 요구를 찾고, 4단계 과정으로 분야별 기준을 만든 뒤, 11명의 연구 2에서 검증했습니다.' } }
   },
   {
-    id: 'debsim', line: 'learning', venue: 'ITS 2026', url: 'https://doi.org/10.1007/978-3-032-31660-8_1',
+    id: 'bleacherbot', line: 'conversation', venue: 'CHI ’25', url: 'https://doi.org/10.1145/3706598.3714178',
+    label: { en: 'Watching sports', ko: '경기 관람' },
+    title: { en: 'BleacherBot', ko: 'BleacherBot' },
+    desc: { en: 'An AI agent that watches sports games with you, built around the feeling of cheering together.', ko: '스포츠 경기를 함께 보는 AI 에이전트입니다. 같이 응원하는 느낌을 중심에 두고 만들었습니다.' },
+    media: { type: 'image', src: '/assets/research/bleacherbot.jpg', fit: 'contain', alt: { en: 'Cartoon of a robot and a baseball fan watching a game on TV and cheering a home run together.', ko: '로봇과 야구팬이 TV로 경기를 보다가 홈런에 함께 환호하는 만화.' } }
+  },
+  {
+    id: 'debsim', line: 'conversation', venue: 'ITS 2026', url: 'https://doi.org/10.1007/978-3-032-31660-8_1',
     label: { en: 'Debate', ko: '토론' },
     title: { en: 'DEBSIM', ko: 'DEBSIM' },
     desc: { en: 'An LLM debate tutor with deliberate hard steps, so students use what they learn in new situations.', ko: 'LLM 토론 튜터에 일부러 어려운 단계를 넣어, 배운 것을 다른 상황에서도 쓰게 했습니다.' },
     media: { type: 'image', src: '/assets/research/debsim.jpg', fit: 'contain', alt: { en: 'A student overwhelmed by sources without DEBSIM; with DEBSIM, the student forms an argument, adds evidence and simulates counterarguments, then debates in person.', ko: 'DEBSIM 없이 자료에 파묻힌 학생, DEBSIM으로 주장을 세우고 근거를 보강하고 반론을 연습하는 학생, 실제 토론에 나선 학생을 그린 그림.' } }
   },
   {
-    id: 'historiacraft', line: 'learning', venue: 'AIED 2026', url: 'https://doi.org/10.1007/978-3-032-29760-0_48',
+    id: 'historiacraft', line: 'conversation', venue: 'AIED 2026', url: 'https://doi.org/10.1007/978-3-032-29760-0_48',
     label: { en: 'History class', ko: '역사 수업' },
     title: { en: 'HistoriaCraft', ko: 'HistoriaCraft' },
     desc: { en: 'We looked at how teachers run history lessons where students talk with AI characters and create their own.', ko: '학생이 AI 역사 인물과 대화하고 직접 인물을 만드는 수업을 교사가 어떻게 이끄는지 살폈습니다.' },
     media: { type: 'image', src: '/assets/research/historiacraft.jpg', fit: 'contain', alt: { en: 'HistoriaCraft screens: in exploration mode a user chats with historical characters, in creation mode they make characters and quests.', ko: 'HistoriaCraft 화면: 탐색 모드에서는 역사 인물과 대화하고, 창작 모드에서는 인물과 퀘스트를 만듭니다.' } }
-  },
-  {
-    id: 'bleacherbot', line: 'conversation', venue: 'CHI ’25', url: 'https://doi.org/10.1145/3706598.3714178',
-    label: { en: 'Watching sports', ko: '경기 관람' },
-    title: { en: 'BleacherBot', ko: 'BleacherBot' },
-    desc: { en: 'An AI agent that watches sports games with you, built around the feeling of cheering together.', ko: '스포츠 경기를 함께 보는 AI 에이전트입니다. 같이 응원하는 느낌을 중심에 두고 만들었습니다.' },
-    media: { type: 'image', src: '/assets/research/bleacherbot.jpg', fit: 'contain', alt: { en: 'Cartoon of a robot and a baseball fan watching a game on TV and cheering a home run together.', ko: '로봇과 야구팬이 TV로 경기를 보다가 홈런에 함께 환호하는 만화.' } }
   },
   {
     id: 'cinema-multiverse', line: 'conversation', venue: 'CHI ’25', url: 'https://doi.org/10.1145/3706598.3713641',

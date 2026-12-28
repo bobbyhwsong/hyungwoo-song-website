@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StudyList from '../components/StudyList.astro';
+import ResearchFigure from '../components/ResearchFigure.astro';
 import ResearchPlay from '../components/ResearchPlay.astro';
 import { interests, studies } from '../data/research';
 import { publications } from '../data/publications';
@@ -8,17 +9,24 @@ import type { Tag } from '../data/tags';
 const count = (tag: Tag) => publications.filter((p) => p.tags.includes(tag)).length;
 const shown = (id: string) => studies.filter((s) => s.line === id).length;
 ---
-<BaseLayout title="Research — Hyungwoo Song" lang="en" description="Research on decision-making, accessibility, learning and conversation with AI.">
+<BaseLayout title="Research — Hyungwoo Song" lang="en" description="Research on decision support, conversational AI and information access.">
   <section class="pg-head"><div class="hm-wrap">
     <h1>I study how to make AI help with what people actually need.</h1>
-    <p class="hm-lede">These are the topics I care about, each with a few studies. Many papers touch more than one topic, so the full list is sorted by tag.</p>
+    <p class="hm-lede">My work sits in three fields, and many studies belong to more than one. Press a study to read about it.</p>
   </div></section>
+  <section class="rfig-lead"><div class="hm-wrap"><ResearchFigure kind="fields" lang="en" /></div></section>
 
   {interests.map((i, n) => (
     <section class:list={['pg-section', { band: n % 2 === 1 }]} id={i.id}><div class="hm-wrap">
-      <div class="line-head"><h2>{i.title.en}</h2><p class="pg-intro">{i.text.en}</p><ResearchPlay kind={i.id} lang="en" /></div>
+      <div class="line-head"><h2>{i.title.en}</h2><p class="pg-intro">{i.text.en}</p><ResearchPlay kind={i.id} lang="en" />{i.id === 'conversation' && <ResearchPlay kind="learning" lang="en" />}</div>
       <StudyList line={i.id} lang="en" />
       {count(i.tag) > shown(i.id) && <p class="line-more"><a class="hm-link" href={`/publications/?tag=${i.tag}`}>See all {count(i.tag)} related papers</a></p>}
     </div></section>
   ))}
+
+  <section class="pg-section rfig-section" id="words"><div class="hm-wrap">
+    <h2>Whose words does the user hear or read?</h2>
+    <p class="pg-intro">The same studies, seen another way. The closer to the center, the closer the speaker is to the user.</p>
+    <ResearchFigure kind="words" lang="en" />
+  </div></section>
 </BaseLayout>

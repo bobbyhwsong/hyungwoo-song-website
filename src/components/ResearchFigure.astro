@@ -1,0 +1,119 @@
+---
+// 형우 님이 그린 연구 주제 그림 두 장을 사이트 색과 글꼴로 다시 그린 것. 그림을 누르면 그 연구로 간다.
+// fields: 세 분야와 겹치는 곳 / words: 사용자가 듣거나 읽는 말이 누구의 것인지
+const { kind, lang = 'en' } = Astro.props as { kind: 'fields' | 'words'; lang?: 'en' | 'ko' };
+const ko = lang === 'ko';
+const fields = kind === 'fields';
+
+type Icon = 'review' | 'agent' | 'visit' | 'photo' | 'game' | 'history' | 'notes' | 'peer' | 'chatbot' | 'page' | 'translate';
+// x: 가운데, y: 아이콘 가운데, t: 첫 줄 글자의 높이
+type Item = { icon: Icon; x: number; y: number; t: number; to: string; en: string[]; ko: string[]; venue: [en: string, ko?: string]; small?: boolean; thesis?: boolean; ring?: number };
+const chatbot = `/publications/hcii-2026-authority-dependent-users/?lang=${lang}`;
+
+const items: Item[] = fields ? [
+  { icon: 'review', x: 1091, y: 230, t: 343, to: '#self-referential-review', en: ['Reviews rewritten as if', 'the user wrote them'], ko: ['사용자가 쓴 것처럼', '바꾼 리뷰'], venue: ['SIGIR ’24'], thesis: true },
+  { icon: 'agent', x: 765, y: 690, t: 800, to: '#crepe', en: ['Shopping agent that', 'speaks as the user'], ko: ['사용자처럼 말하는', '쇼핑 에이전트'], venue: ['SIGIR ’26'], thesis: true },
+  { icon: 'photo', x: 1421, y: 680, t: 792, to: '#alt-text-criteria', en: ['Image descriptions', 'for blind shoppers'], ko: ['시각장애인의 쇼핑을', '돕는 이미지 설명'], venue: ['ASSETS ’26'] },
+  { icon: 'visit', x: 1091, y: 901, t: 1012, to: '#medibridge', en: ['Tool for rehearsing', 'a doctor’s visit'], ko: ['진료에서 할 말을', '미리 연습하는 도구'], venue: ['CHI ’26'], thesis: true },
+  { icon: 'game', x: 455, y: 1028, t: 1139, to: '#bleacherbot', en: ['Agent that watches', 'baseball with fans'], ko: ['야구를 함께 보는', '응원 에이전트'], venue: ['CHI ’25'] },
+  { icon: 'history', x: 590, y: 1345, t: 1454, to: '#historiacraft', en: ['History class with', 'AI historical figures'], ko: ['역사 속 인물과', '대화하는 수업'], venue: ['AIED ’26'] },
+  { icon: 'chatbot', x: 1091, y: 1327, t: 1431, to: chatbot, en: ['Emergency medical', 'info chatbot'], ko: ['응급 의료 정보를', '알려 주는 챗봇'], venue: ['HCII ’26 Poster', 'HCII ’26 포스터'], small: true },
+  { icon: 'notes', x: 1700, y: 1157, t: 1268, to: '#emobridge', en: ['Shared notes for students', 'and peer note-takers'], ko: ['장애 학생과 도우미가', '함께 쓰는 필기 도구'], venue: ['ASSETS ’24'] },
+] : [
+  { ring: 0, icon: 'review', x: 949, y: 1158, t: 1256, to: '#self-referential-review', en: ['Reviews rewritten as', 'the user’s own story'], ko: ['사용자의 이야기로', '바꾼 리뷰'], venue: ['SIGIR ’24'] },
+  { ring: 0, icon: 'agent', x: 1288, y: 1010, t: 1098, to: '#crepe', en: ['Shopping agent with the', 'user’s name and tastes'], ko: ['사용자의 이름과 취향으로', '말하는 쇼핑 에이전트'], venue: ['SIGIR ’26'] },
+  { ring: 0, icon: 'visit', x: 1625, y: 1158, t: 1256, to: '#medibridge', en: ['Doctor’s visit note from', 'what the user rehearsed'], ko: ['사용자가 연습한 말을', '정리한 진료 메모'], venue: ['CHI ’26'] },
+  { ring: 1, icon: 'game', x: 654, y: 925, t: 1020, to: '#bleacherbot', en: ['Cheers from an AI', 'watching baseball too'], ko: ['야구를 함께 보는', 'AI의 응원'], venue: ['CHI ’25'] },
+  { ring: 1, icon: 'history', x: 1288, y: 655, t: 744, to: '#historiacraft', en: ['Replies from AI historical figures'], ko: ['역사 속 인물이 된 AI의 대답'], venue: ['AIED ’26'] },
+  { ring: 1, icon: 'peer', x: 1920, y: 922, t: 1020, to: '#emobridge', en: ['Notes and emojis from', 'a peer note-taker'], ko: ['필기 도우미의', '필기와 이모지'], venue: ['ASSETS ’24'] },
+  { ring: 2, icon: 'page', x: 477, y: 641, t: 737, to: '#altauthor', en: ['Image descriptions that', 'fit the page context'], ko: ['글의 맥락에 맞춘', '이미지 설명'], venue: ['IUI ’25 Companion'], small: true },
+  { ring: 2, icon: 'photo', x: 1288, y: 309, t: 403, to: '#alt-text-criteria', en: ['Descriptions of product images'], ko: ['쇼핑몰 상품 사진의 설명'], venue: ['ASSETS ’26'] },
+  { ring: 2, icon: 'translate', x: 2110, y: 641, t: 737, to: '#altcat', en: ['Image descriptions translated', 'for the reader’s culture'], ko: ['읽는 사람의 문화에', '맞춰 번역한 이미지 설명'], venue: ['ASSETS ’25 Demo', 'ASSETS ’25 데모'], small: true },
+];
+
+const areas = [
+  { id: 'decisions', x: 1560, y: 128, anchor: 'start', mx: 1091, my: -20, name: ko ? '의사결정 지원' : 'Decision support', text: ko ? ['어디로 갈지, 무엇을 살지, 의사에게', '무엇을 말할지 정하는 사람을 돕습니다'] : ['Helping people decide where to go,', 'what to buy, and what to tell a doctor'] },
+  { id: 'conversation', x: 24, y: 486, anchor: 'start', mx: 640, my: 1730, name: ko ? '대화형 AI' : 'Conversational AI', text: ko ? ['쇼핑할 때, 야구를 볼 때,', '역사를 배울 때', '사람과 대화합니다'] : ['Talking with people as they', 'shop, watch baseball,', 'and learn history'] },
+  { id: 'accessibility', x: 2160, y: 486, anchor: 'end', mx: 1545, my: 1730, name: ko ? '정보 접근성' : 'Information access', text: ko ? ['시각장애인, 장애 학생,', '북한이탈주민이', '정보를 얻도록 돕습니다'] : ['Helping blind people, students', 'with disabilities, and North Korean', 'defectors get information'] },
+];
+const rings = [
+  { r: 547, y: 893, name: ko ? '사용자 자신의 말' : 'The user’s own words', text: ko ? '자기가 한 말, 자기가 한 것 같은 말' : 'Words the user said, or might have said' },
+  { r: 901, y: 530, name: ko ? '상대의 말' : 'A partner’s words', text: ko ? '사용자 앞에 있는 상대가 하는 말' : 'What someone talking with the user says or writes' },
+  { r: 1242, y: 189, name: ko ? '제3자의 말' : 'A third party’s words', text: ko ? '사용자와 대화하지 않는 누군가가 쓴 설명' : 'Descriptions by someone who is not talking with the user' },
+];
+const label = (i: Item) => `${i[lang].join(' ')}, ${(ko && i.venue[1]) || i.venue[0]}`;
+const summary = fields
+  ? (ko ? '연구를 의사결정 지원, 대화형 AI, 정보 접근성 세 분야로 나눈 그림. 겹치는 곳에 있는 연구는 두세 분야에 함께 속합니다.' : 'Three overlapping fields: decision support, conversational AI, and information access. Studies in an overlap belong to more than one field.')
+  : (ko ? '가운데 사용자를 둘러싼 세 겹의 반원. 안쪽부터 사용자 자신의 말, 상대의 말, 제3자의 말입니다.' : 'Three half circles around the user. From the inside: the user’s own words, a partner’s words, a third party’s words.');
+
+const person = (x: number, y: number, c = 'me') => `<g class="${c}" transform="translate(${x} ${y})"><circle r="21"/><path d="M-37 56v-5a37 27 0 0 1 74 0v5z"/></g>`;
+const ai = (x: number, y: number) => `<g class="ai" transform="translate(${x} ${y})"><rect x="-26" y="-19" width="52" height="38" rx="10"/><text y="10">AI</text></g>`;
+const star = (x: number, c: string) => `<path class="${c}" transform="translate(${x} -32)" d="M0-13 3.8-4.2 13-3.6 6 2.6 8.2 11.6 0 6.7-8.2 11.6-6 2.6-13-3.6-3.8-4.2z"/>`;
+const photo = '<rect class="box" x="-44" y="-36" width="88" height="72" rx="12"/><path class="other" d="M-36 31-12-4 6 18 18 6 36 31z"/>';
+const icons: Record<Icon, string> = {
+  review: `<g class="mine"><rect class="box" x="-94" y="-63" width="188" height="126" rx="14"/>${[-58, -29, 0, 29].map((x) => star(x, 'me')).join('')}${star(58, 'pale')}<path d="M-67 5h134M-67 34H18"/></g>`,
+  agent: `${person(-57, 3)}<g class="mine"><path class="box" d="M4-57H78q14 0 14 14V-2Q92 12 78 12H14L-9 32V-43Q-9-57 4-57z"/><path d="M15-32H70M15-9H50"/></g>${ai(-21, 48)}`,
+  visit: `${person(-59, 4)}<g class="mine"><path class="box" d="M-9-59H57L87-29V57H-9z"/><path d="M12-26H44M12 0H65M12 25H65"/></g>${ai(-21, 48)}`,
+  photo: `<g transform="translate(-54 -27)">${photo}</g><path class="arrow" d="M8-26H30M21-36 31-26 21-16"/><path class="other" d="M47-38H62L85-58V8L62-12H47z"/><path class="line" d="M98-38q12 14 0 28"/><path class="line" d="M-28 18H28L18 44H-16L-38 26"/><circle class="other" cx="-17" cy="58" r="6"/><circle class="other" cx="11" cy="58" r="6"/>`,
+  game: `${person(-73, 13)}${person(75, 13, 'other')}<rect class="box" x="-54" y="-65" width="110" height="78" rx="14"/><g class="line"><circle cx="1" cy="-26" r="21"/><path d="M-10-43q13 17 0 34M12-43q-13 17 0 34"/></g>${ai(107, 50)}`,
+  history: `${person(-66, 0)}${person(52, 0, 'other')}<path class="other" d="M29-58H75V-22H91V-14H13V-22H29z"/><g class="mine"><rect class="box" x="-41" y="-61" width="56" height="38" rx="11"/></g><text class="ask" x="-13" y="-31">?</text>${ai(91, 45)}`,
+  notes: `<rect class="box" x="-56" y="-66" width="94" height="116" rx="14"/><path class="line" d="M-34-38H15M-34-12H15M-34 13H-8"/><g class="line"><circle class="box" cx="51" cy="34" r="32"/><path d="M36 42q15 15 30 0"/></g><circle class="other" cx="40" cy="27" r="5"/><circle class="other" cx="62" cy="27" r="5"/>`,
+  peer: `${person(-93, 0)}${person(93, 0, 'other')}<rect class="box" x="-43" y="-66" width="86" height="110" rx="14"/><path class="line" d="M-22-40H22M-22-15H22M-22 10H2"/>`,
+  chatbot: `${person(-46, 2)}<rect class="box" x="6" y="-50" width="58" height="102" rx="12"/><path class="line cross" d="M35-28V6M18-11H52M22 30H48"/>`,
+  page: `<rect class="box" x="-62" y="-50" width="124" height="100" rx="12"/><path class="line" d="M-44-30H44M12-8H44M12 12H44M-44 32H44"/><rect class="other" x="-44" y="-12" width="42" height="30" rx="5"/>`,
+  translate: `<g transform="translate(-48 0) scale(.78)">${photo}</g><path class="arrow" d="M0 0H20M11-10 21 0 11 10"/><g class="line tag"><rect class="box" x="34" y="-38" width="54" height="34" rx="10"/><rect class="box" x="34" y="6" width="54" height="34" rx="10"/><text x="61" y="-13">EN</text><text x="61" y="31">ES</text></g>`,
+};
+---
+<div class={`rfig rfig-${kind}`}>
+  <svg class="rfig-art" viewBox={fields ? '0 0 2184 1660' : '40 110 2496 1256'} role="group" aria-label={summary}>
+    {fields ? (
+      <>
+        <circle class="zone main" cx="1091" cy="572" r="543" /><circle class="zone" cx="796" cy="1103" r="543" /><circle class="zone" cx="1387" cy="1103" r="543" />
+        <g class="edge"><circle cx="1091" cy="572" r="543" /><circle cx="796" cy="1103" r="543" /><circle cx="1387" cy="1103" r="543" /></g>
+        {areas.map((a) => (
+          <a href={`#${a.id}`} class="area" style={`text-anchor:${a.anchor}`}><text class="name" x={a.x} y={a.y}>{a.name}</text>{a.text.map((t, n) => <text class="note" x={a.x} y={a.y + 57 + n * 39}>{t}</text>)}</a>
+        ))}
+      </>
+    ) : (
+      <>
+        {[...rings].reverse().map((g, n) => <path class={`ring ring-${2 - n}`} d={`M${1288 - g.r} 1366a${g.r} ${g.r} 0 0 1 ${g.r * 2} 0z`} />)}
+        {rings.map((g, n) => <g class:list={['ring-name', { own: n === 0 }]}><text class="name" x="1288" y={g.y}>{g.name}</text><text class="note" x="1288" y={g.y + 43}>{g.text}</text></g>)}
+        <g class="user"><Fragment set:html={person(1288, 1255)} /><text x="1288" y="1347">{ko ? '사용자' : 'User'}</text></g>
+      </>
+    )}
+    {items.map((i) => (
+      <a href={i.to} class:list={['item', { small: i.small }]} aria-label={label(i)}>
+        <rect class="hit" x={i.x - 165} y={i.y - 75} width="330" height={i.t - i.y + 75 + i[lang].length * 37 + 12} rx="20" />
+        {i.thesis && <g class="thesis"><rect x={i.x - (ko ? 69 : 82)} y={i.icon === 'review' ? 93 : i.y - 118} width={ko ? 138 : 164} height="42" rx="21" /><text x={i.x} y={(i.icon === 'review' ? 93 : i.y - 118) + 30}>{ko ? '박사논문' : 'Dissertation'}</text></g>}
+        <g class="icon" transform={`translate(${i.x} ${i.y})${fields ? '' : ' scale(.84)'}`}><Fragment set:html={icons[i.icon]} /></g>
+        <g class="words">{i[lang].map((t, n) => <text class="title" x={i.x} y={i.t + n * 37}>{t}</text>)}<text class="venue" x={i.x} y={i.t + i[lang].length * 37}>{(ko && i.venue[1]) || i.venue[0]}</text></g>
+      </a>
+    ))}
+  </svg>
+
+  {/* 휴대폰: 글자가 읽히도록 분야 그림은 아이콘만 남기고, 말 그림은 안쪽부터 차례로 쌓는다 */}
+  {fields ? (
+    <svg class="rfig-small" viewBox="240 -90 1704 1860" role="group" aria-label={summary}>
+      <circle class="zone main" cx="1091" cy="572" r="543" /><circle class="zone" cx="796" cy="1103" r="543" /><circle class="zone" cx="1387" cy="1103" r="543" />
+      <g class="edge"><circle cx="1091" cy="572" r="543" /><circle cx="796" cy="1103" r="543" /><circle cx="1387" cy="1103" r="543" /></g>
+      {areas.map((a) => <a href={`#${a.id}`} class="area" style="text-anchor:middle"><text class="name" x={a.mx} y={a.my}>{a.name}</text></a>)}
+      {items.map((i) => (
+        <a href={i.to} class:list={['item', { small: i.small }]} aria-label={label(i)}>
+          <rect class="hit" x={i.x - 130} y={i.y - 60} width="260" height="220" rx="30" />
+          <g class="icon" transform={`translate(${i.x} ${i.y + 45}) scale(1.15)`}><Fragment set:html={icons[i.icon]} /></g>
+        </a>
+      ))}
+    </svg>
+  ) : (
+    <ol class="rfig-stack">
+      {rings.map((g, n) => (
+        <li class:list={{ own: n === 0 }}>
+          <h3>{g.name}</h3><p>{g.text}</p>
+          <ul>{items.filter((i) => i.ring === n).map((i) => (
+            <li><a href={i.to}><svg viewBox="-130 -80 260 160" aria-hidden="true"><Fragment set:html={icons[i.icon]} /></svg><span>{i[lang].join(' ')}<small>{(ko && i.venue[1]) || i.venue[0]}</small></span></a></li>
+          ))}</ul>
+        </li>
+      ))}
+    </ol>
+  )}
+</div>
