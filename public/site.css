@@ -395,3 +395,7 @@ html:lang(ko) .hm-prose, html:lang(ko) .hm-line p { line-height: 1.85; }
   .pub-filter-label { padding-top: 0; }
 }
 .nowrap { white-space: nowrap; }
+
+/* Links under a paper that has its own story page */
+.pub-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0.4rem 0 0; font-size: var(--hm-text-small); }
+.study-gap { display: inline-block; width: 1.1rem; }

@@ -15,6 +15,8 @@ const items = limit ? chosen.slice(0, limit) : selected ? chosen.slice(0, 5) : c
 const isCoFirst = (authors: string) => authors.includes('Hyungwoo Song*');
 const isFirstAuthor = (authors: string) => isCoFirst(authors) || authors.trim().startsWith('Hyungwoo Song');
 const external = (url: string) => url.startsWith('http');
+// 이야기 페이지(page)가 있으면 제목은 그쪽으로, 논문(DOI)은 아래 링크로
+const target = (p: Publication) => p.page ? `${p.page}?lang=${lang}` : p.url;
 const firstLabel = (authors: string) => isCoFirst(authors) ? (lang === 'ko' ? '공동 1저자' : 'Co-first author') : (lang === 'ko' ? '1저자' : '1st author');
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // 'CHI ’26' -> 'CHI', 'IUI ’26 Companion' -> 'IUI Companion', 'HCII 2026' -> 'HCII'
@@ -35,8 +37,8 @@ const when = (d: string) => {
       data-award={p.award ? 'true' : 'false'}
       data-selected={p.sel ? 'true' : 'false'}
     >
-      {p.image && p.url ? (
-        <a class="pub-thumb" href={p.url} target={external(p.url) ? '_blank' : undefined} rel={external(p.url) ? 'noreferrer' : undefined} tabindex="-1" aria-hidden="true">
+      {p.image && target(p) ? (
+        <a class="pub-thumb" href={target(p)} target={external(target(p)) ? '_blank' : undefined} rel={external(target(p)) ? 'noreferrer' : undefined} tabindex="-1" aria-hidden="true">
           <img src={p.image} alt="" decoding="async" />
         </a>
       ) : p.image ? (
@@ -52,10 +54,11 @@ const when = (d: string) => {
           {p.award && <span class="pub-award">{p.award}</span>}
         </p>
         <h3 class="pub-title">
-          {p.url ? <a href={p.url} target={external(p.url) ? '_blank' : undefined} rel={external(p.url) ? 'noreferrer' : undefined}>{p.t}</a> : p.t}
+          {target(p) ? <a href={target(p)} target={external(target(p)) ? '_blank' : undefined} rel={external(target(p)) ? 'noreferrer' : undefined}>{p.t}</a> : p.t}
         </h3>
         {!selected && <p class="pub-authors" set:html={p.a.replaceAll('Hyungwoo Song', '<strong>Hyungwoo Song</strong>')} />}
         <p class="pub-note">{lang === 'ko' && p.nKo ? p.nKo : p.n}</p>
+        {p.page && <p class="pub-links"><a class="hm-link" href={target(p)}>{lang === 'ko' ? '직접 해 보기' : 'Try it yourself'}</a>{p.url && <a class="hm-link" href={p.url} target="_blank" rel="noreferrer">{lang === 'ko' ? '논문 보기' : 'Read the paper'}</a>}</p>}
         {!selected && (
           <ul class="pub-tags" aria-label={lang === 'ko' ? '태그' : 'Tags'}>
             {p.tags.map((tag) => <li><button type="button" data-pub-tag={tag} aria-pressed="false">{tags[tag][lang]}</button></li>)}

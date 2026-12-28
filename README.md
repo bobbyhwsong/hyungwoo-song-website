@@ -56,3 +56,9 @@ Add research-adjacent notes to `src/data/notes.ts` or personal/free-form notes t
 The old `/field-notes/` and `/life/` paths point users toward Thoughts.
 
 Put images under `public/assets/` and reference them as `/assets/file-name.jpg`.
+
+## Paper story pages
+
+Interactive, bilingual pages for papers live in `public/publications/<slug>/index.html`, one self-contained file each.
+To link one, set `page: '/publications/<slug>/'` on the paper in `src/data/publications.ts`. Its title then opens the story page, and `url` stays the DOI.
+`?lang=ko` or `?lang=en` picks the language; without it the page follows the browser.
