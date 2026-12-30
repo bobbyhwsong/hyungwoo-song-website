@@ -4,7 +4,8 @@ export type Publication = { y: string; t: string; a: string; v: string; d: strin
 // drawn: 논문 Figure가 아니라 이 사이트를 위해 만든 점토 그림(scripts/clay-papers)
 
 // hidden: 사이트 어디에도 나오지 않는다(목록, 편수, 태그, 사이트맵). 국내 학회 논문은 2026-12-28부터 숨김.
-// 다시 보이려면 hidden을 지우고 archive/publications/<이름>/ 을 public/publications/ 로 옮긴다.
+// 단, HCI Korea 2027 두 편의 페이지(public/publications/)는 포스터의 QR이 연결되므로 지우지 않는다. 목록에는 없고 검색에도 나오지 않는다(noindex).
+// 목록에도 보이려면 hidden과 두 페이지의 noindex를 지운다.
 const all: Publication[] = [
 {y:'2027',t:'Mentioned but Not Described: Divorce in the Persona Narratives of Nemotron-Personas-Korea',a:'Hyungwoo Song, H. Oh, B. Suh',v:'HCI Korea 2027',d:'2027-01',tags:['society','information'],url:'',page:'/publications/mentioned-but-not-described/',sel:false,n:'LLM-written personas mention a divorce but rarely say what the marriage was like or when it ended.',nKo:'LLM이 쓴 페르소나는 이혼을 언급하지만, 결혼 생활이 어땠는지, 언제 헤어졌는지는 거의 서술하지 않았습니다.',kind:'Conference Poster',hidden:true},
 {y:'2027',t:'Pick a Narrative, Pick a Conclusion: Narratives Push Synthetic Responses Either Way',a:'Hyungwoo Song, J. Lee, B. Suh',v:'HCI Korea 2027',d:'2027-01',tags:['society','information'],url:'',page:'/publications/pick-a-narrative/',sel:false,n:'Adding a different narrative to the same persona changed how an LLM answered a survey, and on two items it changed the majority view.',nKo:'같은 페르소나에 다른 서사를 더하자 LLM의 설문 응답이 달라졌고, 두 문항에서는 다수 의견까지 바뀌었습니다.',kind:'Conference Poster',hidden:true},
